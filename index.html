@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="张志鸿纪念馆 — 工业数据 × AI 工程师的个人博物馆。经历长廊 · 作品展厅 · 数学可视化影音厅 · 阅览室 · 仪器室。">
-    <title>张志鸿纪念馆 · ZHANG MUSEUM</title>
+    <meta name="description" content="志鸿精选集 — 工业数据 × AI 工程师的作品集。Cover Flow 浏览项目、数学可视化影片与书架。">
+    <title>志鸿精选集 · GREATEST HITS</title>
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="张志鸿纪念馆 — Industrial Data × AI Engineer">
-    <meta property="og:description" content="A personal museum: gallery of industrial IoT & ML work, math-visualization films, and an honest bookshelf.">
+    <meta property="og:title" content="志鸿精选集 — ZHANG ZHIHONG: GREATEST HITS">
+    <meta property="og:description" content="Industrial IoT × ML × math-visualization films, browsable like a record collection.">
     <meta property="og:url" content="https://steinszzh.github.io/">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💿</text></svg>">
     <link rel="stylesheet" href="./museum.css">
 </head>
 <body>
@@ -26,49 +26,48 @@
 <!-- ═══ NAV ═══ -->
 <nav class="nav">
     <div class="nav-inner">
-        <a href="#top" class="nav-logo">张志鸿纪念馆<small>ZHANG MUSEUM</small></a>
+        <a href="#top" class="nav-logo">志鸿精选集<small>GREATEST HITS</small></a>
         <div class="nav-links">
-            <a href="#hall1" class="nav-link" data-i18n="nav.hall1">长廊</a>
-            <a href="#hall2" class="nav-link" data-i18n="nav.hall2">展厅</a>
-            <a href="#hall3" class="nav-link" data-i18n="nav.hall3">影音厅</a>
-            <a href="#hall4" class="nav-link" data-i18n="nav.hall4">阅览室</a>
-            <a href="#hall5" class="nav-link" data-i18n="nav.hall5">仪器室</a>
-            <a href="#exit" class="nav-link" data-i18n="nav.exit">档案室</a>
+            <a href="#hits" class="nav-link" data-i18n="nav.hits">精选集</a>
+            <a href="#hall1" class="nav-link" data-i18n="nav.hall1">经历</a>
+            <a href="#hall4" class="nav-link" data-i18n="nav.hall4">书架</a>
+            <a href="#hall5" class="nav-link" data-i18n="nav.hall5">技能</a>
+            <a href="#exit" class="nav-link" data-i18n="nav.exit">联系</a>
         </div>
         <div class="nav-right">
-            <button class="nav-btn theme-btn" id="themeToggle"><span class="icon">🌙</span><span data-i18n="nav.theme">闭馆</span></button>
+            <button class="nav-btn theme-btn" id="themeToggle"><span class="icon">🌙</span><span data-i18n="nav.theme">夜间</span></button>
             <button class="nav-btn" id="langToggle">中 / EN</button>
             <a class="nav-btn" href="./resume_zh.pdf" id="pdfBtn" target="_blank"><i class="fas fa-download"></i> <span data-i18n="nav.pdf">简历</span></a>
         </div>
     </div>
 </nav>
 
-<!-- ═══ 中庭 ATRIUM ═══ -->
+<!-- ═══ HERO ═══ -->
 <header class="atrium" id="top">
     <div class="container">
         <div class="museum-sign reveal">
-            <p class="sign-en">ZHANG ZHIHONG · EST. 1994 · SHANGHAI</p>
-            <h1 data-i18n="atrium.name">张志鸿纪念馆</h1>
+            <p class="sign-en">ZHANG ZHIHONG · SHANGHAI · STEREO</p>
+            <h1 data-i18n="hero.name">志鸿精选集</h1>
             <div class="sign-rule"></div>
-            <p class="sign-role" data-i18n="atrium.role">工业数据 × AI 工程师 —— 一座关于「让机器理解世界」的小型博物馆</p>
+            <p class="sign-role" data-i18n="hero.role">工业数据 × AI 工程师 —— 把项目、影片和书，做成一张可以翻阅的专辑</p>
         </div>
 
         <div class="atrium-grid">
             <div class="atrium-card reveal">
-                <p class="card-label" data-i18n="atrium.who.label">馆长手记 / CURATOR'S NOTE</p>
-                <p class="identity-line" data-i18n="atrium.who">
+                <p class="card-label" data-i18n="hero.who.label">LINER NOTES /  liner 笔记</p>
+                <p class="identity-line" data-i18n="hero.who">
                     化工 × 数学 × AI 交叉背景。<b>八年旅美</b>，三年工业一线。
                     白天让 IoT 数据上云、让压缩机少停机；晚上用 manim 把数学画成视频。
                     我相信 <b>AI 放大工程判断</b>，而不是替代它。
                 </p>
                 <div class="status-row">
-                    <span class="status-chip"><span class="status-dot"></span><span data-i18n="atrium.status">求职中 · OPEN TO WORK</span></span>
-                    <span class="loc"><i class="fas fa-map-marker-alt"></i> <span data-i18n="atrium.loc">中国 · 上海</span></span>
+                    <span class="status-chip"><span class="status-dot"></span><span data-i18n="hero.status">求职中 · OPEN TO WORK</span></span>
+                    <span class="loc"><i class="fas fa-map-marker-alt"></i> <span data-i18n="hero.loc">中国 · 上海</span></span>
                 </div>
             </div>
 
             <div class="atrium-card reveal">
-                <p class="card-label" data-i18n="atrium.impact.label">镇馆数据 / SELECTED IMPACT</p>
+                <p class="card-label" data-i18n="hero.impact.label">CHART POSITIONS / 上榜成绩</p>
                 <div class="stat-list">
                     <div class="stat-item">
                         <div class="stat-top"><span class="stat-num">80%</span></div>
@@ -88,41 +87,35 @@
                 </div>
             </div>
         </div>
-
-        <div class="tour-desk reveal">
-            <p class="desk-label" data-i18n="tour.label">导览台 / CHOOSE YOUR ROUTE</p>
-            <div class="tour-routes">
-                <a class="route-card" style="--rc:#b03a2e" href="#exit">
-                    <h4 data-i18n="tour.r1.title">⚡ 快速路线</h4>
-                    <span class="route-who" data-i18n="tour.r1.who">招聘方 · 3 分钟</span>
-                    <p data-i18n="tour.r1.desc">中庭 → 镇馆数据 → 直达档案室取简历 PDF。不绕路。</p>
-                    <span class="route-time">ATRIUM → EXIT</span>
-                </a>
-                <a class="route-card" style="--rc:#16657a" href="#hall2">
-                    <h4 data-i18n="tour.r2.title">🔬 深度路线</h4>
-                    <span class="route-who" data-i18n="tour.r2.who">技术同行 / 面试官 · 15 分钟</span>
-                    <p data-i18n="tour.r2.desc">作品展厅（铭牌三视角）→ 影音厅 → 仪器室 → 长廊闭环。</p>
-                    <span class="route-time">HALL 2 → 3 → 5 → 1</span>
-                </a>
-                <a class="route-card" style="--rc:#1e6e42" href="#hall3">
-                    <h4 data-i18n="tour.r3.title">🚶 漫游路线</h4>
-                    <span class="route-who" data-i18n="tour.r3.who">路人 / 朋友 · 随意</span>
-                    <p data-i18n="tour.r3.desc">影音厅先看片子，阅览室看书品，长廊听故事。出口有彩蛋。</p>
-                    <span class="route-time">HALL 3 → 4 → 1</span>
-                </a>
-            </div>
-        </div>
-
-        <p class="scroll-hint">↓ <span data-i18n="atrium.scroll">向下滚动，开始参观</span></p>
     </div>
 </header>
 
 <main>
-<!-- ═══ HALL 1 经历长廊 ═══ -->
+<!-- ═══ COVER FLOW 精选集 ═══ -->
+<section class="hall" id="hits">
+    <div class="container">
+        <div class="hall-plaque reveal">
+            <span class="hall-no">SIDE A</span>
+            <h2 data-i18n="hits.title">精选集</h2>
+            <p class="hall-intro" data-i18n="hits.intro">左右拖动或用 ← → 翻唱片。项目、影片、书单，都在这张架子上。</p>
+        </div>
+
+        <div class="coverflow reveal" id="coverflow">
+            <button class="cf-arrow cf-prev" id="cfPrev" aria-label="previous">‹</button>
+            <div class="cf-stage" id="cfStage"></div>
+            <button class="cf-arrow cf-next" id="cfNext" aria-label="next">›</button>
+            <p class="cf-now"><span class="cf-now-label" data-i18n="cf.now">NOW SPINNING</span><span id="cfNowTitle"></span></p>
+        </div>
+
+        <div class="cf-detail reveal" id="cfDetail"></div>
+    </div>
+</section>
+
+<!-- ═══ 经历长廊 ═══ -->
 <section class="hall" id="hall1">
     <div class="container">
         <div class="hall-plaque reveal">
-            <span class="hall-no">HALL 01</span>
+            <span class="hall-no">SIDE B</span>
             <h2 data-i18n="hall1.title">经历长廊</h2>
             <p class="hall-intro" data-i18n="hall1.intro">从纽约的课堂到上海的加氢站，一条把数据变成判断的路。</p>
         </div>
@@ -191,140 +184,12 @@
     </div>
 </section>
 
-<!-- ═══ HALL 2 作品展厅 ═══ -->
-<section class="hall" id="hall2">
-    <div class="container">
-        <div class="hall-plaque reveal">
-            <span class="hall-no">HALL 02</span>
-            <h2 data-i18n="hall2.title">作品展厅</h2>
-            <p class="hall-intro" data-i18n="hall2.intro">每件展品配三块铭牌：业务价值给招聘方，技术细节给面试官，幕后给愿意多看一眼的人。</p>
-        </div>
-
-        <div class="exhibits">
-            <article class="exhibit reveal">
-                <div class="exhibit-head">
-                    <span class="exhibit-id">EXHIBIT 02-01</span>
-                    <span class="exhibit-cat" data-i18n="ex1.cat">工业物联网</span>
-                </div>
-                <h3 data-i18n="ex1.name">加氢站云端预警系统</h3>
-                <p class="exhibit-desc" data-i18n="ex1.desc">搭建从边缘传感器到云端的全链路数据管道，开发实时可视化看板。多 Agent 架构分别负责数据采集、清洗、分析和告警。</p>
-                <div class="exhibit-views">
-                    <div><b data-i18n="view.biz">业务价值</b><p data-i18n="ex1.biz">异常检测响应时间缩短 80%，运营团队第一次有了实时决策依据。</p></div>
-                    <div><b data-i18n="view.tech">技术细节</b><p data-i18n="ex1.tech">边缘侧数据接入 → 实时上云管道 → 可视化看板；多 Agent 分工：采集 / 清洗 / 分析 / 告警。</p></div>
-                    <div><b data-i18n="view.bts">幕后</b><p data-i18n="ex1.bts">企业内部系统，无法公开源码——但架构图可以在面试里完整讲一遍。</p></div>
-                </div>
-                <div class="exhibit-meta">
-                    <span class="exhibit-hl">▲ 80% response ↓</span>
-                    <span class="tag">IoT</span><span class="tag">Python</span><span class="tag">Cloud</span>
-                </div>
-            </article>
-
-            <article class="exhibit reveal">
-                <div class="exhibit-head">
-                    <span class="exhibit-id">EXHIBIT 02-02</span>
-                    <span class="exhibit-cat" data-i18n="ex2.cat">机器学习 × 化工</span>
-                </div>
-                <h3 data-i18n="ex2.name">压缩机预测性维护</h3>
-                <p class="exhibit-desc" data-i18n="ex2.desc">将 TensorFlow 预测模型与化工领域知识融合，构建隔膜压缩机故障预测系统，与高校联合研发。</p>
-                <div class="exhibit-views">
-                    <div><b data-i18n="view.biz">业务价值</b><p data-i18n="ex2.biz">设备故障率下降 35%，非计划停机显著减少。</p></div>
-                    <div><b data-i18n="view.tech">技术细节</b><p data-i18n="ex2.tech">TensorFlow 时序预测 + 化工机理约束；多 Agent 协作快速迭代模型。</p></div>
-                    <div><b data-i18n="view.bts">幕后</b><p data-i18n="ex2.bts">我任技术负责人。领域知识和模型哪个更重要？答案是：特征工程里的化工常识。</p></div>
-                </div>
-                <div class="exhibit-meta">
-                    <span class="exhibit-hl">▲ 35% failure ↓</span>
-                    <span class="tag">TensorFlow</span><span class="tag" data-i18n="tag.ml">预测ML</span><span class="tag" data-i18n="tag.domain">领域知识</span>
-                </div>
-            </article>
-
-            <article class="exhibit reveal">
-                <div class="exhibit-head">
-                    <span class="exhibit-id">EXHIBIT 02-03</span>
-                    <span class="exhibit-cat" data-i18n="ex3.cat">开源 / 本站</span>
-                </div>
-                <h3 data-i18n="ex3.name">本站 — 从 Matrix 到博物馆</h3>
-                <p class="exhibit-desc" data-i18n="ex3.desc">这个页面本身就是展品：Matrix 版由多 Agent 流水线构建；博物馆版同样由 AI 起草、人类验证。仓库即工作流的证明。</p>
-                <div class="exhibit-views">
-                    <div><b data-i18n="view.biz">业务价值</b><p data-i18n="ex3.biz">「AI 工程化」不是简历上的一句话——你正在看的页面就是证据。</p></div>
-                    <div><b data-i18n="view.tech">技术细节</b><p data-i18n="ex3.tech">纯 HTML/CSS/JS，零框架零依赖；GitHub Pages 托管；双语 + 双主题；体积 &lt; 500KB。</p></div>
-                    <div><b data-i18n="view.bts">幕后</b><p data-i18n="ex3.bts">git log 里能看到每一版演进：游戏 → 书架 → Matrix → 博物馆。</p></div>
-                </div>
-                <div class="exhibit-meta">
-                    <span class="exhibit-hl">▲ Built with AI agents</span>
-                    <a class="exhibit-link" href="https://github.com/steinszzh/steinszzh.github.io" target="_blank" rel="noopener"><i class="fab fa-github"></i> <span data-i18n="ex3.link">源码与构建记录</span></a>
-                </div>
-            </article>
-        </div>
-
-        <p class="more-hall reveal" data-i18n="hall2.more">更多馆藏（31 个公开仓库）在 <a href="https://github.com/steinszzh" target="_blank" rel="noopener">GitHub</a> —— 包括多 Agent 编排框架、A 股分析、硬件教程。</p>
-    </div>
-</section>
-
-<!-- ═══ HALL 3 影音厅 ═══ -->
-<section class="hall" id="hall3">
-    <div class="container">
-        <div class="hall-plaque reveal">
-            <span class="hall-no">HALL 03</span>
-            <h2 data-i18n="hall3.title">影音厅 · 数学可视化</h2>
-            <p class="hall-intro" data-i18n="hall3.intro">我用 manim 和 AI 辅助把数学画成短片。点击封面播放（B站嵌入，不占本站流量）。</p>
-        </div>
-
-        <div class="cinema">
-            <article class="screen reveal">
-                <div class="video-box" data-bvid="BV13a1FznEFw">
-                    <div class="video-cover"><span class="play-btn">▶</span><span class="cover-hint" data-i18n="video.play">点击播放 · BILIBILI</span></div>
-                </div>
-                <div class="screen-body">
-                    <h4 data-i18n="v1.title">梯度下降的几何：为什么"最陡"反而走得最慢？</h4>
-                    <p class="screen-meta">2026-11 · manim · <span data-i18n="v1.dur">10'28"</span></p>
-                    <p class="screen-note" data-i18n="v1.note">机器学习基础系列的第一支：用最直观的几何直觉讲梯度下降的坑。</p>
-                </div>
-            </article>
-
-            <article class="screen reveal">
-                <div class="video-box" data-bvid="BV16U1EzHEEM">
-                    <div class="video-cover"><span class="play-btn">▶</span><span class="cover-hint" data-i18n="video.play">点击播放 · BILIBILI</span></div>
-                </div>
-                <div class="screen-body">
-                    <h4 data-i18n="v2.title">两千年前的算法，竟写出最上头的鼓点！</h4>
-                    <p class="screen-meta">2026-11 · <span data-i18n="v2.dur">10'46"</span></p>
-                    <p class="screen-note" data-i18n="v2.note">从《几何原本》的辗转相除法到 Bjorklund 算法，再到古巴、巴西、西非的节奏——数学早就写好了鼓点。</p>
-                </div>
-            </article>
-
-            <article class="screen reveal">
-                <div class="video-box" data-bvid="BV1mayyzNE3K">
-                    <div class="video-cover"><span class="play-btn">▶</span><span class="cover-hint" data-i18n="video.play">点击播放 · BILIBILI</span></div>
-                </div>
-                <div class="screen-body">
-                    <h4 data-i18n="v3.title">为什么聊得越久，AI 越变笨？</h4>
-                    <p class="screen-meta">2026-11 · <span data-i18n="v3.dur">7'42"</span></p>
-                    <p class="screen-note" data-i18n="v3.note">用数学看懂 KV Cache 与上下文工程——也是我日常 AI 工作流的理论注脚。</p>
-                </div>
-            </article>
-
-            <article class="screen reveal">
-                <div class="video-box" data-bvid="BV1jMyhz5Eph">
-                    <div class="video-cover"><span class="play-btn">▶</span><span class="cover-hint" data-i18n="video.play">点击播放 · BILIBILI</span></div>
-                </div>
-                <div class="screen-body">
-                    <h4 data-i18n="v4.title">乐理和数学的关系</h4>
-                    <p class="screen-meta">2026-11 · <span data-i18n="v4.dur">8'18"</span></p>
-                    <p class="screen-note" data-i18n="v4.note">一个上午的实验：AI 辅助写代码做数学可视化，到底有多快？答案：半个上午。</p>
-                </div>
-            </article>
-        </div>
-
-        <p class="more-hall reveal"><span data-i18n="hall3.more">更多视频在 B 站：</span><a href="https://space.bilibili.com/3546576624552910" target="_blank" rel="noopener" data-i18n="hall3.link">无知的草履虫要学习 →</a></p>
-    </div>
-</section>
-
-<!-- ═══ HALL 4 阅览室 ═══ -->
+<!-- ═══ 书架 ═══ -->
 <section class="hall" id="hall4">
     <div class="container">
         <div class="hall-plaque reveal">
-            <span class="hall-no">HALL 04</span>
-            <h2 data-i18n="hall4.title">阅览室</h2>
+            <span class="hall-no">SIDE C</span>
+            <h2 data-i18n="hall4.title">书架</h2>
             <p class="hall-intro" data-i18n="hall4.intro">书架是比简历更诚实的自我介绍。以下全部来自我的微信读书：真实在读、真实划线。</p>
         </div>
 
@@ -597,13 +462,13 @@
     </div>
 </section>
 
-<!-- ═══ HALL 5 仪器室 ═══ -->
+<!-- ═══ 技能陈列 ═══ -->
 <section class="hall" id="hall5">
     <div class="container">
         <div class="hall-plaque reveal">
-            <span class="hall-no">HALL 05</span>
-            <h2 data-i18n="hall5.title">仪器室</h2>
-            <p class="hall-intro" data-i18n="hall5.intro">技能不是进度条，是仪器——按「能解决什么问题」陈列。</p>
+            <span class="hall-no">SIDE D</span>
+            <h2 data-i18n="hall5.title">技能陈列</h2>
+            <p class="hall-intro" data-i18n="hall5.intro">技能不是进度条，是设备——按「能解决什么问题」上架。</p>
         </div>
 
         <div class="instruments">
@@ -642,13 +507,13 @@
 </section>
 </main>
 
-<!-- ═══ 出口 · 档案室 ═══ -->
+<!-- ═══ 联系 · 隐藏音轨 ═══ -->
 <footer class="exit-hall" id="exit">
     <div class="container">
         <div class="hall-plaque reveal">
-            <span class="hall-no">EXIT</span>
-            <h2 data-i18n="exit.title">档案室 · 出口</h2>
-            <p class="hall-intro" data-i18n="exit.intro">带一份档案走，或者留个联系方式。</p>
+            <span class="hall-no">BONUS</span>
+            <h2 data-i18n="exit.title">隐藏音轨 · 联系</h2>
+            <p class="hall-intro" data-i18n="exit.intro">专辑听到这里，该留个联系方式了。</p>
         </div>
 
         <div class="archive-grid">
@@ -661,7 +526,7 @@
                 </div>
             </div>
             <div class="archive-box reveal">
-                <h3 data-i18n="exit.contact">联系馆长</h3>
+                <h3 data-i18n="exit.contact">联系我</h3>
                 <p data-i18n="exit.contact.desc">求职意向：数据工程师 · AI 工程师 · 制造业智能化（半导体 / 先进制造优先）。</p>
                 <div class="contact-row">
                     <a href="mailto:goodzzh222@hotmail.com"><i class="fas fa-envelope"></i> goodzzh222@hotmail.com</a>
@@ -671,7 +536,7 @@
             </div>
         </div>
 
-        <p class="footer-line" data-i18n="exit.copyright">© 2026 张志鸿 · 本馆由人类设计与验证，AI 智能体加速建造 · 开馆时间：全天</p>
+        <p class="footer-line" data-i18n="exit.copyright">© 2026 张志鸿 · 人类设计与验证，AI 智能体加速 · 循环播放中 ↻</p>
     </div>
 </footer>
 

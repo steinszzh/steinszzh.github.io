@@ -1,36 +1,33 @@
 /**
- * ZHANG MUSEUM — 张志鸿纪念馆
- * i18n · 开馆/闭馆双主题 · 滚动显现 · B站懒加载 · Matrix雨（闭馆限定）
+ * 志鸿精选集 · GREATEST HITS
+ * i18n · 日/夜双主题 · Cover Flow · 滚动显现 · Matrix雨（夜间限定）
  */
 
 // ════════════════════════════════════════════
-// I18N
+// I18N（页面静态文案）
 // ════════════════════════════════════════════
 const i18n = {
     zh: {
-        'nav.hall1': '长廊', 'nav.hall2': '展厅', 'nav.hall3': '影音厅',
-        'nav.hall4': '阅览室', 'nav.hall5': '仪器室', 'nav.exit': '档案室',
-        'nav.theme': '闭馆', 'nav.pdf': '简历',
+        'nav.hits': '精选集', 'nav.hall1': '经历', 'nav.hall4': '书架', 'nav.hall5': '技能', 'nav.exit': '联系',
+        'nav.theme': '夜间', 'nav.pdf': '简历',
 
-        'atrium.name': '张志鸿纪念馆',
-        'atrium.role': '工业数据 × AI 工程师 —— 一座关于「让机器理解世界」的小型博物馆',
-        'atrium.who.label': "馆长手记 / CURATOR'S NOTE",
-        'atrium.who': '化工 × 数学 × AI 交叉背景。<b>八年旅美</b>，三年工业一线。白天让 IoT 数据上云、让压缩机少停机；晚上用 manim 把数学画成视频。我相信 <b>AI 放大工程判断</b>，而不是替代它。',
-        'atrium.status': '求职中 · OPEN TO WORK',
-        'atrium.loc': '中国 · 上海',
-        'atrium.impact.label': '镇馆数据 / SELECTED IMPACT',
-        'atrium.scroll': '向下滚动，开始参观',
+        'hero.name': '志鸿精选集',
+        'hero.role': '工业数据 × AI 工程师 —— 把项目、影片和书，做成一张可以翻阅的专辑',
+        'hero.who.label': 'LINER NOTES /  liner 笔记',
+        'hero.who': '化工 × 数学 × AI 交叉背景。<b>八年旅美</b>，三年工业一线。白天让 IoT 数据上云、让压缩机少停机；晚上用 manim 把数学画成视频。我相信 <b>AI 放大工程判断</b>，而不是替代它。',
+        'hero.status': '求职中 · OPEN TO WORK',
+        'hero.loc': '中国 · 上海',
+        'hero.impact.label': 'CHART POSITIONS / 上榜成绩',
         'impact.1': '异常响应提速 — 加氢站 IoT 预警系统',
         'impact.2': '设备故障率下降 — 预测性维护看板',
         'impact.3': '原型周期压缩 — AI 智能体工程工作流',
 
-        'tour.label': '导览台 / CHOOSE YOUR ROUTE',
-        'tour.r1.title': '⚡ 快速路线', 'tour.r1.who': '招聘方 · 3 分钟',
-        'tour.r1.desc': '中庭 → 镇馆数据 → 直达档案室取简历 PDF。不绕路。',
-        'tour.r2.title': '🔬 深度路线', 'tour.r2.who': '技术同行 / 面试官 · 15 分钟',
-        'tour.r2.desc': '作品展厅（铭牌三视角）→ 影音厅 → 仪器室 → 长廊闭环。',
-        'tour.r3.title': '🚶 漫游路线', 'tour.r3.who': '路人 / 朋友 · 随意',
-        'tour.r3.desc': '影音厅先看片子，阅览室看书品，长廊听故事。出口有彩蛋。',
+        'hits.title': '精选集',
+        'hits.intro': '左右拖动或用 ← → 翻唱片。项目、影片、书单，都在这张架子上。',
+        'cf.now': 'NOW SPINNING',
+        'cf.play': '▶ 播放',
+        'cf.open': '打开',
+        'view.biz': '业务价值', 'view.tech': '技术细节', 'view.bts': '幕后',
 
         'hall1.title': '经历长廊',
         'hall1.intro': '从纽约的课堂到上海的加氢站，一条把数据变成判断的路。',
@@ -53,42 +50,7 @@ const i18n = {
         'edu1.school': '耶希瓦大学', 'edu1.degree': '理学硕士，数据分析与可视化', 'edu1.time': '2019 — 2021 | 纽约',
         'edu2.school': '加尔文大学', 'edu2.degree': '理学学士，数学（辅修工程/化学）', 'edu2.time': '2012 — 2017 | 密歇根',
 
-        'hall2.title': '作品展厅',
-        'hall2.intro': '每件展品配三块铭牌：业务价值给招聘方，技术细节给面试官，幕后给愿意多看一眼的人。',
-        'view.biz': '业务价值', 'view.tech': '技术细节', 'view.bts': '幕后',
-        'ex1.cat': '工业物联网', 'ex1.name': '加氢站云端预警系统',
-        'ex1.desc': '搭建从边缘传感器到云端的全链路数据管道，开发实时可视化看板。多 Agent 架构分别负责数据采集、清洗、分析和告警。',
-        'ex1.biz': '异常检测响应时间缩短 80%，运营团队第一次有了实时决策依据。',
-        'ex1.tech': '边缘侧数据接入 → 实时上云管道 → 可视化看板；多 Agent 分工：采集 / 清洗 / 分析 / 告警。',
-        'ex1.bts': '企业内部系统，无法公开源码——但架构图可以在面试里完整讲一遍。',
-        'ex2.cat': '机器学习 × 化工', 'ex2.name': '压缩机预测性维护',
-        'ex2.desc': '将 TensorFlow 预测模型与化工领域知识融合，构建隔膜压缩机故障预测系统，与高校联合研发。',
-        'ex2.biz': '设备故障率下降 35%，非计划停机显著减少。',
-        'ex2.tech': 'TensorFlow 时序预测 + 化工机理约束；多 Agent 协作快速迭代模型。',
-        'ex2.bts': '我任技术负责人。领域知识和模型哪个更重要？答案是：特征工程里的化工常识。',
-        'ex3.cat': '开源 / 本站', 'ex3.name': '本站 — 从 Matrix 到博物馆',
-        'ex3.desc': '这个页面本身就是展品：Matrix 版由多 Agent 流水线构建；博物馆版同样由 AI 起草、人类验证。仓库即工作流的证明。',
-        'ex3.biz': '「AI 工程化」不是简历上的一句话——你正在看的页面就是证据。',
-        'ex3.tech': '纯 HTML/CSS/JS，零框架零依赖；GitHub Pages 托管；双语 + 双主题；体积 < 500KB。',
-        'ex3.bts': 'git log 里能看到每一版演进：游戏 → 书架 → Matrix → 博物馆。',
-        'ex3.link': '源码与构建记录',
-        'hall2.more': '更多馆藏（31 个公开仓库）在 <a href="https://github.com/steinszzh" target="_blank" rel="noopener">GitHub</a> —— 包括多 Agent 编排框架、A 股分析、硬件教程。',
-        'tag.ml': '预测ML', 'tag.domain': '领域知识',
-
-        'hall3.title': '影音厅 · 数学可视化',
-        'hall3.intro': '我用 manim 和 AI 辅助把数学画成短片。点击封面播放（B站嵌入，不占本站流量）。',
-        'video.play': '点击播放 · BILIBILI',
-        'v1.title': '梯度下降的几何：为什么"最陡"反而走得最慢？', 'v1.dur': "10'28\"",
-        'v1.note': '机器学习基础系列的第一支：用最直观的几何直觉讲梯度下降的坑。',
-        'v2.title': '两千年前的算法，竟写出最上头的鼓点！', 'v2.dur': "10'46\"",
-        'v2.note': '从《几何原本》的辗转相除法到 Bjorklund 算法，再到古巴、巴西、西非的节奏——数学早就写好了鼓点。',
-        'v3.title': '为什么聊得越久，AI 越变笨？', 'v3.dur': "7'42\"",
-        'v3.note': '用数学看懂 KV Cache 与上下文工程——也是我日常 AI 工作流的理论注脚。',
-        'v4.title': '乐理和数学的关系', 'v4.dur': "8'18\"",
-        'v4.note': '一个上午的实验：AI 辅助写代码做数学可视化，到底有多快？答案：半个上午。',
-        'hall3.more': '更多视频在 B 站：', 'hall3.link': '无知的草履虫要学习 →',
-
-        'hall4.title': '阅览室',
+        'hall4.title': '书架',
         'hall4.intro': '书架是比简历更诚实的自我介绍。以下全部来自我的微信读书：真实在读、真实划线。',
         'shelf.stat_shelf': '在架', 'shelf.stat_read': '读过', 'shelf.stat_finish': '读完', 'shelf.stat_notes': '笔记',
         'shelf.f_all': '全部', 'shelf.f_taleb': '塔勒布', 'shelf.f_feynman': '费曼', 'shelf.f_kk': '凯文·凯利', 'shelf.f_sys': '系统与智能',
@@ -129,8 +91,8 @@ const i18n = {
         'book15.title': '信号与噪声', 'book15.quote': '「信号是真相，噪声是让我们远离真相的东西。」',
         'book15.why': '数据时代的预测科学：分清信号和噪声。加氢站预警系统的核心难题——传感器流里九成是噪声：把噪声当信号会累死运维，把信号当噪声会漏掉事故。',
 
-        'hall5.title': '仪器室',
-        'hall5.intro': '技能不是进度条，是仪器——按「能解决什么问题」陈列。',
+        'hall5.title': '技能陈列',
+        'hall5.intro': '技能不是进度条，是设备——按「能解决什么问题」上架。',
         'inst1.purpose': '让数据说话', 'inst1.sub': '分析 · 建模 · 可视化',
         'inst2.purpose': '让机器预测', 'inst2.sub': '机器学习 · 时序 · 故障预测',
         'inst3.purpose': '让产线在线', 'inst3.sub': '工业 IoT · 边缘到云',
@@ -141,42 +103,39 @@ const i18n = {
         'tag.multiagent': '多 Agent 编排', 'tag.math': '数学建模', 'tag.chem': '化工机理', 'tag.sci': '科学写作',
         'skillcard4.zh': '中文（母语）', 'skillcard4.en': '英文（专业级，旅美 8 年）',
 
-        'exit.title': '档案室 · 出口',
-        'exit.intro': '带一份档案走，或者留个联系方式。',
+        'exit.title': '隐藏音轨 · 联系',
+        'exit.intro': '专辑听到这里，该留个联系方式了。',
         'exit.docs': '简历档案',
         'exit.docs.desc': '中英双语 PDF，2026-10 通用版。面试中提到的每个数字都能在这里找到出处。',
         'exit.pdf.zh': '中文简历', 'exit.pdf.en': 'English Résumé',
-        'exit.contact': '联系馆长',
+        'exit.contact': '联系我',
         'exit.contact.desc': '求职意向：数据工程师 · AI 工程师 · 制造业智能化（半导体 / 先进制造优先）。',
-        'exit.copyright': '© 2026 张志鸿 · 本馆由人类设计与验证，AI 智能体加速建造 · 开馆时间：全天'
+        'exit.copyright': '© 2026 张志鸿 · 人类设计与验证，AI 智能体加速 · 循环播放中 ↻'
     },
 
     en: {
-        'nav.hall1': 'Gallery', 'nav.hall2': 'Exhibits', 'nav.hall3': 'Cinema',
-        'nav.hall4': 'Reading Room', 'nav.hall5': 'Instruments', 'nav.exit': 'Archive',
+        'nav.hits': 'Hits', 'nav.hall1': 'Journey', 'nav.hall4': 'Books', 'nav.hall5': 'Gear', 'nav.exit': 'Contact',
         'nav.theme': 'After Dark', 'nav.pdf': 'Résumé',
 
-        'atrium.name': 'ZHIHONG ZHANG MUSEUM',
-        'atrium.role': 'Industrial Data × AI Engineer — a small museum about making machines understand the world',
-        'atrium.who.label': "CURATOR'S NOTE",
-        'atrium.who': 'ChemE × Math × AI. <b>8 years in the US</b>, 3 years on the industrial frontline. By day I stream IoT data to the cloud and keep compressors running; by night I turn math into manim films. I believe <b>AI multiplies engineering judgment</b> — it never replaces it.',
-        'atrium.status': 'OPEN TO WORK',
-        'atrium.loc': 'Shanghai, China',
-        'atrium.impact.label': 'SELECTED IMPACT',
-        'atrium.scroll': 'Scroll down to begin the tour',
+        'hero.name': 'GREATEST HITS',
+        'hero.role': 'Industrial Data × AI Engineer — projects, films and books, pressed onto one browsable album',
+        'hero.who.label': 'LINER NOTES',
+        'hero.who': 'ChemE × Math × AI. <b>8 years in the US</b>, 3 years on the industrial frontline. By day I stream IoT data to the cloud and keep compressors running; by night I turn math into manim films. I believe <b>AI multiplies engineering judgment</b> — it never replaces it.',
+        'hero.status': 'OPEN TO WORK',
+        'hero.loc': 'Shanghai, China',
+        'hero.impact.label': 'CHART POSITIONS',
         'impact.1': 'faster anomaly response — H2 station IoT warning system',
         'impact.2': 'lower equipment failure rate — predictive maintenance dashboards',
         'impact.3': 'prototyping cycle — agentic AI engineering workflows',
 
-        'tour.label': 'INFORMATION DESK / CHOOSE YOUR ROUTE',
-        'tour.r1.title': '⚡ Express Route', 'tour.r1.who': 'Recruiters · 3 min',
-        'tour.r1.desc': 'Atrium → impact numbers → straight to the Archive for the PDF. No detours.',
-        'tour.r2.title': '🔬 Deep Route', 'tour.r2.who': 'Engineers / interviewers · 15 min',
-        'tour.r2.desc': 'Exhibits (three-view plaques) → Cinema → Instruments → Gallery loop.',
-        'tour.r3.title': '🚶 Wander Route', 'tour.r3.who': 'Friends & passers-by · anytime',
-        'tour.r3.desc': 'Films first, bookshelf for taste, gallery for stories. An Easter egg awaits at the exit.',
+        'hits.title': 'The Collection',
+        'hits.intro': 'Drag or use ← → to flip through. Projects, films and reading lists live on this shelf.',
+        'cf.now': 'NOW SPINNING',
+        'cf.play': '▶ Play',
+        'cf.open': 'Open',
+        'view.biz': 'Business Value', 'view.tech': 'Technical Detail', 'view.bts': 'Behind the Scenes',
 
-        'hall1.title': 'The Gallery of Experience',
+        'hall1.title': 'The Journey',
         'hall1.intro': 'From a New York classroom to a Shanghai hydrogen station — a road that turns data into judgment.',
         'job1.company': 'Sinopec Hydrogen Energy (Shanghai)', 'job1.role': 'IT Operations & Data Analyst',
         'job1.bullet1': 'Built edge sensor data platform with real-time cloud streaming, cutting anomaly detection response by 80%',
@@ -197,42 +156,7 @@ const i18n = {
         'edu1.school': 'Yeshiva University', 'edu1.degree': 'M.S. Data Analytics and Visualization', 'edu1.time': '2019 — 2021 | New York',
         'edu2.school': 'Calvin University', 'edu2.degree': 'B.S. Mathematics (Minors: Engineering/Chemistry)', 'edu2.time': '2012 — 2017 | Michigan',
 
-        'hall2.title': 'Exhibition Hall',
-        'hall2.intro': 'Every exhibit carries three plaques: business value for recruiters, technical detail for interviewers, and the backstory for those who linger.',
-        'view.biz': 'Business Value', 'view.tech': 'Technical Detail', 'view.bts': 'Behind the Scenes',
-        'ex1.cat': 'Industrial IoT', 'ex1.name': 'H2 Station Cloud Warning System',
-        'ex1.desc': 'End-to-end data pipeline from edge sensors to cloud with a real-time dashboard. Multi-agent architecture for collection, cleaning, analysis, and alerting.',
-        'ex1.biz': 'Anomaly response time cut by 80% — the ops team got real-time decision support for the first time.',
-        'ex1.tech': 'Edge ingestion → real-time cloud streaming → dashboards; agents split across collect / clean / analyze / alert.',
-        'ex1.bts': 'Proprietary system, source not public — but I can walk through the full architecture in an interview.',
-        'ex2.cat': 'ML × Chemical Engineering', 'ex2.name': 'Compressor Predictive Maintenance',
-        'ex2.desc': 'TensorFlow predictive models fused with chemical domain knowledge for diaphragm compressors, developed jointly with a university partner.',
-        'ex2.biz': 'Equipment failure rate down 35%; unplanned downtime significantly reduced.',
-        'ex2.tech': 'TensorFlow time-series forecasting + process-mechanism constraints; multi-agent iteration loops.',
-        'ex2.bts': 'I was the technical lead. Domain knowledge or model — which matters more? The chemical common sense inside the feature engineering.',
-        'ex3.cat': 'Open Source / This Site', 'ex3.name': 'This Site — from Matrix to Museum',
-        'ex3.desc': 'This page is itself an exhibit: the Matrix edition was built by a multi-agent pipeline; the museum edition was likewise AI-drafted and human-verified. The repo proves the workflow.',
-        'ex3.biz': '"AI engineering" is not a résumé line — the page you are reading is the evidence.',
-        'ex3.tech': 'Pure HTML/CSS/JS, zero frameworks; GitHub Pages; bilingual + dual theme; under 500KB total.',
-        'ex3.bts': 'The git log tells the evolution: game → bookshelf → Matrix → museum.',
-        'ex3.link': 'Source & build log',
-        'hall2.more': 'More in the collection (31 public repos) on <a href="https://github.com/steinszzh" target="_blank" rel="noopener">GitHub</a> — a multi-agent orchestration framework, A-share analysis, hardware tutorials.',
-        'tag.ml': 'Predictive ML', 'tag.domain': 'Domain Knowledge',
-
-        'hall3.title': 'Cinema · Math Visualized',
-        'hall3.intro': 'I turn math into short films with manim and AI assistance. Click a cover to play (embedded from Bilibili, zero cost to this site).',
-        'video.play': 'PLAY · BILIBILI',
-        'v1.title': 'The Geometry of Gradient Descent: why the "steepest" step walks slowest', 'v1.dur': "10'28\"",
-        'v1.note': 'First of the ML-fundamentals series: gradient descent\'s traps, told through pure geometric intuition.',
-        'v2.title': 'A 2,000-year-old algorithm writes the catchiest drum beats', 'v2.dur': "10'46\"",
-        'v2.note': 'From Euclid\'s division algorithm to Bjorklund, to the rhythms of Cuba, Brazil and West Africa — math wrote the drumline long ago.',
-        'v3.title': 'Why does AI get dumber the longer you chat?', 'v3.dur': "7'42\"",
-        'v3.note': 'KV Cache and context engineering explained with math — the theory behind my daily AI workflow.',
-        'v4.title': 'The Math Inside Music Theory', 'v4.dur': "8'18\"",
-        'v4.note': 'A one-morning experiment: how fast is AI-assisted math visualization? Answer: half a morning.',
-        'hall3.more': 'More films on Bilibili: ', 'hall3.link': '无知的草履虫要学习 →',
-
-        'hall4.title': 'Reading Room',
+        'hall4.title': 'Bookshelf',
         'hall4.intro': 'A bookshelf is a more honest self-introduction than a résumé. Everything below is from my WeRead — real books, real highlights.',
         'shelf.stat_shelf': 'On shelf', 'shelf.stat_read': 'Started', 'shelf.stat_finish': 'Finished', 'shelf.stat_notes': 'Notes',
         'shelf.f_all': 'All', 'shelf.f_taleb': 'Taleb', 'shelf.f_feynman': 'Feynman', 'shelf.f_kk': 'Kevin Kelly', 'shelf.f_sys': 'Systems & AI',
@@ -273,8 +197,8 @@ const i18n = {
         'book15.title': 'The Signal and the Noise', 'book15.quote': '"The signal is the truth. The noise is what distracts us from the truth."',
         'book15.why': 'The science of prediction in the age of data: telling signal from noise. The core problem of the H2-station warning system — ninety percent of the sensor stream is noise: treat noise as signal and you exhaust the ops team; treat signal as noise and you miss the accident.',
 
-        'hall5.title': 'Instrument Room',
-        'hall5.intro': 'Skills are not progress bars — they are instruments, displayed by the problem they solve.',
+        'hall5.title': 'The Gear Rack',
+        'hall5.intro': 'Skills are not progress bars — they are gear, racked by the problem they solve.',
         'inst1.purpose': 'Make data speak', 'inst1.sub': 'Analysis · modeling · visualization',
         'inst2.purpose': 'Make machines predict', 'inst2.sub': 'ML · time series · failure prediction',
         'inst3.purpose': 'Keep the line online', 'inst3.sub': 'Industrial IoT · edge to cloud',
@@ -285,33 +209,124 @@ const i18n = {
         'tag.multiagent': 'Multi-agent orchestration', 'tag.math': 'Math modeling', 'tag.chem': 'Process mechanisms', 'tag.sci': 'Science writing',
         'skillcard4.zh': 'Mandarin (native)', 'skillcard4.en': 'English (professional, 8 yrs in the US)',
 
-        'exit.title': 'Archive · Exit',
-        'exit.intro': 'Take a dossier with you, or leave a message.',
+        'exit.title': 'Hidden Track · Contact',
+        'exit.intro': 'You\'ve reached the end of the album — leave a contact.',
         'exit.docs': 'Résumé Archive',
         'exit.docs.desc': 'Bilingual PDFs, 2026-10 general edition. Every number mentioned in an interview traces back to these pages.',
         'exit.pdf.zh': '中文简历', 'exit.pdf.en': 'English Résumé',
-        'exit.contact': 'Contact the Curator',
+        'exit.contact': 'Contact Me',
         'exit.contact.desc': 'Open to: Data Engineer · AI Engineer · manufacturing intelligence (semiconductor / advanced manufacturing preferred).',
-        'exit.copyright': '© 2026 Zhihong Zhang · Designed & verified by a human, accelerated by AI agents · Open all day'
+        'exit.copyright': '© 2026 Zhihong Zhang · Designed & verified by a human, accelerated by AI agents · Now looping ↻'
     }
 };
 
 // ════════════════════════════════════════════
+// ALBUMS — Cover Flow 数据
+// ════════════════════════════════════════════
+const ALBUMS = [
+    { type: 'project', hue: 152, cat: { zh: '工业物联网', en: 'INDUSTRIAL IOT' },
+      title: { zh: '加氢站云端预警系统', en: 'H2 Station Cloud Warning' },
+      desc: { zh: '搭建从边缘传感器到云端的全链路数据管道，开发实时可视化看板。多 Agent 架构分别负责数据采集、清洗、分析和告警。',
+              en: 'End-to-end pipeline from edge sensors to cloud with a real-time dashboard. Multi-agent architecture for collection, cleaning, analysis, alerting.' },
+      biz: { zh: '异常检测响应时间缩短 80%，运营团队第一次有了实时决策依据。', en: 'Anomaly response cut by 80% — the ops team got real-time decision support for the first time.' },
+      tech: { zh: '边缘侧数据接入 → 实时上云管道 → 可视化看板；多 Agent 分工：采集 / 清洗 / 分析 / 告警。', en: 'Edge ingestion → real-time cloud streaming → dashboards; agents split across collect / clean / analyze / alert.' },
+      bts: { zh: '企业内部系统，无法公开源码——但架构图可以在面试里完整讲一遍。', en: 'Proprietary system, source not public — but I can walk through the full architecture in an interview.' },
+      hl: '▲ 80% response ↓', tags: ['IoT', 'Python', 'Cloud'] },
+
+    { type: 'project', hue: 24, cat: { zh: '机器学习 × 化工', en: 'ML × CHEM ENG' },
+      title: { zh: '压缩机预测性维护', en: 'Compressor Predictive Maintenance' },
+      desc: { zh: '将 TensorFlow 预测模型与化工领域知识融合，构建隔膜压缩机故障预测系统，与高校联合研发。',
+              en: 'TensorFlow predictive models fused with chemical domain knowledge, developed jointly with a university partner.' },
+      biz: { zh: '设备故障率下降 35%，非计划停机显著减少。', en: 'Equipment failure rate down 35%; unplanned downtime significantly reduced.' },
+      tech: { zh: 'TensorFlow 时序预测 + 化工机理约束；多 Agent 协作快速迭代模型。', en: 'TensorFlow time-series forecasting + process-mechanism constraints; multi-agent iteration loops.' },
+      bts: { zh: '我任技术负责人。领域知识和模型哪个更重要？答案是：特征工程里的化工常识。', en: 'I was the technical lead. Domain knowledge or model? The chemical common sense inside the feature engineering.' },
+      hl: '▲ 35% failure ↓', tags: ['TensorFlow', 'ML', 'Domain'] },
+
+    { type: 'project', hue: 262, cat: { zh: '开源 / 本站', en: 'OPEN SOURCE' },
+      title: { zh: '本站 — 从 Matrix 到精选集', en: 'This Site — Matrix to Hits' },
+      desc: { zh: '这个页面本身就是作品：Matrix 版由多 Agent 流水线构建；精选集版同样由 AI 起草、人类验证。仓库即工作流的证明。',
+              en: 'This page is itself the work: the Matrix edition was built by a multi-agent pipeline; this edition was AI-drafted and human-verified.' },
+      biz: { zh: '「AI 工程化」不是简历上的一句话——你正在看的页面就是证据。', en: '"AI engineering" is not a résumé line — the page you are reading is the evidence.' },
+      tech: { zh: '纯 HTML/CSS/JS，零框架零依赖；GitHub Pages 托管；双语 + 双主题；Cover Flow 用 CSS 3D 实现。', en: 'Pure HTML/CSS/JS, zero frameworks; GitHub Pages; bilingual + dual theme; Cover Flow in pure CSS 3D.' },
+      bts: { zh: 'git log 里能看到每一版演进：游戏 → 书架 → Matrix → 精选集。', en: 'The git log tells the evolution: game → bookshelf → Matrix → greatest hits.' },
+      hl: '▲ Built with AI agents', tags: ['CSS 3D', 'i18n', 'Pages'],
+      link: 'https://github.com/steinszzh/steinszzh.github.io' },
+
+    { type: 'video', hue: 210, bvid: 'BV13a1FznEFw', dur: "10'28\"",
+      cat: { zh: '数学可视化', en: 'MATH VISUALIZED' },
+      title: { zh: '梯度下降的几何', en: 'The Geometry of Gradient Descent' },
+      desc: { zh: '为什么"最陡"反而走得最慢？机器学习基础系列第一支，用最直观的几何直觉讲梯度下降的坑。',
+              en: 'Why does the "steepest" step walk slowest? First of the ML-fundamentals series — gradient descent\'s traps via pure geometry.' } },
+
+    { type: 'video', hue: 340, bvid: 'BV16U1EzHEEM', dur: "10'46\"",
+      cat: { zh: '数学 × 音乐', en: 'MATH × MUSIC' },
+      title: { zh: '两千年前的算法写鼓点', en: 'A 2,000-Year-Old Drum Machine' },
+      desc: { zh: '从《几何原本》的辗转相除法到 Bjorklund 算法，再到古巴、巴西、西非的节奏——数学早就写好了鼓点。',
+              en: 'From Euclid\'s algorithm to Bjorklund, to the rhythms of Cuba, Brazil and West Africa — math wrote the drumline long ago.' } },
+
+    { type: 'video', hue: 190, bvid: 'BV1mayyzNE3K', dur: "7'42\"",
+      cat: { zh: 'AI 科普', en: 'AI EXPLAINED' },
+      title: { zh: '为什么聊得越久，AI 越变笨？', en: 'Why AI Gets Dumber as You Chat' },
+      desc: { zh: '用数学看懂 KV Cache 与上下文工程——也是我日常 AI 工作流的理论注脚。',
+              en: 'KV Cache and context engineering explained with math — the theory behind my daily AI workflow.' } },
+
+    { type: 'video', hue: 45, bvid: 'BV1jMyhz5Eph', dur: "8'18\"",
+      cat: { zh: '数学 × 乐理', en: 'MATH × THEORY' },
+      title: { zh: '乐理和数学的关系', en: 'The Math Inside Music Theory' },
+      desc: { zh: '一个上午的实验：AI 辅助写代码做数学可视化，到底有多快？答案：半个上午。',
+              en: 'A one-morning experiment: how fast is AI-assisted math visualization? Answer: half a morning.' } },
+
+    { type: 'books', hue: 8, anchor: '#hall4', filter: 'sf-taleb',
+      cat: { zh: '书单 · 五部曲', en: 'READING · SERIES' },
+      title: { zh: '塔勒布：不确定性五部曲', en: 'Taleb: The Incerto' },
+      quote: { zh: '「历史不会爬行，只会跳跃。」——《黑天鹅》', en: '"History does not crawl, it jumps." — The Black Swan' },
+      why: { zh: '五本全部读完。越压越强的系统观、幸存者偏差、Skin in the Game——我的工作方法论一半是这套书。',
+             en: 'All five finished. Antifragility, survivorship bias, skin in the game — half of my working method comes from this series.' } },
+
+    { type: 'books', hue: 205, anchor: '#hall4', filter: 'sf-feynman',
+      cat: { zh: '书单 · 科学精神', en: 'READING · SCIENCE' },
+      title: { zh: '费曼：发现的乐趣', en: 'Feynman: The Pleasure of Finding Out' },
+      quote: { zh: '「第一原则是：你不能欺骗自己——而你恰恰是最容易被自己欺骗的人。」', en: '"You must not fool yourself — and you are the easiest person to fool."' },
+      why: { zh: '我的工程诚实教材：AI 生成的代码，能验证的才合并。', en: 'My textbook on engineering honesty: AI-generated code gets merged only if I can verify it.' } },
+
+    { type: 'books', hue: 285, anchor: '#hall4', filter: 'sf-kk',
+      cat: { zh: '书单 · 技术预言', en: 'READING · PROPHECY' },
+      title: { zh: '凯文·凯利：失控与必然', en: 'Kevin Kelly: Out of Control' },
+      quote: { zh: '「机器正在生物化，而生物正在工程化。」——《失控》', en: '"Machines are becoming biological, and biology is becoming engineered."' },
+      why: { zh: '1994 年写透了我 2026 年的日常：分布式智能、自组织、蜂群思维。多 Agent 编排的哲学全在这里。', en: 'Written in 1994, it describes my 2026: distributed intelligence, self-organization, swarm thinking.' } },
+
+    { type: 'books', hue: 160, anchor: '#hall4', filter: 'sf-sys',
+      cat: { zh: '书单 · 系统与智能', en: 'READING · SYSTEMS' },
+      title: { zh: '系统 × 智能：工程师的另一半书架', en: 'Systems × Intelligence' },
+      quote: { zh: '「大脑不是单一智能，而是无数各司其职的小智能体的社会。」——《心智社会》', en: '"The brain is a society of countless small, specialized agents." — The Society of Mind' },
+      why: { zh: 'Minsky 1986 年的书，是我今天多 Agent 工作流的理论原型；Meadows 教我改结构而不是改零件。', en: 'Minsky\'s 1986 book is the blueprint of my multi-agent workflows; Meadows taught me to fix structures, not parts.' } },
+
+    { type: 'link', hue: 222, href: 'https://github.com/steinszzh',
+      cat: { zh: 'B面 · 更多馆藏', en: 'B-SIDE · ARCHIVE' },
+      title: { zh: 'GitHub：31 个公开仓库', en: 'GitHub: 31 Public Repos' },
+      desc: { zh: '多 Agent 编排框架 agent-orchestra、Hermes 技能集、A 股热力图分析、硬件折腾笔记……完整的我在仓库里。',
+              en: 'A multi-agent orchestration framework, Hermes skill collections, A-share analysis, hardware notes — the full me lives in repos.' } }
+];
+
+// ════════════════════════════════════════════
 // State & i18n engine
 // ════════════════════════════════════════════
-let currentLang = localStorage.getItem('museum-lang') || 'zh';
+let currentLang = localStorage.getItem('gh-lang') || 'zh';
+
+function t(key) { return (i18n[currentLang] && i18n[currentLang][key]) || key; }
 
 function applyLang(lang) {
     currentLang = lang;
     document.documentElement.lang = lang === 'zh' ? 'zh' : 'en';
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        const dict = i18n[lang];
-        if (dict && dict[key] !== undefined) el.innerHTML = dict[key];
+        if (i18n[lang] && i18n[lang][key] !== undefined) el.innerHTML = i18n[lang][key];
     });
     const pdfBtn = document.getElementById('pdfBtn');
     if (pdfBtn) pdfBtn.href = lang === 'zh' ? './resume_zh.pdf' : './resume_en.pdf';
-    localStorage.setItem('museum-lang', lang);
+    localStorage.setItem('gh-lang', lang);
+    renderCoverflow();
+    renderDetail();
 }
 
 document.getElementById('langToggle').addEventListener('click', () => {
@@ -319,33 +334,31 @@ document.getElementById('langToggle').addEventListener('click', () => {
 });
 
 // ════════════════════════════════════════════
-// Theme: 开馆 / 闭馆
+// Theme
 // ════════════════════════════════════════════
 const themeBtn = document.getElementById('themeToggle');
 let rainStarted = false;
 
-function setTheme(t) {
-    document.documentElement.setAttribute('data-theme', t);
+function setTheme(th) {
+    document.documentElement.setAttribute('data-theme', th);
     const label = themeBtn.querySelector('[data-i18n]');
     const icon = themeBtn.querySelector('.icon');
-    if (t === 'closed') {
+    if (th === 'closed') {
         icon.textContent = '☀️';
-        label.textContent = currentLang === 'zh' ? '开馆' : 'Open';
+        label.textContent = currentLang === 'zh' ? '日间' : 'Daylight';
         if (!rainStarted) { initRain(); rainStarted = true; }
     } else {
         icon.textContent = '🌙';
-        label.textContent = currentLang === 'zh' ? '闭馆' : 'After Dark';
+        label.textContent = currentLang === 'zh' ? '夜间' : 'After Dark';
     }
-    localStorage.setItem('museum-theme', t);
+    localStorage.setItem('gh-theme', th);
 }
-
 themeBtn.addEventListener('click', () => {
-    const cur = document.documentElement.getAttribute('data-theme');
-    setTheme(cur === 'closed' ? 'open' : 'closed');
+    setTheme(document.documentElement.getAttribute('data-theme') === 'closed' ? 'open' : 'closed');
 });
 
 // ════════════════════════════════════════════
-// Matrix rain (闭馆限定)
+// Matrix rain (夜间限定)
 // ════════════════════════════════════════════
 function initRain() {
     const canvas = document.getElementById('rainCanvas');
@@ -353,7 +366,6 @@ function initRain() {
     let w, h, drops;
     const fontSize = 15;
     const chars = 'アイウエオカキクケコサシスセソ01ZHANG';
-
     function resize() {
         w = canvas.width = window.innerWidth;
         h = canvas.height = window.innerHeight;
@@ -361,7 +373,6 @@ function initRain() {
     }
     resize();
     window.addEventListener('resize', resize);
-
     (function draw() {
         if (document.documentElement.getAttribute('data-theme') !== 'closed') {
             ctx.clearRect(0, 0, w, h);
@@ -373,14 +384,139 @@ function initRain() {
         ctx.fillStyle = '#0f5';
         ctx.font = fontSize + 'px monospace';
         drops.forEach((y, i) => {
-            const ch = chars[Math.floor(Math.random() * chars.length)];
-            ctx.fillText(ch, i * fontSize, y * fontSize);
+            ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * fontSize, y * fontSize);
             if (y * fontSize > h && Math.random() > 0.975) drops[i] = 0;
             drops[i]++;
         });
         requestAnimationFrame(draw);
     })();
 }
+
+// ════════════════════════════════════════════
+// COVER FLOW
+// ════════════════════════════════════════════
+const stage = document.getElementById('cfStage');
+const detail = document.getElementById('cfDetail');
+let cfIndex = 0;
+const SPACING = () => window.innerWidth < 900 ? 130 : 185;
+
+function coverGradient(hue) {
+    return `linear-gradient(135deg, hsl(${hue},48%,30%) 0%, hsl(${hue + 18},55%,42%) 55%, hsl(${hue + 36},60%,52%) 100%)`;
+}
+
+function renderCoverflow() {
+    stage.innerHTML = '';
+    ALBUMS.forEach((a, i) => {
+        const el = document.createElement('div');
+        el.className = 'cf-item';
+        el.dataset.idx = i;
+        el.innerHTML = `<div class="cf-cover" style="background:${coverGradient(a.hue)}">
+            <span class="cf-cat">${a.cat[currentLang]}</span>
+            <span class="cf-title">${a.title[currentLang]}</span>
+            <span class="cf-foot"><span>ZH-${String(i + 1).padStart(2, '0')}</span><span class="cf-type">${a.type.toUpperCase()}</span></span>
+        </div>`;
+        el.addEventListener('click', () => { if (i !== cfIndex) setIndex(i); });
+        stage.appendChild(el);
+    });
+    layout();
+}
+
+function layout() {
+    const items = stage.children;
+    for (let i = 0; i < items.length; i++) {
+        const off = i - cfIndex;
+        const abs = Math.abs(off);
+        const el = items[i];
+        if (abs > 3) { el.style.opacity = '0'; el.style.pointerEvents = 'none'; continue; }
+        el.style.pointerEvents = 'auto';
+        el.style.opacity = abs === 0 ? '1' : String(1 - abs * 0.22);
+        el.style.zIndex = String(20 - abs);
+        el.classList.toggle('center', abs === 0);
+        const rot = off === 0 ? 0 : (off > 0 ? -58 : 58);
+        const x = off * SPACING();
+        const z = off === 0 ? 60 : -abs * 110;
+        const scale = off === 0 ? 1.06 : 0.9;
+        el.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${rot}deg) scale(${scale})`;
+    }
+    document.getElementById('cfNowTitle').textContent = ALBUMS[cfIndex].title[currentLang];
+}
+
+function setIndex(i) {
+    cfIndex = Math.max(0, Math.min(ALBUMS.length - 1, i));
+    layout();
+    renderDetail();
+}
+
+function renderDetail() {
+    const a = ALBUMS[cfIndex];
+    const L = currentLang;
+    let inner = '';
+    const head = `<div class="cf-panel-head"><span class="cf-panel-id">ZH-${String(cfIndex + 1).padStart(2, '0')} · ${a.cat[L]}</span></div><h3>${a.title[L]}</h3>`;
+
+    if (a.type === 'project') {
+        inner = `${head}<p class="cf-desc">${a.desc[L]}</p>
+        <div class="cf-views">
+            <div><b>${t('view.biz')}</b><p>${a.biz[L]}</p></div>
+            <div><b>${t('view.tech')}</b><p>${a.tech[L]}</p></div>
+            <div><b>${t('view.bts')}</b><p>${a.bts[L]}</p></div>
+        </div>
+        <div class="cf-meta"><span class="cf-hl">${a.hl}</span>${a.tags.map(x => `<span class="tag">${x}</span>`).join('')}
+        ${a.link ? `<a class="cf-btn" href="${a.link}" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>` : ''}</div>`;
+    } else if (a.type === 'video') {
+        inner = `${head}<p class="cf-desc">${a.desc[L]}</p>
+        <div class="cf-video-box" data-bvid="${a.bvid}">
+            <div class="video-cover" style="cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px;color:#e8e2d2;background:radial-gradient(ellipse at center,#1c1a15 0%,#0a0a0a 80%)">
+                <span style="width:60px;height:60px;border-radius:50%;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--accent)">▶</span>
+                <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:2px;opacity:.7">${t('cf.play')} · ${a.dur} · BILIBILI</span>
+            </div>
+        </div>`;
+    } else if (a.type === 'books') {
+        inner = `${head}<div class="cf-quote">${a.quote[L]}</div><p class="cf-desc">${a.why[L]}</p>
+        <div class="cf-actions"><button class="cf-btn" id="cfGoShelf">📚 ${t('cf.open')} →</button></div>`;
+    } else if (a.type === 'link') {
+        inner = `${head}<p class="cf-desc">${a.desc[L]}</p>
+        <div class="cf-actions"><a class="cf-btn" href="${a.href}" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub →</a></div>`;
+    }
+
+    detail.innerHTML = `<div class="cf-panel">${inner}</div>`;
+
+    const vbox = detail.querySelector('.cf-video-box');
+    if (vbox) vbox.addEventListener('click', () => {
+        if (vbox.dataset.loaded) return;
+        vbox.dataset.loaded = '1';
+        vbox.innerHTML = `<iframe src="https://player.bilibili.com/player.html?bvid=${vbox.dataset.bvid}&autoplay=1" scrolling="no" allowfullscreen></iframe>`;
+    });
+    const go = detail.querySelector('#cfGoShelf');
+    if (go) go.addEventListener('click', () => {
+        const radio = document.getElementById(a.filter);
+        if (radio) radio.checked = true;
+        document.querySelector(a.anchor).scrollIntoView({ behavior: 'smooth' });
+    });
+}
+
+// 控制：按钮 / 键盘 / 滚轮 / 触摸拖动
+document.getElementById('cfPrev').addEventListener('click', () => setIndex(cfIndex - 1));
+document.getElementById('cfNext').addEventListener('click', () => setIndex(cfIndex + 1));
+document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') setIndex(cfIndex - 1);
+    if (e.key === 'ArrowRight') setIndex(cfIndex + 1);
+});
+let wheelLock = false;
+stage.addEventListener('wheel', e => {
+    e.preventDefault();
+    if (wheelLock) return;
+    wheelLock = true;
+    setTimeout(() => wheelLock = false, 220);
+    setIndex(cfIndex + (e.deltaY + e.deltaX > 0 ? 1 : -1));
+}, { passive: false });
+let dragX = null;
+stage.addEventListener('pointerdown', e => { dragX = e.clientX; });
+stage.addEventListener('pointerup', e => {
+    if (dragX === null) return;
+    const dx = e.clientX - dragX;
+    if (Math.abs(dx) > 40) setIndex(cfIndex + (dx < 0 ? 1 : -1));
+    dragX = null;
+});
 
 // ════════════════════════════════════════════
 // Scroll reveal + stat bars
@@ -399,19 +535,7 @@ const observer = new IntersectionObserver(entries => {
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 // ════════════════════════════════════════════
-// B站 lazy embed — 点击封面才加载 iframe
-// ════════════════════════════════════════════
-document.querySelectorAll('.video-box').forEach(box => {
-    box.addEventListener('click', () => {
-        const bvid = box.dataset.bvid;
-        if (!bvid || box.dataset.loaded) return;
-        box.dataset.loaded = '1';
-        box.innerHTML = `<iframe src="https://player.bilibili.com/player.html?bvid=${bvid}&autoplay=1&muted=0" scrolling="no" allowfullscreen></iframe>`;
-    });
-});
-
-// ════════════════════════════════════════════
 // Init
 // ════════════════════════════════════════════
 applyLang(currentLang);
-setTheme(localStorage.getItem('museum-theme') || 'open');
+setTheme(localStorage.getItem('gh-theme') || 'open');
