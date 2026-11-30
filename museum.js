@@ -17,6 +17,7 @@ const i18n = {
         'hero.who': '化工 × 数学 × AI 交叉背景。<b>八年旅美</b>，三年工业一线。白天让 IoT 数据上云、让压缩机少停机；晚上用 manim 把数学画成视频。我相信 <b>AI 放大工程判断</b>，而不是替代它。',
         'hero.status': '求职中 · OPEN TO WORK',
         'hero.loc': '中国 · 上海',
+        'hero.scroll': 'SCROLL TO EXPLORE',
         'hero.impact.label': 'CHART POSITIONS / 上榜成绩',
         'impact.1': '异常响应提速 — 加氢站 IoT 预警系统',
         'impact.2': '设备故障率下降 — 预测性维护看板',
@@ -110,6 +111,8 @@ const i18n = {
         'exit.pdf.zh': '中文简历', 'exit.pdf.en': 'English Résumé',
         'exit.contact': '联系我',
         'exit.contact.desc': '求职意向：数据工程师 · AI 工程师 · 制造业智能化（半导体 / 先进制造优先）。',
+        'exit.kicker': '有一个值得解决的问题？',
+        'exit.cta': '让我们聊聊。',
         'exit.copyright': '© 2026 张志鸿 · 人类设计与验证，AI 智能体加速 · 循环播放中 ↻'
     },
 
@@ -123,6 +126,7 @@ const i18n = {
         'hero.who': 'ChemE × Math × AI. <b>8 years in the US</b>, 3 years on the industrial frontline. By day I stream IoT data to the cloud and keep compressors running; by night I turn math into manim films. I believe <b>AI multiplies engineering judgment</b> — it never replaces it.',
         'hero.status': 'OPEN TO WORK',
         'hero.loc': 'Shanghai, China',
+        'hero.scroll': 'SCROLL TO EXPLORE',
         'hero.impact.label': 'CHART POSITIONS',
         'impact.1': 'faster anomaly response — H2 station IoT warning system',
         'impact.2': 'lower equipment failure rate — predictive maintenance dashboards',
@@ -216,6 +220,8 @@ const i18n = {
         'exit.pdf.zh': '中文简历', 'exit.pdf.en': 'English Résumé',
         'exit.contact': 'Contact Me',
         'exit.contact.desc': 'Open to: Data Engineer · AI Engineer · manufacturing intelligence (semiconductor / advanced manufacturing preferred).',
+        'exit.kicker': 'Have a problem worth solving?',
+        'exit.cta': 'Let\'s talk.',
         'exit.copyright': '© 2026 Zhihong Zhang · Designed & verified by a human, accelerated by AI agents · Now looping ↻'
     }
 };
@@ -326,13 +332,15 @@ function setTheme(th) {
     const label = themeBtn.querySelector('[data-i18n]');
     const icon = themeBtn.querySelector('.icon');
     if (th === 'closed') {
-        icon.textContent = '☀️';
+        icon.textContent = '☀';
         label.textContent = currentLang === 'zh' ? '日间' : 'Daylight';
         if (!rainStarted) { initRain(); rainStarted = true; }
     } else {
-        icon.textContent = '🌙';
+        icon.textContent = '☾';
         label.textContent = currentLang === 'zh' ? '夜间' : 'After Dark';
     }
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = th === 'closed' ? '#11120f' : '#f2efe7';
     localStorage.setItem('gh-theme', th);
 }
 themeBtn.addEventListener('click', () => {
@@ -361,9 +369,9 @@ function initRain() {
             requestAnimationFrame(draw);
             return;
         }
-        ctx.fillStyle = 'rgba(2, 6, 4, 0.08)';
+        ctx.fillStyle = 'rgba(17, 18, 15, 0.1)';
         ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#0f5';
+        ctx.fillStyle = '#ff6947';
         ctx.font = fontSize + 'px monospace';
         drops.forEach((y, i) => {
             ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * fontSize, y * fontSize);
@@ -383,7 +391,7 @@ let cfIndex = 0;
 const SPACING = () => window.innerWidth < 900 ? 130 : 185;
 
 function coverGradient(hue) {
-    return `linear-gradient(135deg, hsl(${hue},48%,30%) 0%, hsl(${hue + 18},55%,42%) 55%, hsl(${hue + 36},60%,52%) 100%)`;
+    return `linear-gradient(145deg, hsl(${hue},42%,23%) 0%, hsl(${hue + 18},48%,35%) 58%, hsl(${hue + 32},54%,44%) 100%)`;
 }
 
 function renderCoverflow() {
@@ -392,12 +400,24 @@ function renderCoverflow() {
         const el = document.createElement('div');
         el.className = 'cf-item';
         el.dataset.idx = i;
+        el.dataset.type = a.type;
+        el.tabIndex = 0;
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', a.title[currentLang]);
         el.innerHTML = `<div class="cf-cover" style="background:${coverGradient(a.hue)}">
+            <span class="cf-number" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+            <span class="cf-art" aria-hidden="true"></span>
             <span class="cf-cat">${a.cat[currentLang]}</span>
             <span class="cf-title">${a.title[currentLang]}</span>
             <span class="cf-foot"><span>ZH-${String(i + 1).padStart(2, '0')}</span><span class="cf-type">${a.type.toUpperCase()}</span></span>
         </div>`;
         el.addEventListener('click', () => { if (i !== cfIndex) setIndex(i); });
+        el.addEventListener('keydown', e => {
+            if ((e.key === 'Enter' || e.key === ' ') && i !== cfIndex) {
+                e.preventDefault();
+                setIndex(i);
+            }
+        });
         stage.appendChild(el);
     });
     layout();
@@ -421,6 +441,11 @@ function layout() {
         el.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${rot}deg) scale(${scale})`;
     }
     document.getElementById('cfNowTitle').textContent = ALBUMS[cfIndex].title[currentLang];
+    document.getElementById('cfCurrent').textContent = String(cfIndex + 1).padStart(2, '0');
+    document.getElementById('cfTotal').textContent = String(ALBUMS.length).padStart(2, '0');
+    document.getElementById('cfProgress').style.transform = `scaleX(${(cfIndex + 1) / ALBUMS.length})`;
+    document.getElementById('cfPrev').disabled = cfIndex === 0;
+    document.getElementById('cfNext').disabled = cfIndex === ALBUMS.length - 1;
 }
 
 function setIndex(i) {
@@ -480,8 +505,12 @@ function renderDetail() {
 document.getElementById('cfPrev').addEventListener('click', () => setIndex(cfIndex - 1));
 document.getElementById('cfNext').addEventListener('click', () => setIndex(cfIndex + 1));
 document.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') setIndex(cfIndex - 1);
-    if (e.key === 'ArrowRight') setIndex(cfIndex + 1);
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+    const rect = document.getElementById('hits').getBoundingClientRect();
+    if (rect.top > window.innerHeight * .65 || rect.bottom < window.innerHeight * .35) return;
+    e.preventDefault();
+    setIndex(cfIndex + (e.key === 'ArrowRight' ? 1 : -1));
 });
 let wheelLock = false;
 stage.addEventListener('wheel', e => {
@@ -515,6 +544,19 @@ const observer = new IntersectionObserver(entries => {
     });
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ════════════════════════════════════════════
+// Active navigation state
+// ════════════════════════════════════════════
+const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+        });
+    });
+}, { rootMargin: '-18% 0px -68% 0px' });
+document.querySelectorAll('main section[id], footer[id]').forEach(section => navObserver.observe(section));
 
 // ════════════════════════════════════════════
 // Init

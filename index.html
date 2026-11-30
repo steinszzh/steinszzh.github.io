@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="志鸿精选集 — 工业数据 × AI 工程师的作品集。Cover Flow 浏览项目、数学可视化影片与书架。">
+    <meta name="theme-color" content="#f2efe7">
     <title>志鸿精选集 · GREATEST HITS</title>
 
     <meta property="og:type" content="website">
@@ -26,7 +27,10 @@
 <!-- ═══ NAV ═══ -->
 <nav class="nav">
     <div class="nav-inner">
-        <a href="#top" class="nav-logo">志鸿精选集<small>GREATEST HITS</small></a>
+        <a href="#top" class="nav-logo" aria-label="Zhihong Zhang — home">
+            <span class="logo-mark">ZH</span>
+            <span class="logo-type">志鸿精选集<small>GREATEST HITS</small></span>
+        </a>
         <div class="nav-links">
             <a href="#hits" class="nav-link" data-i18n="nav.hits">精选集</a>
             <a href="#hall1" class="nav-link" data-i18n="nav.hall1">经历</a>
@@ -35,9 +39,9 @@
             <a href="#exit" class="nav-link" data-i18n="nav.exit">联系</a>
         </div>
         <div class="nav-right">
-            <button class="nav-btn theme-btn" id="themeToggle"><span class="icon">🌙</span><span data-i18n="nav.theme">夜间</span></button>
-            <button class="nav-btn" id="langToggle">中 / EN</button>
-            <a class="nav-btn" href="./resume_zh.pdf" id="pdfBtn" target="_blank"><i class="fas fa-download"></i> <span data-i18n="nav.pdf">简历</span></a>
+            <button class="nav-btn theme-btn" id="themeToggle" aria-label="Toggle color theme"><span class="icon">☾</span><span data-i18n="nav.theme">夜间</span></button>
+            <button class="nav-btn" id="langToggle" aria-label="Switch language">中 / EN</button>
+            <a class="nav-btn nav-resume" href="./resume_zh.pdf" id="pdfBtn" target="_blank"><span data-i18n="nav.pdf">简历</span><i class="fas fa-arrow-up-right-from-square"></i></a>
         </div>
     </div>
 </nav>
@@ -45,48 +49,68 @@
 <!-- ═══ HERO ═══ -->
 <header class="atrium" id="top">
     <div class="container">
-        <div class="museum-sign reveal">
-            <p class="sign-en">ZHANG ZHIHONG · SHANGHAI · STEREO</p>
-            <h1 data-i18n="hero.name">志鸿精选集</h1>
-            <div class="sign-rule"></div>
-            <p class="sign-role" data-i18n="hero.role">工业数据 × AI 工程师 —— 把项目、影片和书，做成一张可以翻阅的专辑</p>
-        </div>
-
-        <div class="atrium-grid">
-            <div class="atrium-card reveal">
-                <p class="card-label" data-i18n="hero.who.label">LINER NOTES /  liner 笔记</p>
-                <p class="identity-line" data-i18n="hero.who">
-                    化工 × 数学 × AI 交叉背景。<b>八年旅美</b>，三年工业一线。
-                    白天让 IoT 数据上云、让压缩机少停机；晚上用 manim 把数学画成视频。
-                    我相信 <b>AI 放大工程判断</b>，而不是替代它。
-                </p>
+        <div class="hero-top">
+            <div class="museum-sign reveal">
+                <div class="sign-meta">
+                    <p class="sign-en">ZHANG ZHIHONG · SHANGHAI</p>
+                    <span class="hero-edition">VOL. 01 / 2026</span>
+                </div>
+                <h1 data-i18n="hero.name">志鸿精选集</h1>
+                <p class="sign-role" data-i18n="hero.role">工业数据 × AI 工程师 —— 把项目、影片和书，做成一张可以翻阅的专辑</p>
                 <div class="status-row">
                     <span class="status-chip"><span class="status-dot"></span><span data-i18n="hero.status">求职中 · OPEN TO WORK</span></span>
-                    <span class="loc"><i class="fas fa-map-marker-alt"></i> <span data-i18n="hero.loc">中国 · 上海</span></span>
+                    <span class="loc">31.2304° N, 121.4737° E</span>
                 </div>
             </div>
 
-            <div class="atrium-card reveal">
+            <div class="hero-art reveal" aria-hidden="true">
+                <span class="hero-art-index">01</span>
+                <div class="record-wrap">
+                    <div class="record-disc">
+                        <span class="record-groove groove-1"></span>
+                        <span class="record-groove groove-2"></span>
+                        <span class="record-groove groove-3"></span>
+                        <div class="record-label"><b>ZH</b><small>33⅓ RPM</small></div>
+                    </div>
+                    <div class="record-sleeve">
+                        <span>FIELD RECORDINGS</span>
+                        <strong>DATA<br>INTO<br>JUDGMENT.</strong>
+                        <small>INDUSTRIAL IoT × AI<br>SHANGHAI · 2026</small>
+                    </div>
+                </div>
+                <p class="hero-art-note">A SIDE — ENGINEERING<br>B SIDE — CURIOSITY</p>
+            </div>
+        </div>
+
+        <div class="hero-lower">
+            <div class="hero-notes reveal">
+                <p class="card-label" data-i18n="hero.who.label">LINER NOTES / liner 笔记</p>
+                <p class="identity-line" data-i18n="hero.who">化工 × 数学 × AI 交叉背景。<b>八年旅美</b>，三年工业一线。白天让 IoT 数据上云、让压缩机少停机；晚上用 manim 把数学画成视频。我相信 <b>AI 放大工程判断</b>，而不是替代它。</p>
+            </div>
+
+            <div class="impact-panel reveal">
                 <p class="card-label" data-i18n="hero.impact.label">CHART POSITIONS / 上榜成绩</p>
                 <div class="stat-list">
                     <div class="stat-item">
-                        <div class="stat-top"><span class="stat-num">80%</span></div>
+                        <span class="stat-num">80<span>%</span></span>
                         <span class="stat-desc" data-i18n="impact.1">异常响应提速 — 加氢站 IoT 预警系统</span>
                         <div class="stat-bar"><span data-w="80%"></span></div>
                     </div>
                     <div class="stat-item">
-                        <div class="stat-top"><span class="stat-num">35%</span></div>
+                        <span class="stat-num">35<span>%</span></span>
                         <span class="stat-desc" data-i18n="impact.2">设备故障率下降 — 预测性维护看板</span>
                         <div class="stat-bar"><span data-w="35%"></span></div>
                     </div>
                     <div class="stat-item">
-                        <div class="stat-top"><span class="stat-num">2w→3d</span></div>
+                        <span class="stat-num">2w<span>→3d</span></span>
                         <span class="stat-desc" data-i18n="impact.3">原型周期压缩 — AI 智能体工程工作流</span>
                         <div class="stat-bar"><span data-w="92%"></span></div>
                     </div>
                 </div>
             </div>
         </div>
+
+        <a class="scroll-hint" href="#hits"><span data-i18n="hero.scroll">SCROLL TO EXPLORE</span><span class="scroll-arrow">↓</span></a>
     </div>
 </header>
 
@@ -105,6 +129,11 @@
             <div class="cf-stage" id="cfStage"></div>
             <button class="cf-arrow cf-next" id="cfNext" aria-label="next">›</button>
             <p class="cf-now"><span class="cf-now-label" data-i18n="cf.now">NOW SPINNING</span><span id="cfNowTitle"></span></p>
+            <div class="cf-progress" aria-hidden="true">
+                <span id="cfCurrent">01</span>
+                <div class="cf-track"><span id="cfProgress"></span></div>
+                <span id="cfTotal">09</span>
+            </div>
         </div>
 
         <div class="cf-detail reveal" id="cfDetail"></div>
@@ -516,6 +545,12 @@
             <p class="hall-intro" data-i18n="exit.intro">专辑听到这里，该留个联系方式了。</p>
         </div>
 
+        <a class="footer-cta reveal" href="mailto:goodzzh222@hotmail.com">
+            <span data-i18n="exit.kicker">有一个值得解决的问题？</span>
+            <strong data-i18n="exit.cta">让我们聊聊。</strong>
+            <i class="fas fa-arrow-right"></i>
+        </a>
+
         <div class="archive-grid">
             <div class="archive-box reveal">
                 <h3 data-i18n="exit.docs">简历档案</h3>
@@ -540,6 +575,7 @@
     </div>
 </footer>
 
+<a class="back-top" href="#top" aria-label="Back to top">↑</a>
 <script src="./museum.js"></script>
 </body>
 </html>
