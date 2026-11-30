@@ -1,64 +1,61 @@
 /**
- * Zhihong Zhang — Personal Site
- * Bilingual i18n · Light/Dark theme · Project filtering · Lazy Bilibili embeds
+ * 志鸿精选集 · ZHANG ZHIHONG
+ * Editorial Vinyl Archive · 3D Cover Flow · Bespoke SVG Sleeves · Bilingual i18n
  */
 
 const EMAIL = 'goodzzh222@hotmail.com';
 
 const i18n = {
     zh: {
-        'brand.name': '张志鸿',
-        'nav.work': '项目',
-        'nav.videos': '视频',
-        'nav.exp': '经历',
-        'nav.stack': '技术栈',
-        'nav.books': '书架',
-        'nav.contact': '联系',
-        'nav.pdf': '简历 PDF',
+        'nav.brand': '志鸿精选集',
+        'nav.hits': '精选集',
+        'nav.hall1': '经历',
+        'nav.hall4': '书架',
+        'nav.hall5': '技术栈',
+        'nav.exit': '联系',
+        'nav.pdf': '简历 PDF ↗',
 
-        'hero.status': '上海 · 求职中',
-        'hero.focus': '数据工程 / AI 工程 / 工业智能化',
-        'hero.name': '张志鸿',
-        'hero.role': '工业数据与 AI 工程师',
-        'hero.bio': '数学与化工背景，旅美八年，近三年在中石化氢能源一线搭建边缘 IoT 数据管道与设备预测性维护系统。业余时间常折腾 ESP32 固件、无框架小工具和纯 Python 渲染管线，也在 B 站用 Manim 做数学与工程原理视频。',
-        'hero.cta.pdf': '查看简历',
-        'hero.cta.email': '复制邮箱',
-        'metric.1': '加氢站边缘到云端 IoT 预警上线后，异常检测响应时间缩短',
-        'metric.2': '隔膜压缩机预测性维护与实时看板落地后，设备故障率下降',
-        'metric.3': '引入多 Agent 协作与自动化验证流程后，原型交付周期缩短',
+        'hero.name': '志鸿精选集',
+        'hero.role': '工业数据与 AI 工程师 —— 把做过的工业系统、开源工具、固件和数学影片，排成一张可以翻阅的唱片架。',
+        'hero.status': '求职中 · OPEN TO WORK',
+        'hero.vinyl_hint': '点击黑胶暂停 / 播放',
+        'hero.who.label': 'LINER NOTES · 简介',
+        'hero.who': '数学与化工背景，<b>旅美八年</b>，近三年在中石化氢能源一线搭建边缘 IoT 数据管道与设备预测性维护系统。业余时间折腾 ESP32 固件、纯 Python 渲染管线与无框架工具，也在 B 站用 Manim 做数学与工程原理视频。',
+        'hero.impact.label': 'KEY METRICS · 交付结果',
+        'impact.1': '加氢站 IoT 预警上线后，异常检测响应时间缩短',
+        'impact.2': '预测性维护与实时看板落地后，设备故障率下降',
+        'impact.3': '引入多 Agent 协作与验证流程后，原型交付周期缩短',
+        'hero.scroll': 'FLIP THROUGH THE CRATE',
 
-        'work.title': '项目与开源',
-        'work.desc': '涵盖工业一线交付系统，以及近期在 GitHub 维护的开源工具、固件与排坑手册。',
-        'work.f.all': '全部',
-        'work.f.ind': '工业与 AI',
-        'work.f.tools': '开源工具',
-        'work.f.hw': '硬件与底层',
-        'work.more': '更多实验性代码与历史仓库见 <a href="https://github.com/steinszzh?tab=repositories" target="_blank" rel="noopener">GitHub（31 个公开仓库）</a>。',
+        'hits.title': '精选集',
+        'hits.intro': '左右拖动、滚轮、键盘 ← → 或直接点下方编号切唱片。包含工业系统、近期开源仓库与 B 站数学影片。',
+        'cf.now': 'NOW PLAYING',
+        'cf.play': '点击加载 B 站播放器',
+        'cf.watch': '在 Bilibili 观看',
+        'view.biz': '结果与价值',
+        'view.tech': '技术实现',
+        'view.bts': '补充说明',
 
-        'videos.title': '数学与技术视频',
-        'videos.desc': '用 Manim 和自写脚本做的长视频，拆解机器学习、算法节奏与大模型上下文背后的几何直觉。',
-        'videos.play': '点击加载 B 站播放器',
-        'videos.watch': '在 Bilibili 观看',
-
-        'exp.title': '工作与教育经历',
+        'hall1.title': '经历',
+        'hall1.intro': '从密歇根与纽约的数学和数据科学训练，到上海氢能源一线的工业工程交付。',
         'job1.company': '中石化氢能源（上海）',
         'job1.role': 'IT 运维工程师 & 数据分析师',
-        'job1.b1': '搭建边缘传感器数据平台，实现加氢站 IoT 预警数据实时上云，异常检测响应时间缩短 80%。',
-        'job1.b2': '作为技术负责人与高校联合研发隔膜压缩机预测性维护系统，结合化工机理特征与 TensorFlow 时序模型。',
-        'job1.b3': '在团队内落地多 Agent 协作与 AI 辅助开发流程，将内部工具原型开发周期从 2 周压缩至 3 天。',
-        'job1.b4': '构建运营实时数据看板，辅助日常巡检与故障排查，设备故障率下降 35%。',
+        'job1.bullet1': '搭建边缘传感器数据平台，实现加氢站 IoT 预警数据实时上云，异常检测响应时间缩短 80%。',
+        'job1.bullet2': '作为技术负责人与高校联合研发隔膜压缩机预测性维护系统，结合化工机理特征与 TensorFlow 时序模型。',
+        'job1.bullet3': '在团队内落地多 Agent 协作与 AI 辅助开发流程，将内部工具原型开发周期从 2 周压缩至 3 天。',
+        'job1.bullet4': '构建运营实时数据看板，辅助日常巡检与故障排查，设备故障率下降 35%。',
         'jobf.company': '自由数据分析师',
         'jobf.role': '数据分析与金融建模（独立接单）',
-        'jobf.b1': '为初创客户提供股票市场信号研究、回测框架搭建与金融时序分析。',
-        'jobf.b2': '构建自动化数据管道与可视化看板，定期交付投资组合风险评估与市场趋势报告。',
+        'jobf.bullet1': '为初创客户提供股票市场信号研究、回测框架搭建与金融时序分析。',
+        'jobf.bullet2': '构建自动化数据管道与可视化看板，定期交付投资组合风险评估与市场趋势报告。',
         'job2.company': '耶希瓦大学',
         'job2.role': '数据科学项目研究员',
-        'job2.b1': 'Capstone 项目：优化 CNN 语音识别模型，测试集准确率提升 10%。',
-        'job2.b2': '保险风险预测：基于 scikit-learn 与 TensorFlow 构建分类模型，准确率由 73% 提升至 88%。',
-        'job2.b3': '在 AWS 上分析疫情期间股市波动，并用 Tableau 完成交互式报告。',
+        'job2.bullet1': 'Capstone 项目：优化 CNN 语音识别模型，测试集准确率提升 10%。',
+        'job2.bullet2': '保险风险预测：基于 scikit-learn 与 TensorFlow 构建分类模型，准确率由 73% 提升至 88%。',
+        'job2.bullet3': '在 AWS 上分析疫情期间股市波动，并用 Tableau 完成交互式报告。',
         'job3.company': '上海财经大学海外考试中心',
         'job3.role': '监考及机房维护',
-        'job3.b1': '负责考试中心 IT 设备日常维护与局域网管理，保障托福、GRE 等大型考试稳定运行。',
+        'job3.bullet1': '负责考试中心 IT 设备日常维护与局域网管理，保障托福、GRE 等大型考试稳定运行。',
         'tag.pdm': '预测性维护',
         'tag.it': 'IT 运维',
         'tag.net': '网络管理',
@@ -69,18 +66,8 @@ const i18n = {
         'edu2.degree': '理学学士 · 数学（辅修工程 / 化学）',
         'edu2.time': '2012 — 2017 · 密歇根',
 
-        'stack.title': '常用技术栈',
-        'stack.k1': '数据与机器学习',
-        'stack.v1': 'Python、SQL、pandas、NumPy、scikit-learn、TensorFlow、时序预测、Tableau、MATLAB',
-        'stack.k2': '工业 IoT 与嵌入式',
-        'stack.v2': '边缘到云端数据管道、实时监控看板、Linux、Docker、ESP32-C3 (C)、BLE / GATT、USB 硬件调试',
-        'stack.k3': 'AI 工程与工具链',
-        'stack.v3': '多 Agent 编排、Claude Code、Cursor、GitHub Copilot、无依赖自动化脚本与回归验证',
-        'stack.k4': '可视化与语言',
-        'stack.v4': 'Manim、Pillow + ffmpeg 离线渲染、数学建模与化工机理；中文（母语）、英文（旅美 8 年，可作为工作语言）',
-
-        'books.title': '书架与划线',
-        'books.desc': '节选自我的微信读书记录，留下对工程和思考方式影响最深的 15 本书。',
+        'hall4.title': '书架',
+        'hall4.intro': '节选自我的微信读书记录，留下对工程和思考方式影响最深的 15 本书。',
         'shelf.stat_shelf': '在架',
         'shelf.stat_read': '读过',
         'shelf.stat_finish': '读完',
@@ -106,7 +93,6 @@ const i18n = {
         'shelf.mynote': '我的想法',
         'shelf.note_ext': '读后记',
         'shelf.src': '数据来自我的微信读书 · 划线与想法均为真实记录',
-
         'book1.title': '反脆弱',
         'book1.note': '积极拖延。',
         'book1.why': '做系统迁移和流程改造时一直遵循这个思路：小步迭代、随时可回滚，比一次性推倒重来稳得多。',
@@ -149,71 +135,87 @@ const i18n = {
         'book15.quote': '「信号是真相，噪声是让我们远离真相的东西。」',
         'book15.why': '工业传感器数据里绝大多数都是噪声。告警阈值调太松会漏报，调太紧会把运维拖垮，平衡点全靠对业务的细看。',
 
-        'contact.title': '联系与交流',
-        'contact.desc': '目前在上海，关注数据工程、AI 工程以及制造业智能化（半导体、先进制造等方向优先）。如果有合适的机会，或对上面的某个项目感兴趣，欢迎随时发邮件联系。',
-        'contact.docs': '简历下载',
-        'contact.docs.desc': '提供中英文 PDF 版本，包含完整工作经历、项目指标与教育背景。',
-        'contact.pdf.zh': '中文简历 PDF',
-        'contact.pdf.en': 'English Résumé',
-        'footer.copy': '© 2026 张志鸿 · Shanghai',
-        'footer.top': '回到顶部 ↑',
-        'copy.ok': '已复制邮箱',
-        'copy.fail': EMAIL
+        'hall5.title': '技术栈',
+        'hall5.intro': '日常在生产环境和个人项目里反复使用的工具、语言与底层方法。',
+        'inst1.purpose': '数据与机器学习',
+        'inst1.sub': 'DATA ANALYSIS · TIME SERIES · PREDICTIVE ML',
+        'inst2.purpose': '工业 IoT 与嵌入式',
+        'inst2.sub': 'EDGE TO CLOUD · FIRMWARE · LINUX',
+        'inst3.purpose': 'AI 工程与编排',
+        'inst3.sub': 'AGENTIC WORKFLOWS · AUTOMATION',
+        'inst4.purpose': '可视化、机理与跨文化协作',
+        'inst4.sub': 'VISUALIZATION · PROCESS INTUITION · BILINGUAL',
+        'tag.iotpipe': 'IoT 数据管道',
+        'tag.multiagent': '多 Agent 编排',
+        'tag.math': '数学建模',
+        'tag.chem': '化工机理',
+        'skillcard4.zh': '中文（母语）',
+        'skillcard4.en': '英文（旅美 8 年）',
+
+        'exit.title': '联系与简历',
+        'exit.intro': '关注数据工程、AI 工程与先进制造 / 半导体智能化方向，欢迎邮件联系。',
+        'exit.kicker': 'CLICK TO COPY EMAIL · 点击复制邮箱',
+        'exit.docs': '简历档案',
+        'exit.docs.desc': '提供中英文 PDF 版本，包含完整工作经历、项目指标与教育背景。',
+        'exit.pdf.zh': '中文简历 PDF ↗',
+        'exit.pdf.en': 'English Résumé ↗',
+        'exit.contact': '站外链接',
+        'exit.contact.desc': '开源项目、排坑手册与数学可视化长视频均持续更新于以下平台。',
+        'exit.copyright': '© 2026 张志鸿 · Shanghai / New York',
+        'exit.top': 'BACK TO TOP ↑',
+        'copy.ok': `✓ 邮箱已复制：${EMAIL}`
     },
 
     en: {
-        'brand.name': 'Zhihong Zhang',
-        'nav.work': 'Work',
-        'nav.videos': 'Videos',
-        'nav.exp': 'Experience',
-        'nav.stack': 'Stack',
-        'nav.books': 'Reading',
-        'nav.contact': 'Contact',
-        'nav.pdf': 'Résumé PDF',
+        'nav.brand': 'ZHANG ZHIHONG',
+        'nav.hits': 'Archive',
+        'nav.hall1': 'Experience',
+        'nav.hall4': 'Reading',
+        'nav.hall5': 'Stack',
+        'nav.exit': 'Contact',
+        'nav.pdf': 'Résumé ↗',
 
-        'hero.status': 'Shanghai · Open to work',
-        'hero.focus': 'Data Engineering / AI Engineering / Industrial Intelligence',
-        'hero.name': 'Zhihong Zhang',
-        'hero.role': 'Industrial Data & AI Engineer',
-        'hero.bio': 'Trained in mathematics and chemical engineering across eight years in the US, I spent the past three years at Sinopec Hydrogen Energy building edge-to-cloud IoT pipelines and predictive maintenance systems. Outside work, I tinker with ESP32 firmware, minimal CLI tools, pure-Python rendering pipelines, and Manim math videos on Bilibili.',
-        'hero.cta.pdf': 'View Résumé',
-        'hero.cta.email': 'Copy Email',
-        'metric.1': 'faster anomaly detection after shipping the H2 station edge-to-cloud IoT pipeline',
-        'metric.2': 'lower equipment failure rate following predictive maintenance and live ops dashboards',
-        'metric.3': 'shorter prototyping cycles via multi-agent workflows and automated verification',
+        'hero.name': 'ZHANG ZHIHONG',
+        'hero.role': 'Industrial data & AI engineer — production systems, open-source tools, firmware, and math films pressed onto one browsable crate.',
+        'hero.status': 'OPEN TO WORK',
+        'hero.vinyl_hint': 'Click vinyl to pause / spin',
+        'hero.who.label': 'LINER NOTES',
+        'hero.who': 'Trained in mathematics and chemical engineering across <b>eight years in the US</b>, I spent the past three years at Sinopec Hydrogen Energy building edge-to-cloud IoT pipelines and predictive maintenance systems. Outside work I build ESP32 firmware, pure-Python rendering pipelines, and Manim math videos.',
+        'hero.impact.label': 'KEY METRICS',
+        'impact.1': 'faster anomaly detection after shipping the H2 station IoT pipeline',
+        'impact.2': 'lower equipment failure rate following predictive maintenance dashboards',
+        'impact.3': 'shorter prototyping cycles via multi-agent workflows and verification',
+        'hero.scroll': 'FLIP THROUGH THE CRATE',
 
-        'work.title': 'Projects & Open Source',
-        'work.desc': 'Production industrial systems alongside recent open-source tools, firmware, and field notes on GitHub.',
-        'work.f.all': 'All',
-        'work.f.ind': 'Industrial & AI',
-        'work.f.tools': 'Open Source',
-        'work.f.hw': 'Hardware & Systems',
-        'work.more': 'More experiments and older repositories live on <a href="https://github.com/steinszzh?tab=repositories" target="_blank" rel="noopener">GitHub (31 public repos)</a>.',
+        'hits.title': 'The Archive',
+        'hits.intro': 'Drag, scroll, use ← → keys, or jump by catalog number below. Industrial systems, open-source repos, and math films.',
+        'cf.now': 'NOW PLAYING',
+        'cf.play': 'Load Bilibili player',
+        'cf.watch': 'Watch on Bilibili',
+        'view.biz': 'Outcome',
+        'view.tech': 'Implementation',
+        'view.bts': 'Notes',
 
-        'videos.title': 'Math & Tech Videos',
-        'videos.desc': 'Long-form explainers built with Manim and custom scripts, unpacking the geometry behind ML, rhythms, and LLM context.',
-        'videos.play': 'Load Bilibili player',
-        'videos.watch': 'Watch on Bilibili',
-
-        'exp.title': 'Experience & Education',
+        'hall1.title': 'Experience',
+        'hall1.intro': 'From mathematics and data science in Michigan and New York to industrial engineering in Shanghai.',
         'job1.company': 'Sinopec Hydrogen Energy (Shanghai)',
         'job1.role': 'IT Operations Engineer & Data Analyst',
-        'job1.b1': 'Built an edge-to-cloud sensor data platform for hydrogen refueling stations, cutting anomaly response time by 80%.',
-        'job1.b2': 'Led a joint university project on diaphragm compressor predictive maintenance, combining process-engineering features with TensorFlow time-series models.',
-        'job1.b3': 'Adopted multi-agent development workflows in daily engineering, compressing internal tool prototyping from 2 weeks to 3 days.',
-        'job1.b4': 'Built real-time operations dashboards for routine inspection and fault diagnosis, reducing equipment failure rates by 35%.',
+        'job1.bullet1': 'Built an edge-to-cloud sensor data platform for hydrogen refueling stations, cutting anomaly response time by 80%.',
+        'job1.bullet2': 'Led a joint university project on diaphragm compressor predictive maintenance, combining process-engineering features with TensorFlow time-series models.',
+        'job1.bullet3': 'Adopted multi-agent development workflows in daily engineering, compressing internal tool prototyping from 2 weeks to 3 days.',
+        'job1.bullet4': 'Built real-time operations dashboards for routine inspection and fault diagnosis, reducing equipment failure rates by 35%.',
         'jobf.company': 'Independent Data Analyst',
         'jobf.role': 'Data Analysis & Financial Modeling',
-        'jobf.b1': 'Delivered market signal research, backtesting frameworks, and financial time-series analysis for startup clients.',
-        'jobf.b2': 'Built automated data pipelines and dashboards for portfolio risk evaluation and market trend reporting.',
+        'jobf.bullet1': 'Delivered market signal research, backtesting frameworks, and financial time-series analysis for startup clients.',
+        'jobf.bullet2': 'Built automated data pipelines and dashboards for portfolio risk evaluation and market trend reporting.',
         'job2.company': 'Yeshiva University',
         'job2.role': 'Data Science Researcher',
-        'job2.b1': 'Capstone: optimized a CNN speaker recognition model, improving test-set accuracy by 10%.',
-        'job2.b2': 'Insurance risk modeling: built scikit-learn and TensorFlow classifiers, lifting accuracy from 73% to 88%.',
-        'job2.b3': 'Analyzed COVID-19 equity market dynamics on AWS and presented interactive Tableau dashboards.',
+        'job2.bullet1': 'Capstone: optimized a CNN speaker recognition model, improving test-set accuracy by 10%.',
+        'job2.bullet2': 'Insurance risk modeling: built scikit-learn and TensorFlow classifiers, lifting accuracy from 73% to 88%.',
+        'job2.bullet3': 'Analyzed COVID-19 equity market dynamics on AWS and presented interactive Tableau dashboards.',
         'job3.company': 'SUFE Overseas Exam Center',
         'job3.role': 'Proctor & IT Maintenance',
-        'job3.b1': 'Maintained lab hardware and local networks to support stable large-scale TOEFL and GRE testing sessions.',
+        'job3.bullet1': 'Maintained lab hardware and local networks to support stable large-scale TOEFL and GRE testing sessions.',
         'tag.pdm': 'Predictive Maintenance',
         'tag.it': 'IT Operations',
         'tag.net': 'Networking',
@@ -224,18 +226,8 @@ const i18n = {
         'edu2.degree': 'B.S. in Mathematics (Minors: Engineering, Chemistry)',
         'edu2.time': '2012 — 2017 · Michigan',
 
-        'stack.title': 'Technical Stack',
-        'stack.k1': 'Data & Machine Learning',
-        'stack.v1': 'Python, SQL, pandas, NumPy, scikit-learn, TensorFlow, time-series forecasting, Tableau, MATLAB',
-        'stack.k2': 'Industrial IoT & Embedded',
-        'stack.v2': 'Edge-to-cloud pipelines, real-time dashboards, Linux, Docker, ESP32-C3 (C), BLE / GATT, USB debugging',
-        'stack.k3': 'AI Engineering & Tooling',
-        'stack.v3': 'Multi-agent orchestration, Claude Code, Cursor, GitHub Copilot, dependency-free automation & verification',
-        'stack.k4': 'Visualization & Languages',
-        'stack.v4': 'Manim, Pillow + ffmpeg offline rendering, mathematical modeling, chemical processes; Mandarin (native), English (professional, 8 years in the US)',
-
-        'books.title': 'Reading Notes',
-        'books.desc': 'Selected from my WeRead history — 15 books that shaped how I approach engineering and uncertainty.',
+        'hall4.title': 'Bookshelf',
+        'hall4.intro': 'Selected from my WeRead history — 15 books that shaped how I approach engineering and uncertainty.',
         'shelf.stat_shelf': 'On shelf',
         'shelf.stat_read': 'Started',
         'shelf.stat_finish': 'Finished',
@@ -261,7 +253,6 @@ const i18n = {
         'shelf.mynote': 'Note',
         'shelf.note_ext': 'Reflection',
         'shelf.src': 'Source: WeRead · highlights and notes are genuine records',
-
         'book1.title': 'Antifragile',
         'book1.note': 'Positive procrastination.',
         'book1.why': 'A useful habit for system migrations: small weekly changes with easy rollbacks beat big-bang rewrites almost every time.',
@@ -304,286 +295,291 @@ const i18n = {
         'book15.quote': '"The signal is the truth. The noise is what distracts us from the truth."',
         'book15.why': 'Most industrial sensor streams are noise. Thresholds too loose miss incidents; thresholds too tight burn out the ops team.',
 
-        'contact.title': 'Get in Touch',
-        'contact.desc': 'Based in Shanghai and open to roles in data engineering, AI engineering, and smart manufacturing (semiconductor or advanced manufacturing preferred). Feel free to reach out by email.',
-        'contact.docs': 'Résumé Archive',
-        'contact.docs.desc': 'Bilingual PDF versions with full work history, project metrics, and education.',
-        'contact.pdf.zh': '中文简历 PDF',
-        'contact.pdf.en': 'English Résumé',
-        'footer.copy': '© 2026 Zhihong Zhang · Shanghai',
-        'footer.top': 'Back to top ↑',
-        'copy.ok': 'Email copied',
-        'copy.fail': EMAIL
+        'hall5.title': 'Technical Stack',
+        'hall5.intro': 'Tools, languages, and foundations used regularly across production systems and side projects.',
+        'inst1.purpose': 'Data & Machine Learning',
+        'inst1.sub': 'DATA ANALYSIS · TIME SERIES · PREDICTIVE ML',
+        'inst2.purpose': 'Industrial IoT & Embedded',
+        'inst2.sub': 'EDGE TO CLOUD · FIRMWARE · LINUX',
+        'inst3.purpose': 'AI Engineering & Agents',
+        'inst3.sub': 'AGENTIC WORKFLOWS · AUTOMATION',
+        'inst4.purpose': 'Visualization, Process & Languages',
+        'inst4.sub': 'VISUALIZATION · PROCESS INTUITION · BILINGUAL',
+        'tag.iotpipe': 'IoT Pipelines',
+        'tag.multiagent': 'Multi-Agent',
+        'tag.math': 'Math Modeling',
+        'tag.chem': 'Process ChemE',
+        'skillcard4.zh': 'Mandarin (native)',
+        'skillcard4.en': 'English (8 yrs in US)',
+
+        'exit.title': 'Contact & Résumé',
+        'exit.intro': 'Open to roles in data engineering, AI engineering, and advanced manufacturing / semiconductor intelligence.',
+        'exit.kicker': 'CLICK TO COPY EMAIL',
+        'exit.docs': 'Résumé Archive',
+        'exit.docs.desc': 'Bilingual PDF versions with full work history, project metrics, and education.',
+        'exit.pdf.zh': '中文简历 PDF ↗',
+        'exit.pdf.en': 'English Résumé ↗',
+        'exit.contact': 'Elsewhere',
+        'exit.contact.desc': 'Open-source repositories, field notes, and math visualization videos live here.',
+        'exit.copyright': '© 2026 Zhihong Zhang · Shanghai / New York',
+        'exit.top': 'BACK TO TOP ↑',
+        'copy.ok': `✓ Email copied: ${EMAIL}`
     }
 };
 
-const PROJECTS = [
+// ════════════════════════════════════════════
+// 12 BESPOKE RECORD SLEEVES (Blue Note / ECM archival palettes + custom SVG art)
+// ════════════════════════════════════════════
+const ALBUMS = [
     {
-        group: 'industrial',
-        cat: { zh: '工业 IoT · 企业项目', en: 'Industrial IoT · Production' },
-        badge: { zh: '响应提速 80%', en: '80% faster response' },
-        title: { zh: '加氢站云端预警系统', en: 'H2 Station Cloud Warning System' },
+        type: 'project', tagType: 'WORK',
+        bg: '#1c2b26', fg: '#f0ede4', stroke: '#8bc2a4',
+        svg: `<svg class="cf-svg" viewBox="0 0 284 284" fill="none">
+            <line x1="20" y1="142" x2="264" y2="142" stroke="#8bc2a4" stroke-opacity="0.22"/>
+            <polyline points="20,142 68,142 86,98 106,184 128,116 148,142 186,142 204,76 222,196 240,142 264,142" stroke="#e86548" stroke-width="1.8"/>
+            <circle cx="204" cy="76" r="5" fill="#e86548"/>
+        </svg>`,
+        cat: { zh: '工业物联网', en: 'INDUSTRIAL IOT' },
+        title: { zh: '加氢站云端预警系统', en: 'H2 Station Cloud Warning' },
         desc: {
             zh: '搭建从边缘传感器到云端的全链路数据采集、清洗与实时告警管道，配套运营监控看板。',
             en: 'End-to-end edge sensor ingestion, cleaning, and real-time alerting pipeline with live operations dashboards.'
         },
-        note: {
-            zh: '企业内部系统，未公开源码，面试可完整展开架构与排障细节。',
-            en: 'Internal production system; architecture and operational trade-offs available to walk through.'
-        },
-        tags: ['IoT', 'Python', 'Cloud', 'Alerting']
+        biz: { zh: '异常检测响应时间缩短 80%，运营团队可实时追踪站点状态。', en: 'Anomaly detection response cut by 80% with live station visibility.' },
+        tech: { zh: '边缘侧数据接入 → 实时上云管道 → 监控告警与可视化看板。', en: 'Edge ingestion → real-time cloud streaming → alerting & live dashboards.' },
+        bts: { zh: '企业内部生产系统，未公开源码，面试可完整展开架构与排障细节。', en: 'Internal production system; full architecture available to walk through.' },
+        hl: '▲ 80% response ↓', tags: ['IoT', 'Python', 'Cloud']
     },
     {
-        group: 'industrial',
-        cat: { zh: '机器学习 × 化工 · 校企合作', en: 'ML × ChemE · Joint R&D' },
-        badge: { zh: '故障率降 35%', en: '35% fewer failures' },
-        title: { zh: '隔膜压缩机预测性维护', en: 'Compressor Predictive Maintenance' },
+        type: 'project', tagType: 'WORK',
+        bg: '#2b241d', fg: '#f3efe6', stroke: '#d9a45b',
+        svg: `<svg class="cf-svg" viewBox="0 0 284 284" fill="none">
+            <rect x="34" y="68" width="216" height="148" stroke="#d9a45b" stroke-opacity="0.2"/>
+            <path d="M34 196 C90 192, 148 164, 206 94 L250 76" stroke="#d9a45b" stroke-width="1.8"/>
+            <line x1="206" y1="68" x2="206" y2="216" stroke="#e86548" stroke-dasharray="4 4"/>
+        </svg>`,
+        cat: { zh: '机器学习 × 化工', en: 'ML × CHEM ENG' },
+        title: { zh: '压缩机预测性维护', en: 'Compressor Predictive Maintenance' },
         desc: {
-            zh: '担任技术负责人与高校联合研发，将化工工艺机理约束融入 TensorFlow 时序预测模型，减少非计划停机。',
-            en: 'Technical lead on a university collaboration combining chemical process constraints with TensorFlow time-series forecasting.'
+            zh: '担任技术负责人与高校联合研发，将化工工艺机理约束融入 TensorFlow 时序预测模型。',
+            en: 'Technical lead on a university collaboration fusing chemical process constraints with TensorFlow time-series forecasting.'
         },
-        note: {
-            zh: '核心收益来自结合现场工况做的特征工程与异常口径对齐。',
-            en: 'Most gains came from domain-grounded feature engineering and aligning fault definitions with field ops.'
-        },
-        tags: ['TensorFlow', 'Time Series', 'Domain ML']
+        biz: { zh: '设备故障率下降 35%，显著减少非计划停机。', en: 'Equipment failure rate reduced by 35%, cutting unplanned downtime.' },
+        tech: { zh: 'TensorFlow 时序预测 + 化工机理特征工程 + 现场工况校准。', en: 'TensorFlow time-series models + domain feature engineering + field calibration.' },
+        bts: { zh: '核心收益来自结合现场工艺做的特征工程与异常口径对齐。', en: 'Most gains came from domain-grounded features and clean fault definitions.' },
+        hl: '▲ 35% failure ↓', tags: ['TensorFlow', 'Time Series', 'ChemE']
     },
     {
-        group: 'tools',
-        cat: { zh: '开源工具 · 渲染管线', en: 'Open Source · Rendering' },
-        badge: { zh: '330s @ 24fps', en: '330s @ 24fps' },
+        type: 'project', tagType: 'REPO',
+        bg: '#231b26', fg: '#f2eee7', stroke: '#c7a4d6',
+        svg: `<svg class="cf-svg" viewBox="0 0 284 284" fill="none">
+            <polygon points="142,68 208,104 208,176 142,212 76,176 76,104" stroke="#c7a4d6" stroke-width="1.4" stroke-opacity="0.75"/>
+            <line x1="142" y1="68" x2="142" y2="140" stroke="#c7a4d6" stroke-opacity="0.45"/>
+            <line x1="142" y1="140" x2="208" y2="176" stroke="#c7a4d6" stroke-opacity="0.45"/>
+            <line x1="142" y1="140" x2="76" y2="176" stroke="#c7a4d6" stroke-opacity="0.45"/>
+            <line x1="142" y1="140" x2="142" y2="212" stroke="#e86548" stroke-width="1.4"/>
+        </svg>`,
+        cat: { zh: '开源 · 渲染管线', en: 'OPEN SOURCE · RENDER' },
         title: { zh: 'pillow-film', en: 'pillow-film' },
         desc: {
-            zh: '无浏览器、无 GPU 的纯 Python 离线成片引擎：Pillow + NumPy 逐帧绘制，内置 2D 与手写多边形软件 3D 双后端，直接经 ffmpeg 管道出片。',
-            en: 'Browser-free, GPU-free offline film renderer in pure Python: Pillow + NumPy with 2D and custom software-3D backends piped straight to ffmpeg.'
+            zh: '无浏览器、无 GPU 的纯 Python 离线成片引擎：Pillow + NumPy 逐帧绘制，含 2D 与手写多边形软件 3D 后端，直通 ffmpeg 管道出片。',
+            en: 'Browser-free, GPU-free offline film renderer in pure Python: Pillow + NumPy with 2D and custom software-3D backends piped to ffmpeg.'
         },
-        note: {
-            zh: '附带 30 镜 / 330 秒完整参考成片及可拖拽视角的交互分镜页。',
-            en: 'Includes a 30-shot, 330-second reference film and an interactive draggable storyboard.'
-        },
-        tags: ['Python', 'NumPy', 'Software 3D', 'ffmpeg'],
-        url: 'https://github.com/steinszzh/pillow-film'
+        biz: { zh: '把长视频动画制作彻底脚本化与可复现，适合纯 CPU Linux 环境。', en: 'Scriptable, reproducible video animation pipeline for CPU-only Linux.' },
+        tech: { zh: '时间轴驱动，双渲染后端；仓库内置 30 镜 / 330 秒 / 24fps 参考实现与交互分镜页。', en: 'Timeline-driven dual backends with a 30-shot, 330s @ 24fps reference film.' },
+        bts: { zh: 'README 附有与 Remotion / headless Chrome 路线的详细对比。', en: 'Includes a direct comparison against Remotion and headless Chrome routes.' },
+        hl: '▲ 330s @ 24fps', tags: ['Python', 'Software 3D', 'ffmpeg'],
+        link: 'https://github.com/steinszzh/pillow-film'
     },
     {
-        group: 'hardware',
-        cat: { zh: '嵌入式固件 · ESP32-C3', en: 'Embedded Firmware · ESP32-C3' },
-        badge: { zh: 'C · BLE', en: 'C · BLE' },
-        title: { zh: 'ai-passport-feishu', en: 'ai-passport-feishu' },
+        type: 'project', tagType: 'REPO',
+        bg: '#38211b', fg: '#f5efe6', stroke: '#e86548',
+        svg: `<svg class="cf-svg" viewBox="0 0 284 284" fill="none">
+            <rect x="96" y="96" width="92" height="92" stroke="#e86548" stroke-width="1.5"/>
+            <rect x="118" y="118" width="48" height="48" stroke="#f5efe6" stroke-opacity="0.35"/>
+            <path d="M114 96V76 M142 96V76 M170 96V76 M114 188V208 M142 188V208 M170 188V208 M96 114H76 M96 142H76 M96 170H76 M188 114H208 M188 142H208 M188 170H208" stroke="#f5efe6" stroke-opacity="0.45" stroke-width="1.3"/>
+        </svg>`,
+        cat: { zh: '嵌入式 · ESP32-C3', en: 'EMBEDDED · ESP32-C3' },
+        title: { zh: 'AI Passport 飞书固件', en: 'AI Passport Feishu Firmware' },
         desc: {
-            zh: '为 FoloToy AI Passport 开发的独立飞书消息终端固件，支持 AP/BLUFI 双配网、扫码 OAuth 授权、GATT 语音链路与端上图片预览。',
-            en: 'Standalone Feishu messenger firmware for FoloToy AI Passport with AP/BLUFI provisioning, QR OAuth, GATT voice, and on-device image preview.'
+            zh: '为 FoloToy AI Passport 开发的独立飞书消息终端 C 固件：AP/BLUFI 配网、扫码授权、GATT 语音链路与端上图片预览。',
+            en: 'Standalone Feishu messenger C firmware for FoloToy AI Passport: AP/BLUFI provisioning, QR OAuth, GATT voice, and on-device image preview.'
         },
-        note: {
-            zh: '配网后可脱离手机和电脑独立运行。',
-            en: 'Runs standalone after initial setup without relying on a phone or PC.'
-        },
-        tags: ['C', 'ESP32-C3', 'BLE', 'Firmware'],
-        url: 'https://github.com/steinszzh/ai-passport-feishu'
+        biz: { zh: '配网完成后可完全脱离手机和电脑独立运行。', en: 'Operates standalone after setup without requiring a phone or PC.' },
+        tech: { zh: 'ESP-IDF / C 固件，实现双配网、扫码 OAuth、蓝牙语音与端上图像解码。', en: 'ESP-IDF C firmware handling dual provisioning, QR OAuth, BLE audio, and decoding.' },
+        bts: { zh: '配套 Linux BLE 排坑记录整理在 hardware-tutorials 仓库。', en: 'Companion Linux BLE debugging logs live in hardware-tutorials.' },
+        hl: '▲ ESP32-C3 · C', tags: ['C', 'ESP32-C3', 'BLE'],
+        link: 'https://github.com/steinszzh/ai-passport-feishu'
     },
     {
-        group: 'hardware',
-        cat: { zh: '构建手册 · Android / Linux', en: 'Cookbook · Android / Linux' },
-        badge: { zh: 'No-Gradle', en: 'No-Gradle' },
+        type: 'project', tagType: 'REPO',
+        bg: '#1c2620', fg: '#f1eee6', stroke: '#8bc2a4',
+        svg: `<svg class="cf-svg" viewBox="0 0 284 284" fill="none">
+            <rect x="34" y="122" width="38" height="38" stroke="#8bc2a4" stroke-opacity="0.65"/>
+            <rect x="92" y="122" width="38" height="38" stroke="#8bc2a4" stroke-opacity="0.65"/>
+            <rect x="150" y="122" width="38" height="38" stroke="#8bc2a4" stroke-opacity="0.65"/>
+            <rect x="208" y="122" width="38" height="38" stroke="#e86548" stroke-width="1.6"/>
+            <path d="M72 141H92 M130 141H150 M188 141H208" stroke="#f1eee6" stroke-opacity="0.5"/>
+        </svg>`,
+        cat: { zh: '构建手册 · ANDROID', en: 'COOKBOOK · ANDROID' },
         title: { zh: 'no-gradle-apk-cookbook', en: 'no-gradle-apk-cookbook' },
         desc: {
-            zh: '受限 Linux 环境下不依赖 Gradle 的可复现 APK 构建手册，完整走通 aapt2 + javac + d8 + zipalign + apksigner 命令行链路。',
-            en: 'Reproducible no-Gradle APK build cookbook for constrained Linux environments using aapt2, javac, d8, zipalign, and apksigner.'
+            zh: '受限 Linux 环境下不依赖 Gradle 的可复现 APK 构建手册，完整走通 aapt2 + javac + d8 + zipalign + apksigner 链路。',
+            en: 'Reproducible no-Gradle APK build cookbook for constrained Linux using aapt2, javac, d8, zipalign, and apksigner.'
         },
-        tags: ['Shell', 'Android', 'aapt2', 'd8'],
-        url: 'https://github.com/steinszzh/no-gradle-apk-cookbook'
+        biz: { zh: '在低配或受限终端环境里，不装重型 IDE 也能稳定编译签名 APK。', en: 'Build and sign Android APKs reliably on constrained Linux without heavy IDEs.' },
+        tech: { zh: '纯 Shell 脚本 + Android SDK Build-Tools 命令行流水线。', en: 'Pure Shell scripts driving Android SDK Build-Tools CLI steps.' },
+        bts: { zh: '完整中文实操步骤与常见报错排查，直接可照跑。', en: 'Step-by-step Chinese cookbook with troubleshooting notes.' },
+        hl: '▲ No-Gradle CLI', tags: ['Shell', 'Android', 'aapt2', 'd8'],
+        link: 'https://github.com/steinszzh/no-gradle-apk-cookbook'
     },
     {
-        group: 'hardware',
-        cat: { zh: '硬件排坑 · 文档仓库', en: 'Hardware Notes · Linux' },
-        badge: { zh: 'BLE / USB', en: 'BLE / USB' },
+        type: 'project', tagType: 'REPO',
+        bg: '#1c2530', fg: '#f0ede4', stroke: '#87b2d4',
+        svg: `<svg class="cf-svg" viewBox="0 0 284 284" fill="none">
+            <path d="M36 96 H120 L142 118 H248" stroke="#87b2d4" stroke-opacity="0.55" stroke-width="1.4"/>
+            <path d="M36 142 H248" stroke="#87b2d4" stroke-opacity="0.3"/>
+            <path d="M36 188 H140 L162 166 H248" stroke="#e86548" stroke-width="1.5"/>
+            <circle cx="120" cy="96" r="4" fill="#87b2d4"/>
+            <circle cx="162" cy="166" r="4" fill="#e86548"/>
+        </svg>`,
+        cat: { zh: '硬件排坑 · LINUX', en: 'HARDWARE · LINUX' },
         title: { zh: 'hardware-tutorials', en: 'hardware-tutorials' },
         desc: {
             zh: 'Linux 蓝牙（BLE）与 USB 硬件集成的实战教程与排坑记录，按「现象 → 根因 → 诊断命令 → 解决方案」整理。',
-            en: 'Field notes and tutorials on Linux BLE/USB hardware integration, structured as symptom, root cause, diagnostics, and fix.'
+            en: 'Linux BLE and USB hardware integration tutorials structured as symptom, root cause, diagnostic commands, and fix.'
         },
-        tags: ['Python', 'Linux', 'BLE', 'USB'],
-        url: 'https://github.com/steinszzh/hardware-tutorials'
+        biz: { zh: '把零散的串口、蓝牙与驱动踩坑沉淀成可检索的工程手册。', en: 'Turns scattered serial, BLE, and driver debugging into a searchable reference.' },
+        tech: { zh: 'BlueZ / GATT、USB 权限与 udev 规则、Python 硬件通信脚本。', en: 'BlueZ / GATT, USB udev rules, and Python hardware integration scripts.' },
+        bts: { zh: '全部来自真实硬件联调现场记录。', en: 'Written directly from hands-on hardware bring-up sessions.' },
+        hl: '▲ BLE & USB Logs', tags: ['Python', 'Linux', 'BLE', 'USB'],
+        link: 'https://github.com/steinszzh/hardware-tutorials'
     },
     {
-        group: 'industrial',
-        cat: { zh: 'AI 工程 · 开源框架', en: 'AI Engineering · Framework' },
-        badge: { zh: 'Zero-Dep', en: 'Zero-Dep' },
+        type: 'project', tagType: 'REPO',
+        bg: '#1f201c', fg: '#f0ede4', stroke: '#d4b46a',
+        svg: `<svg class="cf-svg" viewBox="0 0 284 284" fill="none">
+            <circle cx="142" cy="142" r="64" stroke="#d4b46a" stroke-opacity="0.35"/>
+            <circle cx="142" cy="78" r="8" stroke="#d4b46a" stroke-width="1.5"/>
+            <circle cx="206" cy="142" r="8" stroke="#d4b46a" stroke-width="1.5"/>
+            <circle cx="142" cy="206" r="8" stroke="#d4b46a" stroke-width="1.5"/>
+            <circle cx="78" cy="142" r="8" stroke="#e86548" stroke-width="1.6"/>
+        </svg>`,
+        cat: { zh: 'AI 工程 · 框架', en: 'AI ENG · FRAMEWORK' },
         title: { zh: 'agent-orchestra', en: 'agent-orchestra' },
         desc: {
             zh: '轻量、零外部依赖的 Python 多智能体编排框架，用于把复杂工程任务拆成边界清晰的子步骤协同执行。',
-            en: 'Lightweight, dependency-free multi-agent orchestration framework in Python for decomposing engineering workflows.'
+            en: 'Lightweight, dependency-free multi-agent orchestration framework in Python for structured engineering workflows.'
         },
-        tags: ['Python', 'Multi-Agent', 'Orchestration'],
-        url: 'https://github.com/steinszzh/agent-orchestra'
+        biz: { zh: '避免重型框架绑架，用极简 Python 原语编排多步任务与验证。', en: 'Orchestrate multi-step tasks and verification without heavy framework lock-in.' },
+        tech: { zh: '纯标准库 Python 实现，结构清晰、易于扩展与单元测试。', en: 'Pure standard-library Python, clean abstractions, easy to test.' },
+        bts: { zh: '从日常多 Agent 开发实践里抽象出的最小内核。', en: 'Distilled from daily multi-agent engineering workflows.' },
+        hl: '▲ Zero Dependencies', tags: ['Python', 'Multi-Agent'],
+        link: 'https://github.com/steinszzh/agent-orchestra'
     },
     {
-        group: 'tools',
-        cat: { zh: 'Agent 技能集 · 开源', en: 'Agent Skills · Open Source' },
-        badge: { zh: 'Hermes', en: 'Hermes' },
+        type: 'project', tagType: 'REPO',
+        bg: '#1d2133', fg: '#f0ede4', stroke: '#a0a8d8',
+        svg: `<svg class="cf-svg" viewBox="0 0 284 284" fill="none">
+            <rect x="64" y="76" width="66" height="58" stroke="#a0a8d8" stroke-opacity="0.5"/>
+            <rect x="154" y="76" width="66" height="58" stroke="#e86548" stroke-width="1.5"/>
+            <rect x="64" y="152" width="66" height="58" stroke="#a0a8d8" stroke-opacity="0.35"/>
+            <rect x="154" y="152" width="66" height="58" stroke="#a0a8d8" stroke-opacity="0.5"/>
+        </svg>`,
+        cat: { zh: '开源 · 技能集', en: 'OPEN SOURCE · SKILLS' },
         title: { zh: 'hermes-skills', en: 'hermes-skills' },
         desc: {
-            zh: '日常沉淀的 Hermes Agent 技能集，包含 A 股筛选器、Fast-DetectGPT 本地文本检测、会话分析与技能迁移工具。',
+            zh: '日常沉淀的 Hermes Agent 技能集：A 股筛选器、Fast-DetectGPT 本地文本检测、会话分析与技能迁移工具。',
             en: 'Curated Hermes Agent skills: A-share stock screener, local Fast-DetectGPT detection, session analytics, and skill portability.'
         },
-        tags: ['Python', 'Agent Skills', 'Analytics'],
-        url: 'https://github.com/steinszzh/hermes-skills'
-    }
-];
-
-const VIDEOS = [
+        biz: { zh: '把高频数据分析与本地检测脚本封装成可直接复用的 Agent 技能。', en: 'Packages recurring analysis and local detection scripts into reusable agent skills.' },
+        tech: { zh: 'Python 模块化技能结构，支持本地离线检测与跨环境迁移。', en: 'Modular Python skill layout with local inference and portability utilities.' },
+        bts: { zh: '配合个人工作流持续更新。', en: 'Continuously maintained alongside daily workflows.' },
+        hl: '▲ Curated Skills', tags: ['Python', 'Agent Skills', 'Analytics'],
+        link: 'https://github.com/steinszzh/hermes-skills'
+    },
     {
-        bvid: 'BV13a1FznEFw',
-        dur: '10:28',
-        cat: { zh: '机器学习 · 几何直觉', en: 'ML · Geometry' },
+        type: 'video', tagType: 'FILM', bvid: 'BV13a1FznEFw', dur: "10'28\"",
+        bg: '#172230', fg: '#f0ede4', stroke: '#87b2d4',
+        svg: `<svg class="cf-svg" viewBox="0 0 284 284" fill="none">
+            <ellipse cx="142" cy="142" rx="108" ry="48" stroke="#87b2d4" stroke-opacity="0.3"/>
+            <ellipse cx="142" cy="142" rx="72" ry="30" stroke="#87b2d4" stroke-opacity="0.45"/>
+            <ellipse cx="142" cy="142" rx="36" ry="15" stroke="#87b2d4" stroke-opacity="0.65"/>
+            <polyline points="54,114 114,164 130,126 142,142" stroke="#e86548" stroke-width="1.8"/>
+        </svg>`,
+        cat: { zh: '数学可视化', en: 'MATH VISUALIZED' },
         title: { zh: '梯度下降的几何', en: 'The Geometry of Gradient Descent' },
         desc: {
             zh: '为什么沿着“最陡”的方向走反而最慢？从等高线与曲率直觉拆解梯度下降的常见陷阱。',
-            en: 'Why does the steepest direction often converge slowest? Unpacking gradient descent through contours and curvature.'
-        },
-        svg: `<svg class="video-poster-svg" viewBox="0 0 400 225" fill="none" stroke="#efede6" stroke-width="1">
-            <ellipse cx="200" cy="112" rx="140" ry="62" opacity="0.28"/>
-            <ellipse cx="200" cy="112" rx="95" ry="40" opacity="0.4"/>
-            <ellipse cx="200" cy="112" rx="50" ry="20" opacity="0.55"/>
-            <polyline points="82,76 156,138 182,92 200,112" stroke="#e06c50" stroke-width="1.6"/>
-        </svg>`
+            en: 'Why does the steepest step often converge slowest? Unpacking gradient descent through contours and curvature.'
+        }
     },
     {
-        bvid: 'BV16U1EzHEEM',
-        dur: '10:46',
-        cat: { zh: '数学 × 音乐节奏', en: 'Math × Rhythm' },
+        type: 'video', tagType: 'FILM', bvid: 'BV16U1EzHEEM', dur: "10'46\"",
+        bg: '#311b20', fg: '#f2eee7', stroke: '#e86548',
+        svg: `<svg class="cf-svg" viewBox="0 0 284 284" fill="none">
+            <circle cx="142" cy="142" r="68" stroke="#f2eee7" stroke-opacity="0.25"/>
+            <polygon points="142,74 207,121 182,197 102,197 77,121" stroke="#e86548" stroke-width="1.5"/>
+            <circle cx="142" cy="74" r="3.5" fill="#e86548"/>
+            <circle cx="207" cy="121" r="3.5" fill="#e86548"/>
+            <circle cx="182" cy="197" r="3.5" fill="#e86548"/>
+            <circle cx="102" cy="197" r="3.5" fill="#e86548"/>
+            <circle cx="77" cy="121" r="3.5" fill="#e86548"/>
+        </svg>`,
+        cat: { zh: '数学 × 音乐节奏', en: 'MATH × RHYTHM' },
         title: { zh: '两千年前的算法写鼓点', en: 'A 2,000-Year-Old Drum Machine' },
         desc: {
             zh: '从《几何原本》的辗转相除法到 Bjorklund 算法，再到古巴、巴西与西非的经典鼓点结构。',
             en: 'From Euclid’s algorithm to Bjorklund and the traditional rhythms of Cuba, Brazil, and West Africa.'
-        },
-        svg: `<svg class="video-poster-svg" viewBox="0 0 400 225" fill="none" stroke="#efede6" stroke-width="1">
-            <circle cx="200" cy="112" r="74" opacity="0.3"/>
-            <polygon points="200,38 270,89 243,172 157,172 130,89" stroke="#e06c50" stroke-width="1.4" opacity="0.75"/>
-            <circle cx="200" cy="38" r="3.5" fill="#e06c50"/>
-            <circle cx="270" cy="89" r="3.5" fill="#e06c50"/>
-            <circle cx="243" cy="172" r="3.5" fill="#e06c50"/>
-            <circle cx="157" cy="172" r="3.5" fill="#e06c50"/>
-            <circle cx="130" cy="89" r="3.5" fill="#e06c50"/>
-        </svg>`
+        }
     },
     {
-        bvid: 'BV1mayyzNE3K',
-        dur: '07:42',
-        cat: { zh: 'AI 原理 · 上下文工程', en: 'LLM · Context' },
+        type: 'video', tagType: 'FILM', bvid: 'BV1mayyzNE3K', dur: "07'42\"",
+        bg: '#162728', fg: '#f0ede4', stroke: '#8bc2a4',
+        svg: `<svg class="cf-svg" viewBox="0 0 284 284" fill="none">
+            <line x1="42" y1="192" x2="242" y2="192" stroke="#f0ede4" stroke-opacity="0.25"/>
+            <path d="M42 96 C96 98, 148 128, 242 180" stroke="#e86548" stroke-width="1.8"/>
+            <rect x="64" y="160" width="14" height="32" stroke="#8bc2a4" stroke-opacity="0.45"/>
+            <rect x="90" y="144" width="14" height="48" stroke="#8bc2a4" stroke-opacity="0.45"/>
+            <rect x="116" y="128" width="14" height="64" stroke="#8bc2a4" stroke-opacity="0.45"/>
+        </svg>`,
+        cat: { zh: 'AI 原理', en: 'LLM · CONTEXT' },
         title: { zh: '为什么聊得越久，AI 越变笨？', en: 'Why AI Gets Dumber as You Chat' },
         desc: {
             zh: '用简单的数学直觉看懂注意力稀释、KV Cache 与长对话里的上下文退化问题。',
             en: 'A mathematical look at attention dilution, KV Cache, and why long conversations degrade model performance.'
-        },
-        svg: `<svg class="video-poster-svg" viewBox="0 0 400 225" fill="none" stroke="#efede6" stroke-width="1">
-            <line x1="60" y1="168" x2="340" y2="168" opacity="0.3"/>
-            <line x1="60" y1="56" x2="60" y2="168" opacity="0.3"/>
-            <path d="M60 72 C130 74, 195 104, 340 156" stroke="#e06c50" stroke-width="1.6"/>
-            <rect x="86" y="138" width="16" height="30" opacity="0.25"/>
-            <rect x="114" y="122" width="16" height="46" opacity="0.25"/>
-            <rect x="142" y="106" width="16" height="62" opacity="0.25"/>
-        </svg>`
+        }
     },
     {
-        bvid: 'BV1jMyhz5Eph',
-        dur: '08:18',
-        cat: { zh: '数学 × 乐理', en: 'Math × Music Theory' },
+        type: 'video', tagType: 'FILM', bvid: 'BV1jMyhz5Eph', dur: "08'18\"",
+        bg: '#2b2518', fg: '#f2eee7', stroke: '#d9b462',
+        svg: `<svg class="cf-svg" viewBox="0 0 284 284" fill="none">
+            <line x1="28" y1="142" x2="256" y2="142" stroke="#f2eee7" stroke-opacity="0.2"/>
+            <path d="M28 142 Q85 84, 142 142 T256 142" stroke="#d9b462" stroke-opacity="0.6" stroke-width="1.4"/>
+            <path d="M28 142 Q56 102, 85 142 T142 142 T199 142 T256 142" stroke="#e86548" stroke-width="1.5"/>
+        </svg>`,
+        cat: { zh: '数学 × 乐理', en: 'MATH × THEORY' },
         title: { zh: '乐理和数学的关系', en: 'The Math Inside Music Theory' },
         desc: {
             zh: '从泛音列、纯律到十二平均律，用可视化动画看清音程背后的整数比与对数关系。',
             en: 'Harmonic series, just intonation, and 12-tone equal temperament visualized through ratios and logarithms.'
-        },
-        svg: `<svg class="video-poster-svg" viewBox="0 0 400 225" fill="none" stroke="#efede6" stroke-width="1">
-            <path d="M40 112 Q120 48, 200 112 T360 112" opacity="0.45"/>
-            <path d="M40 112 Q80 68, 120 112 T200 112 T280 112 T360 112" stroke="#e06c50" stroke-width="1.5" opacity="0.8"/>
-            <line x1="40" y1="112" x2="360" y2="112" opacity="0.2"/>
-        </svg>`
+        }
     }
 ];
 
+// ════════════════════════════════════════════
+// State & i18n
+// ════════════════════════════════════════════
 let currentLang = localStorage.getItem('site-lang') || localStorage.getItem('gh-lang') || 'zh';
-let currentFilter = 'all';
 
 function t(key) {
     return (i18n[currentLang] && i18n[currentLang][key]) || key;
 }
 
-function renderProjects() {
-    const grid = document.getElementById('projectGrid');
-    if (!grid) return;
-    const L = currentLang;
-
-    grid.innerHTML = PROJECTS.map(p => {
-        const hidden = currentFilter !== 'all' && p.group !== currentFilter ? ' hidden' : '';
-        const titleHtml = p.url
-            ? `<a href="${p.url}" target="_blank" rel="noopener">${p.title[L]}<svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>`
-            : p.title[L];
-        const noteHtml = p.note ? `<p class="project-note">${p.note[L]}</p>` : '';
-        const repoHtml = p.url
-            ? `<a class="repo-link" href="${p.url}" target="_blank" rel="noopener">GitHub →</a>`
-            : '';
-
-        return `<article class="project-card" data-group="${p.group}"${hidden}>
-            <div>
-                <div class="project-top">
-                    <span class="project-cat">${p.cat[L]}</span>
-                    <span class="project-badge">${p.badge[L]}</span>
-                </div>
-                <h3 class="project-title">${titleHtml}</h3>
-                <p class="project-desc">${p.desc[L]}</p>
-                ${noteHtml}
-            </div>
-            <div class="project-foot">
-                <div class="tag-list">${p.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}</div>
-                ${repoHtml}
-            </div>
-        </article>`;
-    }).join('');
-}
-
-function renderVideos() {
-    const grid = document.getElementById('videoGrid');
-    if (!grid) return;
-    const L = currentLang;
-
-    grid.innerHTML = VIDEOS.map(v => `
-        <article class="video-card">
-            <div class="video-stage" data-bvid="${v.bvid}">
-                <button class="video-poster" type="button" aria-label="${v.title[L]}">
-                    ${v.svg}
-                    <div class="video-poster-top">
-                        <span>${v.cat[L]}</span>
-                        <span>${v.dur}</span>
-                    </div>
-                    <span class="video-play-btn" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
-                    </span>
-                    <span class="video-poster-foot">${t('videos.play')} · BILIBILI</span>
-                </button>
-            </div>
-            <div class="video-body">
-                <h3 class="video-title">${v.title[L]}</h3>
-                <p class="video-desc">${v.desc[L]}</p>
-                <a class="video-link" href="https://www.bilibili.com/video/${v.bvid}" target="_blank" rel="noopener">${t('videos.watch')} →</a>
-            </div>
-        </article>
-    `).join('');
-
-    grid.querySelectorAll('.video-stage').forEach(stage => {
-        const poster = stage.querySelector('.video-poster');
-        if (!poster) return;
-        poster.addEventListener('click', () => {
-            if (stage.dataset.loaded) return;
-            stage.dataset.loaded = '1';
-            stage.innerHTML = `<iframe src="https://player.bilibili.com/player.html?bvid=${stage.dataset.bvid}&autoplay=1" scrolling="no" allowfullscreen></iframe>`;
-        });
-    });
-}
-
 function applyLang(lang) {
     currentLang = lang === 'en' ? 'en' : 'zh';
     document.documentElement.lang = currentLang;
-    document.title = currentLang === 'zh' ? '张志鸿 · Zhihong Zhang' : 'Zhihong Zhang · Industrial Data & AI';
+    document.title = currentLang === 'zh' ? '志鸿精选集 · ZHANG ZHIHONG' : 'ZHANG ZHIHONG · Selected Works';
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -595,18 +591,22 @@ function applyLang(lang) {
     const langBtn = document.getElementById('langToggle');
     if (langBtn) langBtn.textContent = currentLang === 'zh' ? 'EN' : '中文';
 
-    const pdfHref = currentLang === 'zh' ? './resume_zh.pdf' : './resume_en.pdf';
     const pdfBtn = document.getElementById('pdfBtn');
-    const heroPdfBtn = document.getElementById('heroPdfBtn');
-    if (pdfBtn) pdfBtn.href = pdfHref;
-    if (heroPdfBtn) heroPdfBtn.href = pdfHref;
+    if (pdfBtn) pdfBtn.href = currentLang === 'zh' ? './resume_zh.pdf' : './resume_en.pdf';
 
     localStorage.setItem('site-lang', currentLang);
-    renderProjects();
-    renderVideos();
+    renderCoverflow();
+    renderIndex();
+    renderDetail();
 }
 
-// ── Theme toggle ───────────────────────────────────────────
+document.getElementById('langToggle').addEventListener('click', () => {
+    applyLang(currentLang === 'zh' ? 'en' : 'zh');
+});
+
+// ════════════════════════════════════════════
+// Theme (Light / Dark, Sun & Moon SVG)
+// ════════════════════════════════════════════
 const SUN_PATH = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
 const MOON_PATH = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
 
@@ -616,71 +616,235 @@ function setTheme(theme) {
     const icon = document.getElementById('themeIcon');
     if (icon) icon.innerHTML = resolved === 'dark' ? SUN_PATH : MOON_PATH;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = resolved === 'dark' ? '#111110' : '#f7f6f2';
+    if (meta) meta.content = resolved === 'dark' ? '#10110f' : '#f3efe6';
     localStorage.setItem('site-theme', resolved);
 }
 
-const themeToggle = document.getElementById('themeToggle');
-if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-        const cur = document.documentElement.getAttribute('data-theme');
-        setTheme(cur === 'dark' ? 'light' : 'dark');
-    });
-}
-
-const langToggle = document.getElementById('langToggle');
-if (langToggle) {
-    langToggle.addEventListener('click', () => {
-        applyLang(currentLang === 'zh' ? 'en' : 'zh');
-    });
-}
-
-// ── Project filter tabs ────────────────────────────────────
-document.querySelectorAll('#projectFilters .filter-tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-        currentFilter = btn.dataset.filter || 'all';
-        document.querySelectorAll('#projectFilters .filter-tab').forEach(b => {
-            b.classList.toggle('active', b === btn);
-        });
-        document.querySelectorAll('#projectGrid .project-card').forEach(card => {
-            card.hidden = currentFilter !== 'all' && card.dataset.group !== currentFilter;
-        });
-    });
+document.getElementById('themeToggle').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    setTheme(cur === 'dark' ? 'light' : 'dark');
 });
 
-// ── Email copy helpers ─────────────────────────────────────
-async function copyEmailTo(msgEl) {
-    let ok = false;
-    try {
-        await navigator.clipboard.writeText(EMAIL);
-        ok = true;
-    } catch (_) {
-        const ta = document.createElement('textarea');
-        ta.value = EMAIL;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { ok = document.execCommand('copy'); } catch (_) {}
-        ta.remove();
+// ════════════════════════════════════════════
+// Hero Vinyl Click-to-Spin / Pause
+// ════════════════════════════════════════════
+const heroVinyl = document.getElementById('heroVinyl');
+const spinState = document.getElementById('spinState');
+if (heroVinyl) {
+    const toggleSpin = () => {
+        const paused = heroVinyl.classList.toggle('paused');
+        if (spinState) spinState.textContent = paused ? '❚❚ PAUSED' : '● 33⅓ RPM';
+    };
+    heroVinyl.addEventListener('click', toggleSpin);
+    heroVinyl.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleSpin();
+        }
+    });
+}
+
+// ════════════════════════════════════════════
+// 3D COVER FLOW
+// ════════════════════════════════════════════
+const stage = document.getElementById('cfStage');
+const detail = document.getElementById('cfDetail');
+const indexBar = document.getElementById('cfIndex');
+let cfIndex = 0;
+const SPACING = () => window.innerWidth < 900 ? 132 : 188;
+
+function renderCoverflow() {
+    stage.innerHTML = '';
+    ALBUMS.forEach((a, i) => {
+        const el = document.createElement('div');
+        el.className = 'cf-item';
+        el.dataset.idx = i;
+        el.tabIndex = 0;
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', a.title[currentLang]);
+        const num = String(i + 1).padStart(2, '0');
+        el.innerHTML = `<div class="cf-cover" style="background:${a.bg};color:${a.fg}">
+            ${a.svg}
+            <div class="cf-head-row">
+                <span class="cf-cat">${a.cat[currentLang]}</span>
+                <span class="cf-num-sm">${num}</span>
+            </div>
+            <span class="cf-title">${a.title[currentLang]}</span>
+            <span class="cf-foot"><span>ZH-${num}</span><span class="cf-type">${a.tagType}</span></span>
+        </div>`;
+        el.addEventListener('click', () => {
+            if (suppressClick) return;
+            if (i !== cfIndex) setIndex(i);
+        });
+        el.addEventListener('keydown', e => {
+            if ((e.key === 'Enter' || e.key === ' ') && i !== cfIndex) {
+                e.preventDefault();
+                setIndex(i);
+            }
+        });
+        stage.appendChild(el);
+    });
+    layout();
+}
+
+function renderIndex() {
+    if (!indexBar) return;
+    indexBar.innerHTML = ALBUMS.map((a, i) => {
+        const num = String(i + 1).padStart(2, '0');
+        const active = i === cfIndex ? ' active' : '';
+        return `<button class="cf-dot${active}" type="button" data-idx="${i}" title="${a.title[currentLang]}">${num}</button>`;
+    }).join('');
+    indexBar.querySelectorAll('.cf-dot').forEach(btn => {
+        btn.addEventListener('click', () => setIndex(Number(btn.dataset.idx)));
+    });
+}
+
+function layout(frac = 0) {
+    const items = stage.children;
+    for (let i = 0; i < items.length; i++) {
+        const off = i - cfIndex + frac;
+        const abs = Math.abs(off);
+        const el = items[i];
+        if (abs > 3) {
+            el.style.opacity = '0';
+            el.style.pointerEvents = 'none';
+            continue;
+        }
+        el.style.pointerEvents = 'auto';
+        el.style.opacity = String(Math.max(0, 1 - abs * 0.24));
+        el.style.zIndex = String(Math.round(20 - abs));
+        el.classList.toggle('center', abs < 0.5);
+        const rot = -56 * Math.max(-1, Math.min(1, off));
+        const x = off * SPACING();
+        const z = abs <= 1 ? 60 - 170 * abs : -110 * abs;
+        const scale = Math.max(0.86, 1.05 - 0.15 * Math.min(abs, 1));
+        el.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${rot}deg) scale(${scale})`;
     }
-    if (!msgEl) return;
-    msgEl.textContent = ok ? `✓ ${t('copy.ok')}` : t('copy.fail');
-    msgEl.classList.add('show');
-    clearTimeout(msgEl._timer);
-    msgEl._timer = setTimeout(() => msgEl.classList.remove('show'), 2400);
+    document.getElementById('cfNowTitle').textContent = ALBUMS[cfIndex].title[currentLang];
+    document.getElementById('cfCurrent').textContent = String(cfIndex + 1).padStart(2, '0');
+    document.getElementById('cfTotal').textContent = String(ALBUMS.length).padStart(2, '0');
+    document.getElementById('cfProgress').style.transform = `scaleX(${(cfIndex + 1) / ALBUMS.length})`;
+    document.getElementById('cfPrev').disabled = cfIndex === 0;
+    document.getElementById('cfNext').disabled = cfIndex === ALBUMS.length - 1;
+
+    if (indexBar) {
+        indexBar.querySelectorAll('.cf-dot').forEach((btn, i) => {
+            btn.classList.toggle('active', i === cfIndex);
+        });
+    }
 }
 
-const heroCopyBtn = document.getElementById('heroCopyEmail');
-if (heroCopyBtn) {
-    heroCopyBtn.addEventListener('click', () => copyEmailTo(document.getElementById('heroCopyMsg')));
-}
-const footerCopyBtn = document.getElementById('footerCopyEmail');
-if (footerCopyBtn) {
-    footerCopyBtn.addEventListener('click', () => copyEmailTo(document.getElementById('footerCopyMsg')));
+function setIndex(i) {
+    cfIndex = Math.max(0, Math.min(ALBUMS.length - 1, i));
+    layout();
+    renderDetail();
 }
 
-// ── Scroll reveal ──────────────────────────────────────────
+function renderDetail() {
+    const a = ALBUMS[cfIndex];
+    const L = currentLang;
+    const num = String(cfIndex + 1).padStart(2, '0');
+    const head = `<div class="cf-panel-head"><span class="cf-panel-id">CAT. ZH-${num} · ${a.cat[L]}</span></div><h3>${a.title[L]}</h3>`;
+    let inner = '';
+
+    if (a.type === 'project') {
+        inner = `${head}<p class="cf-desc">${a.desc[L]}</p>
+        <div class="cf-views">
+            <div><b>${t('view.biz')}</b><p>${a.biz[L]}</p></div>
+            <div><b>${t('view.tech')}</b><p>${a.tech[L]}</p></div>
+            <div><b>${t('view.bts')}</b><p>${a.bts[L]}</p></div>
+        </div>
+        <div class="cf-meta">
+            <span class="cf-hl">${a.hl}</span>
+            ${a.tags.map(x => `<span class="tag">${x}</span>`).join('')}
+            ${a.link ? `<a class="cf-btn" href="${a.link}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}
+        </div>`;
+    } else if (a.type === 'video') {
+        inner = `${head}<p class="cf-desc">${a.desc[L]}</p>
+        <div class="cf-video-box" data-bvid="${a.bvid}">
+            <button class="video-cover" type="button" aria-label="${a.title[L]}">
+                <span class="video-play-circle">▶</span>
+                <span class="video-meta-label">${t('cf.play')} · ${a.dur} · BILIBILI</span>
+            </button>
+        </div>
+        <div class="cf-actions">
+            <a class="cf-btn" href="https://www.bilibili.com/video/${a.bvid}" target="_blank" rel="noopener">${t('cf.watch')} ↗</a>
+        </div>`;
+    }
+
+    detail.innerHTML = `<div class="cf-panel">${inner}</div>`;
+
+    const vbox = detail.querySelector('.cf-video-box');
+    if (vbox) {
+        vbox.addEventListener('click', () => {
+            if (vbox.dataset.loaded) return;
+            vbox.dataset.loaded = '1';
+            vbox.innerHTML = `<iframe src="https://player.bilibili.com/player.html?bvid=${vbox.dataset.bvid}&autoplay=1" scrolling="no" allowfullscreen></iframe>`;
+        });
+    }
+}
+
+// Cover Flow Controls: arrows, keyboard, wheel, pointer drag with inertia
+document.getElementById('cfPrev').addEventListener('click', () => setIndex(cfIndex - 1));
+document.getElementById('cfNext').addEventListener('click', () => setIndex(cfIndex + 1));
+
+document.addEventListener('keydown', e => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+    const rect = document.getElementById('hits').getBoundingClientRect();
+    if (rect.top > window.innerHeight * 0.65 || rect.bottom < window.innerHeight * 0.35) return;
+    e.preventDefault();
+    setIndex(cfIndex + (e.key === 'ArrowRight' ? 1 : -1));
+});
+
+let wheelLock = false;
+stage.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) < Math.abs(e.deltaY) && Math.abs(e.deltaY) < 8) return;
+    e.preventDefault();
+    if (wheelLock) return;
+    wheelLock = true;
+    setTimeout(() => { wheelLock = false; }, 220);
+    setIndex(cfIndex + (e.deltaY + e.deltaX > 0 ? 1 : -1));
+}, { passive: false });
+
+let dragStartX = null, dragDX = 0, vel = 0, lastX = 0, lastT = 0, suppressClick = false;
+stage.addEventListener('pointerdown', e => {
+    dragStartX = e.clientX;
+    dragDX = 0;
+    vel = 0;
+    lastX = e.clientX;
+    lastT = performance.now();
+    try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+    stage.classList.add('dragging');
+});
+stage.addEventListener('pointermove', e => {
+    if (dragStartX === null) return;
+    dragDX = e.clientX - dragStartX;
+    const now = performance.now();
+    vel = (e.clientX - lastX) / Math.max(1, now - lastT);
+    lastX = e.clientX;
+    lastT = now;
+    layout(dragDX / SPACING());
+});
+function endDrag() {
+    if (dragStartX === null) return;
+    stage.classList.remove('dragging');
+    let target = cfIndex - Math.round(dragDX / SPACING());
+    const v = (performance.now() - lastT > 100) ? 0 : vel;
+    if (target === cfIndex && Math.abs(v) > 0.3) target = cfIndex + (v < 0 ? 1 : -1);
+    if (Math.abs(dragDX) > 8) {
+        suppressClick = true;
+        setTimeout(() => { suppressClick = false; }, 80);
+    }
+    dragStartX = null;
+    setIndex(target);
+}
+stage.addEventListener('pointerup', endDrag);
+stage.addEventListener('pointercancel', endDrag);
+
+// ════════════════════════════════════════════
+// Scroll Reveal & Active Nav Spy
+// ════════════════════════════════════════════
 const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -688,11 +852,9 @@ const revealObserver = new IntersectionObserver(entries => {
             revealObserver.unobserve(entry.target);
         }
     });
-}, { threshold: 0.08 });
-
+}, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-// ── Nav scroll spy ─────────────────────────────────────────
 const navObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -700,11 +862,41 @@ const navObserver = new IntersectionObserver(entries => {
             link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
         });
     });
-}, { rootMargin: '-20% 0px -65% 0px' });
-
+}, { rootMargin: '-18% 0px -68% 0px' });
 document.querySelectorAll('main section[id], footer[id]').forEach(sec => navObserver.observe(sec));
 
-// ── Init ───────────────────────────────────────────────────
+// ════════════════════════════════════════════
+// CTA Copy Email
+// ════════════════════════════════════════════
+const ctaBtn = document.getElementById('ctaCopy');
+const ctaToast = document.getElementById('ctaToast');
+let toastTimer = null;
+if (ctaBtn && ctaToast) {
+    ctaBtn.addEventListener('click', async () => {
+        let ok = false;
+        try {
+            await navigator.clipboard.writeText(EMAIL);
+            ok = true;
+        } catch (_) {
+            const ta = document.createElement('textarea');
+            ta.value = EMAIL;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { ok = document.execCommand('copy'); } catch (_) {}
+            ta.remove();
+        }
+        ctaToast.textContent = ok ? t('copy.ok') : EMAIL;
+        ctaToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => ctaToast.classList.remove('show'), 2600);
+    });
+}
+
+// ════════════════════════════════════════════
+// Init
+// ════════════════════════════════════════════
 const savedTheme = localStorage.getItem('site-theme')
     || (localStorage.getItem('gh-theme') === 'closed' ? 'dark' : 'light');
 setTheme(savedTheme);

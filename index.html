@@ -3,292 +3,245 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="张志鸿（Zhihong Zhang）— 工业数据与 AI 工程师。工业 IoT、预测性维护、嵌入式固件与数学可视化作品。">
-    <meta name="theme-color" content="#f7f6f2">
-    <title>张志鸿 · Zhihong Zhang</title>
+    <meta name="description" content="志鸿精选集 — 工业数据与 AI 工程师的作品归档。Cover Flow 浏览工业项目、开源工具、硬件固件与数学可视化影片。">
+    <meta name="theme-color" content="#f3efe6">
+    <title>志鸿精选集 · ZHANG ZHIHONG</title>
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="张志鸿 · Zhihong Zhang">
-    <meta property="og:description" content="Industrial data & AI engineer. IoT pipelines, predictive maintenance, embedded firmware, and math visualization.">
+    <meta property="og:title" content="志鸿精选集 · ZHANG ZHIHONG">
+    <meta property="og:description" content="Industrial IoT, ML, embedded firmware & math-visualization films — curated as a browsable record collection.">
     <meta property="og:url" content="https://steinszzh.github.io/">
     <meta name="twitter:card" content="summary">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23171715'/><text x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='15' fill='%23f7f6f2'>Z</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23151513'/><circle cx='16' cy='16' r='5' fill='%23d4472a'/><circle cx='16' cy='16' r='1.8' fill='%23151513'/></svg>">
     <link rel="stylesheet" href="./site.css">
 </head>
 <body>
 
 <!-- ═══ NAV ═══ -->
 <nav class="nav">
-    <div class="container nav-inner">
-        <a href="#top" class="nav-brand" aria-label="Zhihong Zhang">
-            <span class="nav-brand-name" data-i18n="brand.name">张志鸿</span>
-            <span class="nav-brand-handle">@steinszzh</span>
+    <div class="nav-inner">
+        <a href="#top" class="nav-logo" aria-label="Zhihong Zhang — home">
+            <span class="logo-mark">ZH</span>
+            <span class="logo-type"><span data-i18n="nav.brand">志鸿精选集</span><small>CAT. 2026 · EDITION 02</small></span>
         </a>
 
         <div class="nav-links">
-            <a href="#work" class="nav-link" data-i18n="nav.work">项目</a>
-            <a href="#videos" class="nav-link" data-i18n="nav.videos">视频</a>
-            <a href="#experience" class="nav-link" data-i18n="nav.exp">经历</a>
-            <a href="#stack" class="nav-link" data-i18n="nav.stack">技术栈</a>
-            <a href="#books" class="nav-link" data-i18n="nav.books">书架</a>
-            <a href="#contact" class="nav-link" data-i18n="nav.contact">联系</a>
+            <a href="#hits" class="nav-link" data-i18n="nav.hits">精选集</a>
+            <a href="#hall1" class="nav-link" data-i18n="nav.hall1">经历</a>
+            <a href="#hall4" class="nav-link" data-i18n="nav.hall4">书架</a>
+            <a href="#hall5" class="nav-link" data-i18n="nav.hall5">技术栈</a>
+            <a href="#exit" class="nav-link" data-i18n="nav.exit">联系</a>
         </div>
 
-        <div class="nav-actions">
-            <button class="nav-btn nav-btn-icon" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+        <div class="nav-right">
+            <button class="nav-btn" id="themeToggle" type="button" aria-label="Toggle color theme">
                 <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             </button>
             <button class="nav-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
-            <a class="nav-btn nav-btn-primary" href="./resume_zh.pdf" id="pdfBtn" target="_blank" rel="noopener" data-i18n="nav.pdf">简历 PDF</a>
+            <a class="nav-btn nav-resume" href="./resume_zh.pdf" id="pdfBtn" target="_blank" rel="noopener" data-i18n="nav.pdf">简历 PDF ↗</a>
         </div>
     </div>
 </nav>
 
 <!-- ═══ HERO ═══ -->
-<header class="hero" id="top">
+<header class="atrium" id="top">
     <div class="container">
-        <div class="hero-meta reveal">
-            <span class="status-pill">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span data-i18n="hero.status">上海 · 求职中</span>
-            </span>
-            <span>·</span>
-            <span data-i18n="hero.focus">数据工程 / AI 工程 / 工业智能化</span>
-        </div>
-
-        <h1 class="hero-title reveal" data-i18n="hero.name">张志鸿</h1>
-        <p class="hero-subtitle reveal" data-i18n="hero.role">工业数据与 AI 工程师</p>
-
-        <p class="hero-bio reveal" data-i18n="hero.bio">
-            数学与化工背景，旅美八年，近三年在中石化氢能源一线搭建边缘 IoT 数据管道与设备预测性维护系统。业余时间常折腾 ESP32 固件、无框架小工具和纯 Python 渲染管线，也在 B 站用 Manim 做数学与工程原理视频。
-        </p>
-
-        <div class="hero-actions reveal">
-            <a class="btn btn-solid" href="./resume_zh.pdf" id="heroPdfBtn" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                <span data-i18n="hero.cta.pdf">查看简历</span>
-            </a>
-            <a class="btn" href="https://github.com/steinszzh" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.28 5.69.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
-                <span>GitHub</span>
-            </a>
-            <a class="btn" href="https://space.bilibili.com/3546576624552910" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M8 3l3 3M16 3l-3 3"/><line x1="9" y1="12" x2="9" y2="14"/><line x1="15" y1="12" x2="15" y2="14"/></svg>
-                <span>Bilibili</span>
-            </a>
-            <button class="btn" id="heroCopyEmail" type="button">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-                <span data-i18n="hero.cta.email">复制邮箱</span>
-            </button>
-            <span class="copy-feedback" id="heroCopyMsg" role="status" aria-live="polite"></span>
-        </div>
-
-        <div class="metrics reveal">
-            <div>
-                <div class="metric-val">80<span class="unit">%</span></div>
-                <p class="metric-label" data-i18n="metric.1">加氢站边缘到云端 IoT 预警上线后，异常检测响应时间缩短</p>
+        <div class="hero-top">
+            <div class="museum-sign reveal">
+                <div class="sign-meta">
+                    <p class="sign-en">ZHANG ZHIHONG · SHANGHAI / NEW YORK</p>
+                    <span class="hero-edition">LP · 02 / 2026</span>
+                </div>
+                <h1 data-i18n="hero.name">志鸿精选集</h1>
+                <p class="sign-role" data-i18n="hero.role">工业数据与 AI 工程师 —— 把做过的工业系统、开源工具、固件和数学影片，排成一张可以翻阅的唱片架。</p>
+                <div class="status-row">
+                    <span class="status-chip"><span class="status-dot"></span><span data-i18n="hero.status">求职中 · OPEN TO WORK</span></span>
+                    <span class="loc">DATA · AI · INDUSTRIAL IoT</span>
+                </div>
             </div>
-            <div>
-                <div class="metric-val">35<span class="unit">%</span></div>
-                <p class="metric-label" data-i18n="metric.2">隔膜压缩机预测性维护与实时看板落地后，设备故障率下降</p>
-            </div>
-            <div>
-                <div class="metric-val">2w<span class="unit"> → 3d</span></div>
-                <p class="metric-label" data-i18n="metric.3">引入多 Agent 协作与自动化验证流程后，原型交付周期缩短</p>
+
+            <div class="hero-art reveal">
+                <div class="record-wrap" id="heroVinyl" role="button" tabindex="0" aria-label="Toggle vinyl rotation" title="Click to pause / spin">
+                    <div class="record-disc">
+                        <div class="record-label"><b>ZH</b><small>33⅓ RPM</small></div>
+                    </div>
+                    <div class="record-sleeve">
+                        <div class="sleeve-obi">
+                            <span>02</span>
+                            <span class="obi-vertical">工业数据 · 开源作品辑</span>
+                            <span>LP</span>
+                        </div>
+                        <div class="sleeve-face">
+                            <svg class="sleeve-svg" viewBox="0 0 240 288" fill="none" stroke="#f3efe6" stroke-width="0.9">
+                                <circle cx="176" cy="148" r="88"/>
+                                <circle cx="176" cy="148" r="56"/>
+                                <line x1="0" y1="148" x2="240" y2="148"/>
+                                <line x1="176" y1="0" x2="176" y2="288"/>
+                            </svg>
+                            <div class="sleeve-top">
+                                <span>FIELD RECORDINGS</span>
+                                <span>ZH-2026</span>
+                            </div>
+                            <div class="sleeve-title">Selected<br>Works &amp;<br>Films</div>
+                            <div class="sleeve-foot">INDUSTRIAL IoT · ML · FIRMWARE<br>SHANGHAI / NEW YORK</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="hero-art-note">
+                    <span class="spin-state" id="spinState">● 33⅓ RPM</span>
+                    <span data-i18n="hero.vinyl_hint">点击黑胶暂停 / 播放</span>
+                </p>
             </div>
         </div>
+
+        <div class="hero-lower">
+            <div class="hero-notes reveal">
+                <p class="card-label" data-i18n="hero.who.label">LINER NOTES · 简介</p>
+                <p class="identity-line" data-i18n="hero.who">数学与化工背景，<b>旅美八年</b>，近三年在中石化氢能源一线搭建边缘 IoT 数据管道与设备预测性维护系统。业余时间折腾 ESP32 固件、纯 Python 渲染管线与无框架工具，也在 B 站用 Manim 做数学与工程原理视频。</p>
+            </div>
+
+            <div class="impact-panel reveal">
+                <p class="card-label" data-i18n="hero.impact.label">KEY METRICS · 交付结果</p>
+                <div class="stat-list">
+                    <div class="stat-item">
+                        <span class="stat-num">80<span>%</span></span>
+                        <span class="stat-desc" data-i18n="impact.1">加氢站 IoT 预警上线后，异常检测响应时间缩短</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">35<span>%</span></span>
+                        <span class="stat-desc" data-i18n="impact.2">预测性维护与实时看板落地后，设备故障率下降</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">2w<span>→3d</span></span>
+                        <span class="stat-desc" data-i18n="impact.3">引入多 Agent 协作与验证流程后，原型交付周期缩短</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a class="scroll-hint" href="#hits"><span data-i18n="hero.scroll">FLIP THROUGH THE CRATE</span><span class="scroll-arrow">↓</span></a>
     </div>
 </header>
 
 <main>
-
-<!-- ═══ 01. SELECTED WORK ═══ -->
-<section class="section" id="work">
+<!-- ═══ SIDE A: COVER FLOW 精选集 ═══ -->
+<section class="hall" id="hits">
     <div class="container">
-        <div class="section-head reveal">
-            <div>
-                <span class="section-kicker">01 / Selected Work</span>
-                <h2 class="section-title" data-i18n="work.title">项目与开源</h2>
-                <p class="section-desc" data-i18n="work.desc">涵盖工业一线交付系统，以及近期在 GitHub 维护的开源工具、固件与排坑手册。</p>
-            </div>
-            <div class="filter-row" id="projectFilters" role="tablist" aria-label="Project categories">
-                <button class="filter-tab active" data-filter="all" type="button" data-i18n="work.f.all">全部</button>
-                <button class="filter-tab" data-filter="industrial" type="button" data-i18n="work.f.ind">工业与 AI</button>
-                <button class="filter-tab" data-filter="tools" type="button" data-i18n="work.f.tools">开源工具</button>
-                <button class="filter-tab" data-filter="hardware" type="button" data-i18n="work.f.hw">硬件与底层</button>
-            </div>
+        <div class="hall-plaque reveal">
+            <span class="hall-no">SIDE A</span>
+            <h2 data-i18n="hits.title">精选集</h2>
+            <p class="hall-intro" data-i18n="hits.intro">左右拖动、滚轮、键盘 ← → 或直接点下方编号切唱片。包含工业系统、近期开源仓库与 B 站数学影片。</p>
         </div>
 
-        <div class="project-grid" id="projectGrid"></div>
+        <div class="coverflow reveal" id="coverflow">
+            <button class="cf-arrow cf-prev" id="cfPrev" type="button" aria-label="Previous record">‹</button>
+            <div class="cf-stage" id="cfStage"></div>
+            <button class="cf-arrow cf-next" id="cfNext" type="button" aria-label="Next record">›</button>
 
-        <p class="section-more reveal" data-i18n="work.more">
-            更多实验性代码与历史仓库见 <a href="https://github.com/steinszzh?tab=repositories" target="_blank" rel="noopener">GitHub（31 个公开仓库）</a>。
-        </p>
+            <p class="cf-now">
+                <span class="cf-now-label" data-i18n="cf.now">NOW PLAYING</span>
+                <span id="cfNowTitle"></span>
+            </p>
+
+            <div class="cf-progress" aria-hidden="true">
+                <span id="cfCurrent">01</span>
+                <div class="cf-track"><span id="cfProgress"></span></div>
+                <span id="cfTotal">12</span>
+            </div>
+
+            <div class="cf-index" id="cfIndex" aria-label="Jump to record"></div>
+        </div>
+
+        <div class="cf-detail reveal" id="cfDetail"></div>
     </div>
 </section>
 
-<!-- ═══ 02. VIDEOS ═══ -->
-<section class="section" id="videos">
+<!-- ═══ SIDE B: 经历长廊 ═══ -->
+<section class="hall" id="hall1">
     <div class="container">
-        <div class="section-head reveal">
-            <div>
-                <span class="section-kicker">02 / Math & Tech Films</span>
-                <h2 class="section-title" data-i18n="videos.title">数学与技术视频</h2>
-                <p class="section-desc" data-i18n="videos.desc">用 Manim 和自写脚本做的长视频，拆解机器学习、算法节奏与大模型上下文背后的几何直觉。</p>
-            </div>
+        <div class="hall-plaque reveal">
+            <span class="hall-no">SIDE B</span>
+            <h2 data-i18n="hall1.title">经历</h2>
+            <p class="hall-intro" data-i18n="hall1.intro">从密歇根与纽约的数学和数据科学训练，到上海氢能源一线的工业工程交付。</p>
         </div>
 
-        <div class="video-grid" id="videoGrid"></div>
-    </div>
-</section>
-
-<!-- ═══ 03. EXPERIENCE ═══ -->
-<section class="section" id="experience">
-    <div class="container">
-        <div class="section-head reveal">
-            <div>
-                <span class="section-kicker">03 / Experience</span>
-                <h2 class="section-title" data-i18n="exp.title">工作与教育经历</h2>
-            </div>
-        </div>
-
-        <div class="exp-list">
-            <article class="exp-item reveal">
-                <div class="exp-date">2023.01 — 2026.06</div>
-                <div>
-                    <h3 class="exp-org" data-i18n="job1.company">中石化氢能源（上海）</h3>
-                    <p class="exp-role" data-i18n="job1.role">IT 运维工程师 & 数据分析师</p>
-                    <ul class="exp-bullets">
-                        <li data-i18n="job1.b1">搭建边缘传感器数据平台，实现加氢站 IoT 预警数据实时上云，异常检测响应时间缩短 80%。</li>
-                        <li data-i18n="job1.b2">作为技术负责人与高校联合研发隔膜压缩机预测性维护系统，结合化工机理特征与 TensorFlow 时序模型。</li>
-                        <li data-i18n="job1.b3">在团队内落地多 Agent 协作与 AI 辅助开发流程，将内部工具原型开发周期从 2 周压缩至 3 天。</li>
-                        <li data-i18n="job1.b4">构建运营实时数据看板，辅助日常巡检与故障排查，设备故障率下降 35%。</li>
-                    </ul>
-                    <div class="tag-list">
-                        <span class="tag">IoT</span>
-                        <span class="tag">Python</span>
-                        <span class="tag">TensorFlow</span>
-                        <span class="tag">Cloud</span>
-                        <span class="tag" data-i18n="tag.pdm">预测性维护</span>
-                    </div>
-                </div>
+        <div class="gallery">
+            <article class="frame reveal">
+                <span class="frame-date">2023.01 — 2026.06</span>
+                <h3 data-i18n="job1.company">中石化氢能源（上海）</h3>
+                <h4 data-i18n="job1.role">IT 运维工程师 &amp; 数据分析师</h4>
+                <ul>
+                    <li data-i18n="job1.bullet1">搭建边缘传感器数据平台，实现加氢站 IoT 预警数据实时上云，异常检测响应时间缩短 80%。</li>
+                    <li data-i18n="job1.bullet2">作为技术负责人与高校联合研发隔膜压缩机预测性维护系统，结合化工机理特征与 TensorFlow 时序模型。</li>
+                    <li data-i18n="job1.bullet3">在团队内落地多 Agent 协作与 AI 辅助开发流程，将内部工具原型开发周期从 2 周压缩至 3 天。</li>
+                    <li data-i18n="job1.bullet4">构建运营实时数据看板，辅助日常巡检与故障排查，设备故障率下降 35%。</li>
+                </ul>
+                <div class="frame-tags"><span class="tag">IoT</span><span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">Cloud</span><span class="tag" data-i18n="tag.pdm">预测性维护</span></div>
             </article>
 
-            <article class="exp-item reveal">
-                <div class="exp-date">2021.02 — 2022.12</div>
-                <div>
-                    <h3 class="exp-org" data-i18n="jobf.company">自由数据分析师</h3>
-                    <p class="exp-role" data-i18n="jobf.role">数据分析与金融建模（独立接单）</p>
-                    <ul class="exp-bullets">
-                        <li data-i18n="jobf.b1">为初创客户提供股票市场信号研究、回测框架搭建与金融时序分析。</li>
-                        <li data-i18n="jobf.b2">构建自动化数据管道与可视化看板，定期交付投资组合风险评估与市场趋势报告。</li>
-                    </ul>
-                    <div class="tag-list">
-                        <span class="tag">Python</span>
-                        <span class="tag">pandas</span>
-                        <span class="tag">Backtesting</span>
-                        <span class="tag">Data Pipeline</span>
-                    </div>
-                </div>
+            <article class="frame reveal">
+                <span class="frame-date">2021.02 — 2022.12</span>
+                <h3 data-i18n="jobf.company">自由数据分析师</h3>
+                <h4 data-i18n="jobf.role">数据分析与金融建模（独立接单）</h4>
+                <ul>
+                    <li data-i18n="jobf.bullet1">为初创客户提供股票市场信号研究、回测框架搭建与金融时序分析。</li>
+                    <li data-i18n="jobf.bullet2">构建自动化数据管道与可视化看板，定期交付投资组合风险评估与市场趋势报告。</li>
+                </ul>
+                <div class="frame-tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Backtesting</span><span class="tag">Data Pipeline</span></div>
             </article>
 
-            <article class="exp-item reveal">
-                <div class="exp-date">2019.08 — 2021.01</div>
-                <div>
-                    <h3 class="exp-org" data-i18n="job2.company">耶希瓦大学</h3>
-                    <p class="exp-role" data-i18n="job2.role">数据科学项目研究员</p>
-                    <ul class="exp-bullets">
-                        <li data-i18n="job2.b1">Capstone 项目：优化 CNN 语音识别模型，测试集准确率提升 10%。</li>
-                        <li data-i18n="job2.b2">保险风险预测：基于 scikit-learn 与 TensorFlow 构建分类模型，准确率由 73% 提升至 88%。</li>
-                        <li data-i18n="job2.b3">在 AWS 上分析疫情期间股市波动，并用 Tableau 完成交互式报告。</li>
-                    </ul>
-                    <div class="tag-list">
-                        <span class="tag">CNN</span>
-                        <span class="tag">TensorFlow</span>
-                        <span class="tag">AWS</span>
-                        <span class="tag">Tableau</span>
-                    </div>
-                </div>
+            <article class="frame reveal">
+                <span class="frame-date">2019.08 — 2021.01</span>
+                <h3 data-i18n="job2.company">耶希瓦大学</h3>
+                <h4 data-i18n="job2.role">数据科学项目研究员</h4>
+                <ul>
+                    <li data-i18n="job2.bullet1">Capstone 项目：优化 CNN 语音识别模型，测试集准确率提升 10%。</li>
+                    <li data-i18n="job2.bullet2">保险风险预测：基于 scikit-learn 与 TensorFlow 构建分类模型，准确率由 73% 提升至 88%。</li>
+                    <li data-i18n="job2.bullet3">在 AWS 上分析疫情期间股市波动，并用 Tableau 完成交互式报告。</li>
+                </ul>
+                <div class="frame-tags"><span class="tag">CNN</span><span class="tag">TensorFlow</span><span class="tag">AWS</span><span class="tag">Tableau</span></div>
             </article>
 
-            <article class="exp-item reveal">
-                <div class="exp-date">2017.12 — 2019.07</div>
-                <div>
-                    <h3 class="exp-org" data-i18n="job3.company">上海财经大学海外考试中心</h3>
-                    <p class="exp-role" data-i18n="job3.role">监考及机房维护</p>
-                    <ul class="exp-bullets">
-                        <li data-i18n="job3.b1">负责考试中心 IT 设备日常维护与局域网管理，保障托福、GRE 等大型考试稳定运行。</li>
-                    </ul>
-                    <div class="tag-list">
-                        <span class="tag" data-i18n="tag.it">IT 运维</span>
-                        <span class="tag" data-i18n="tag.net">网络管理</span>
-                    </div>
-                </div>
+            <article class="frame reveal">
+                <span class="frame-date">2017.12 — 2019.07</span>
+                <h3 data-i18n="job3.company">上海财经大学海外考试中心</h3>
+                <h4 data-i18n="job3.role">监考及机房维护</h4>
+                <ul>
+                    <li data-i18n="job3.bullet1">负责考试中心 IT 设备日常维护与局域网管理，保障托福、GRE 等大型考试稳定运行。</li>
+                </ul>
+                <div class="frame-tags"><span class="tag" data-i18n="tag.it">IT 运维</span><span class="tag" data-i18n="tag.net">网络管理</span></div>
             </article>
         </div>
 
-        <div class="edu-grid reveal">
-            <div class="edu-item">
-                <h3 class="edu-school" data-i18n="edu1.school">耶希瓦大学（Yeshiva University）</h3>
-                <p class="edu-degree" data-i18n="edu1.degree">理学硕士 · 数据分析与可视化</p>
-                <p class="edu-meta" data-i18n="edu1.time">2019 — 2021 · 纽约</p>
+        <div class="edu-strip reveal">
+            <div class="edu-card">
+                <h4 data-i18n="edu1.school">耶希瓦大学（Yeshiva University）</h4>
+                <p data-i18n="edu1.degree">理学硕士 · 数据分析与可视化</p>
+                <p class="edu-time" data-i18n="edu1.time">2019 — 2021 · 纽约</p>
             </div>
-            <div class="edu-item">
-                <h3 class="edu-school" data-i18n="edu2.school">加尔文大学（Calvin University）</h3>
-                <p class="edu-degree" data-i18n="edu2.degree">理学学士 · 数学（辅修工程 / 化学）</p>
-                <p class="edu-meta" data-i18n="edu2.time">2012 — 2017 · 密歇根</p>
+            <div class="edu-card">
+                <h4 data-i18n="edu2.school">加尔文大学（Calvin University）</h4>
+                <p data-i18n="edu2.degree">理学学士 · 数学（辅修工程 / 化学）</p>
+                <p class="edu-time" data-i18n="edu2.time">2012 — 2017 · 密歇根</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ═══ 04. TECHNICAL STACK ═══ -->
-<section class="section" id="stack">
+<!-- ═══ SIDE C: 书架 ═══ -->
+<section class="hall" id="hall4">
     <div class="container">
-        <div class="section-head reveal">
-            <div>
-                <span class="section-kicker">04 / Technical Stack</span>
-                <h2 class="section-title" data-i18n="stack.title">常用技术栈</h2>
-            </div>
+        <div class="hall-plaque reveal">
+            <span class="hall-no">SIDE C</span>
+            <h2 data-i18n="hall4.title">书架</h2>
+            <p class="hall-intro" data-i18n="hall4.intro">节选自我的微信读书记录，留下对工程和思考方式影响最深的 15 本书。</p>
         </div>
 
-        <div class="stack-list reveal">
-            <div class="stack-row">
-                <div class="stack-key" data-i18n="stack.k1">数据与机器学习</div>
-                <div class="stack-val" data-i18n="stack.v1">Python、SQL、pandas、NumPy、scikit-learn、TensorFlow、时序预测、Tableau、MATLAB</div>
-            </div>
-            <div class="stack-row">
-                <div class="stack-key" data-i18n="stack.k2">工业 IoT 与嵌入式</div>
-                <div class="stack-val" data-i18n="stack.v2">边缘到云端数据管道、实时监控看板、Linux、Docker、ESP32-C3 (C)、BLE / GATT、USB 硬件调试</div>
-            </div>
-            <div class="stack-row">
-                <div class="stack-key" data-i18n="stack.k3">AI 工程与工具链</div>
-                <div class="stack-val" data-i18n="stack.v3">多 Agent 编排、Claude Code、Cursor、GitHub Copilot、无依赖自动化脚本与回归验证</div>
-            </div>
-            <div class="stack-row">
-                <div class="stack-key" data-i18n="stack.k4">可视化与语言</div>
-                <div class="stack-val" data-i18n="stack.v4">Manim、Pillow + ffmpeg 离线渲染、数学建模与化工机理；中文（母语）、英文（旅美 8 年，可作为工作语言）</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ═══ 05. BOOKSHELF ═══ -->
-<section class="section" id="books">
-    <div class="container">
-        <div class="section-head reveal">
-            <div>
-                <span class="section-kicker">05 / Reading Notes</span>
-                <h2 class="section-title" data-i18n="books.title">书架与划线</h2>
-                <p class="section-desc" data-i18n="books.desc">节选自我的微信读书记录，留下对工程和思考方式影响最深的 15 本书。</p>
-            </div>
-        </div>
-
-        <div class="shelf-summary reveal">
+        <div class="shelf-stats reveal">
             <div class="shelf-stat"><span class="shelf-stat-num">1,455</span><span class="shelf-stat-label" data-i18n="shelf.stat_shelf">在架</span></div>
             <div class="shelf-stat"><span class="shelf-stat-num">686</span><span class="shelf-stat-label" data-i18n="shelf.stat_read">读过</span></div>
             <div class="shelf-stat"><span class="shelf-stat-num">471</span><span class="shelf-stat-label" data-i18n="shelf.stat_finish">读完</span></div>
@@ -309,17 +262,11 @@
         </div>
 
         <div class="shelf-groups reveal">
-            <!-- 塔勒布 -->
             <div class="shelf-group" data-author="taleb">
                 <h3 class="shelf-group-title"><span data-i18n="shelf.a_taleb">纳西姆·塔勒布</span> <span class="shelf-group-sub" data-i18n="shelf.g_taleb">不确定性五部曲 · 全部读完</span></h3>
 
                 <details class="book">
-                    <summary>
-                        <span class="book-idx">01</span>
-                        <span class="book-title" data-i18n="book1.title">反脆弱</span>
-                        <span class="book-author">Nassim N. Taleb</span>
-                        <span class="book-badge" data-i18n="shelf.finished">读完</span>
-                    </summary>
+                    <summary><span class="book-idx">01</span><span class="book-title" data-i18n="book1.title">反脆弱</span><span class="book-author">Nassim N. Taleb</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
                     <div class="book-body">
                         <p class="book-label" data-i18n="shelf.myhighlight">我的划线</p>
                         <blockquote class="book-quote">「我的诀窍是，你可以厌倦读一本特定的书，但不要厌倦阅读的行为。这样，你所阅读并消化的知识才能快速增长，随后你就会毫不费力地发现，书中自有黄金屋……」</blockquote>
@@ -331,12 +278,7 @@
                 </details>
 
                 <details class="book">
-                    <summary>
-                        <span class="book-idx">02</span>
-                        <span class="book-title" data-i18n="book2.title">黑天鹅</span>
-                        <span class="book-author">Nassim N. Taleb</span>
-                        <span class="book-badge" data-i18n="shelf.finished">读完</span>
-                    </summary>
+                    <summary><span class="book-idx">02</span><span class="book-title" data-i18n="book2.title">黑天鹅</span><span class="book-author">Nassim N. Taleb</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
                     <div class="book-body">
                         <p class="book-label" data-i18n="shelf.famousquote">摘录</p>
                         <blockquote class="book-quote" data-i18n="book2.quote">「历史不会爬行，只会跳跃。」</blockquote>
@@ -346,12 +288,7 @@
                 </details>
 
                 <details class="book">
-                    <summary>
-                        <span class="book-idx">03</span>
-                        <span class="book-title" data-i18n="book3.title">随机漫步的傻瓜</span>
-                        <span class="book-author">Nassim N. Taleb</span>
-                        <span class="book-badge" data-i18n="shelf.finished">读完</span>
-                    </summary>
+                    <summary><span class="book-idx">03</span><span class="book-title" data-i18n="book3.title">随机漫步的傻瓜</span><span class="book-author">Nassim N. Taleb</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
                     <div class="book-body">
                         <p class="book-label" data-i18n="shelf.famousquote">摘录</p>
                         <blockquote class="book-quote" data-i18n="book3.quote">「如果失败的代价过于沉重，那么这件事成功的概率有多高，根本无关紧要。」</blockquote>
@@ -361,12 +298,7 @@
                 </details>
 
                 <details class="book">
-                    <summary>
-                        <span class="book-idx">04</span>
-                        <span class="book-title" data-i18n="book4.title">非对称风险</span>
-                        <span class="book-author">Nassim N. Taleb</span>
-                        <span class="book-badge" data-i18n="shelf.finished">读完</span>
-                    </summary>
+                    <summary><span class="book-idx">04</span><span class="book-title" data-i18n="book4.title">非对称风险</span><span class="book-author">Nassim N. Taleb</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
                     <div class="book-body">
                         <p class="book-label" data-i18n="shelf.myhighlight">我的划线</p>
                         <blockquote class="book-quote">「小偷不会光顾穷人，毒酒总是放在金杯而不是普通杯子里——因为放在金杯里更容易让人喝下去。把事情搞复杂，就能轻易地骗到富人的钱。」</blockquote>
@@ -376,12 +308,7 @@
                 </details>
 
                 <details class="book">
-                    <summary>
-                        <span class="book-idx">05</span>
-                        <span class="book-title" data-i18n="book5.title">智慧与魔咒</span>
-                        <span class="book-author">Nassim N. Taleb</span>
-                        <span class="book-badge" data-i18n="shelf.finished">读完</span>
-                    </summary>
+                    <summary><span class="book-idx">05</span><span class="book-title" data-i18n="book5.title">智慧与魔咒</span><span class="book-author">Nassim N. Taleb</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
                     <div class="book-body">
                         <p class="book-label" data-i18n="shelf.myhighlight">我的划线</p>
                         <blockquote class="book-quote">「很少有人会意识到，我们宁可用药物改变孩子的大脑，好让他们跟上学校课程，也不愿调整课程安排来配合孩子的天性。」</blockquote>
@@ -391,17 +318,11 @@
                 </details>
             </div>
 
-            <!-- 费曼 -->
             <div class="shelf-group" data-author="feynman">
                 <h3 class="shelf-group-title"><span data-i18n="shelf.a_feynman">理查德·费曼</span> <span class="shelf-group-sub" data-i18n="shelf.g_feynman">物理与诚实</span></h3>
 
                 <details class="book">
-                    <summary>
-                        <span class="book-idx">06</span>
-                        <span class="book-title" data-i18n="book6.title">费曼讲演录</span>
-                        <span class="book-author">Richard P. Feynman</span>
-                        <span class="book-badge" data-i18n="shelf.finished">读完</span>
-                    </summary>
+                    <summary><span class="book-idx">06</span><span class="book-title" data-i18n="book6.title">费曼讲演录</span><span class="book-author">Richard P. Feynman</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
                     <div class="book-body">
                         <p class="book-label" data-i18n="shelf.famousquote">摘录</p>
                         <blockquote class="book-quote" data-i18n="book6.quote">「第一原则是：你不能欺骗自己——而你恰恰是最容易被自己欺骗的人。」</blockquote>
@@ -411,12 +332,7 @@
                 </details>
 
                 <details class="book">
-                    <summary>
-                        <span class="book-idx">07</span>
-                        <span class="book-title" data-i18n="book7.title">费曼讲物理：入门</span>
-                        <span class="book-author">Richard P. Feynman</span>
-                        <span class="book-badge" data-i18n="shelf.finished">读完</span>
-                    </summary>
+                    <summary><span class="book-idx">07</span><span class="book-title" data-i18n="book7.title">费曼讲物理：入门</span><span class="book-author">Richard P. Feynman</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
                     <div class="book-body">
                         <p class="book-label" data-i18n="shelf.note_ext">读后记</p>
                         <p class="book-why" data-i18n="book7.why">做工业设备建模时，指标再好看也要拿物理常识和工艺机理核一遍，看看结果合不合逻辑。</p>
@@ -424,17 +340,11 @@
                 </details>
             </div>
 
-            <!-- 凯文·凯利 -->
             <div class="shelf-group" data-author="kk">
                 <h3 class="shelf-group-title"><span data-i18n="shelf.a_kk">凯文·凯利</span> <span class="shelf-group-sub" data-i18n="shelf.g_kk">技术演进三部曲</span></h3>
 
                 <details class="book">
-                    <summary>
-                        <span class="book-idx">08</span>
-                        <span class="book-title" data-i18n="book8.title">失控</span>
-                        <span class="book-author">Kevin Kelly</span>
-                        <span class="book-badge" data-i18n="shelf.finished">读完</span>
-                    </summary>
+                    <summary><span class="book-idx">08</span><span class="book-title" data-i18n="book8.title">失控</span><span class="book-author">Kevin Kelly</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
                     <div class="book-body">
                         <p class="book-label" data-i18n="shelf.famousquote">摘录</p>
                         <blockquote class="book-quote" data-i18n="book8.quote">「机器正在生物化，而生物正在工程化。」</blockquote>
@@ -444,12 +354,7 @@
                 </details>
 
                 <details class="book">
-                    <summary>
-                        <span class="book-idx">09</span>
-                        <span class="book-title" data-i18n="book9.title">必然</span>
-                        <span class="book-author">Kevin Kelly</span>
-                        <span class="book-badge" data-i18n="shelf.finished">读完</span>
-                    </summary>
+                    <summary><span class="book-idx">09</span><span class="book-title" data-i18n="book9.title">必然</span><span class="book-author">Kevin Kelly</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
                     <div class="book-body">
                         <p class="book-label" data-i18n="shelf.famousquote">摘录</p>
                         <blockquote class="book-quote" data-i18n="book9.quote">「当复制品免费时，你就得出售无法复制的东西。」</blockquote>
@@ -459,12 +364,7 @@
                 </details>
 
                 <details class="book">
-                    <summary>
-                        <span class="book-idx">10</span>
-                        <span class="book-title" data-i18n="book10.title">科技想要什么</span>
-                        <span class="book-author">Kevin Kelly</span>
-                        <span class="book-badge book-badge-reading" data-i18n="shelf.reading">在读</span>
-                    </summary>
+                    <summary><span class="book-idx">10</span><span class="book-title" data-i18n="book10.title">科技想要什么</span><span class="book-author">Kevin Kelly</span><span class="book-badge book-badge-reading" data-i18n="shelf.reading">在读</span></summary>
                     <div class="book-body">
                         <p class="book-label" data-i18n="shelf.note_ext">读后记</p>
                         <p class="book-why" data-i18n="book10.why">正在读。把技术看成一种有自身演化惯性的系统，能帮自己更冷静地判断哪些工具值得长期投入。</p>
@@ -472,17 +372,11 @@
                 </details>
             </div>
 
-            <!-- 系统与智能 -->
             <div class="shelf-group" data-author="sys">
                 <h3 class="shelf-group-title"><span data-i18n="shelf.a_sys">系统与智能</span> <span class="shelf-group-sub" data-i18n="shelf.g_sys">方法论与工程</span></h3>
 
                 <details class="book">
-                    <summary>
-                        <span class="book-idx">11</span>
-                        <span class="book-title" data-i18n="book11.title">心智社会</span>
-                        <span class="book-author">Marvin Minsky</span>
-                        <span class="book-badge" data-i18n="shelf.finished">读完</span>
-                    </summary>
+                    <summary><span class="book-idx">11</span><span class="book-title" data-i18n="book11.title">心智社会</span><span class="book-author">Marvin Minsky</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
                     <div class="book-body">
                         <p class="book-label" data-i18n="shelf.coreidea">核心观点</p>
                         <blockquote class="book-quote" data-i18n="book11.quote">「大脑不是单一智能，而是无数各司其职的小智能体的社会。」</blockquote>
@@ -492,12 +386,7 @@
                 </details>
 
                 <details class="book">
-                    <summary>
-                        <span class="book-idx">12</span>
-                        <span class="book-title" data-i18n="book12.title">系统之美</span>
-                        <span class="book-author">Donella H. Meadows</span>
-                        <span class="book-badge" data-i18n="shelf.finished">读完</span>
-                    </summary>
+                    <summary><span class="book-idx">12</span><span class="book-title" data-i18n="book12.title">系统之美</span><span class="book-author">Donella H. Meadows</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
                     <div class="book-body">
                         <p class="book-label" data-i18n="shelf.coreidea">核心观点</p>
                         <blockquote class="book-quote" data-i18n="book12.quote">「系统的行为方式，取决于它的结构，而不是系统里的某个部件。」</blockquote>
@@ -507,12 +396,7 @@
                 </details>
 
                 <details class="book">
-                    <summary>
-                        <span class="book-idx">13</span>
-                        <span class="book-title" data-i18n="book13.title">AI 3.0</span>
-                        <span class="book-author">Melanie Mitchell</span>
-                        <span class="book-badge" data-i18n="shelf.finished">读完</span>
-                    </summary>
+                    <summary><span class="book-idx">13</span><span class="book-title" data-i18n="book13.title">AI 3.0</span><span class="book-author">Melanie Mitchell</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
                     <div class="book-body">
                         <p class="book-label" data-i18n="shelf.coreidea">核心观点</p>
                         <blockquote class="book-quote" data-i18n="book13.quote">「今天的 AI 在狭义任务上超越人类，却依然缺乏人类幼儿都有的常识。」</blockquote>
@@ -522,12 +406,7 @@
                 </details>
 
                 <details class="book">
-                    <summary>
-                        <span class="book-idx">14</span>
-                        <span class="book-title" data-i18n="book14.title">黑客与画家</span>
-                        <span class="book-author">Paul Graham</span>
-                        <span class="book-badge" data-i18n="shelf.finished">读完</span>
-                    </summary>
+                    <summary><span class="book-idx">14</span><span class="book-title" data-i18n="book14.title">黑客与画家</span><span class="book-author">Paul Graham</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
                     <div class="book-body">
                         <p class="book-label" data-i18n="shelf.famousquote">摘录</p>
                         <blockquote class="book-quote" data-i18n="book14.quote">「黑客与画家的共同之处是，他们都是创作者。」</blockquote>
@@ -537,12 +416,7 @@
                 </details>
 
                 <details class="book">
-                    <summary>
-                        <span class="book-idx">15</span>
-                        <span class="book-title" data-i18n="book15.title">信号与噪声</span>
-                        <span class="book-author">Nate Silver</span>
-                        <span class="book-badge" data-i18n="shelf.finished">读完</span>
-                    </summary>
+                    <summary><span class="book-idx">15</span><span class="book-title" data-i18n="book15.title">信号与噪声</span><span class="book-author">Nate Silver</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
                     <div class="book-body">
                         <p class="book-label" data-i18n="shelf.famousquote">摘录</p>
                         <blockquote class="book-quote" data-i18n="book15.quote">「信号是真相，噪声是让我们远离真相的东西。」</blockquote>
@@ -557,41 +431,87 @@
     </div>
 </section>
 
-</main>
-
-<!-- ═══ FOOTER / CONTACT ═══ -->
-<footer class="footer" id="contact">
+<!-- ═══ SIDE D: 技术栈 / STUDIO GEAR ═══ -->
+<section class="hall" id="hall5">
     <div class="container">
-        <div class="footer-grid reveal">
-            <div>
-                <h2 class="footer-title" data-i18n="contact.title">联系与交流</h2>
-                <p class="footer-desc" data-i18n="contact.desc">
-                    目前在上海，关注数据工程、AI 工程以及制造业智能化（半导体、先进制造等方向优先）。如果有合适的机会，或对上面的某个项目感兴趣，欢迎随时发邮件联系。
-                </p>
-                <div class="footer-links">
-                    <button class="btn btn-solid" id="footerCopyEmail" type="button">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-                        <span>goodzzh222@hotmail.com</span>
-                    </button>
-                    <a class="btn" href="https://github.com/steinszzh" target="_blank" rel="noopener">GitHub</a>
-                    <a class="btn" href="https://space.bilibili.com/3546576624552910" target="_blank" rel="noopener">Bilibili</a>
-                    <span class="copy-feedback" id="footerCopyMsg" role="status" aria-live="polite"></span>
+        <div class="hall-plaque reveal">
+            <span class="hall-no">SIDE D</span>
+            <h2 data-i18n="hall5.title">技术栈</h2>
+            <p class="hall-intro" data-i18n="hall5.intro">日常在生产环境和个人项目里反复使用的工具、语言与底层方法。</p>
+        </div>
+
+        <div class="instruments">
+            <div class="instrument reveal">
+                <p class="inst-purpose" data-i18n="inst1.purpose">数据与机器学习</p>
+                <p class="inst-sub" data-i18n="inst1.sub">DATA ANALYSIS · TIME SERIES · PREDICTIVE ML</p>
+                <div class="inst-tags">
+                    <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">scikit-learn</span><span class="tag">TensorFlow</span><span class="tag">Tableau</span><span class="tag">MATLAB</span>
                 </div>
             </div>
+            <div class="instrument reveal">
+                <p class="inst-purpose" data-i18n="inst2.purpose">工业 IoT 与嵌入式</p>
+                <p class="inst-sub" data-i18n="inst2.sub">EDGE TO CLOUD · FIRMWARE · LINUX</p>
+                <div class="inst-tags">
+                    <span class="tag" data-i18n="tag.iotpipe">IoT 数据管道</span><span class="tag">Linux</span><span class="tag">Docker</span><span class="tag">ESP32-C3 (C)</span><span class="tag">BLE / GATT</span><span class="tag">USB</span>
+                </div>
+            </div>
+            <div class="instrument reveal">
+                <p class="inst-purpose" data-i18n="inst3.purpose">AI 工程与编排</p>
+                <p class="inst-sub" data-i18n="inst3.sub">AGENTIC WORKFLOWS · AUTOMATION</p>
+                <div class="inst-tags">
+                    <span class="tag" data-i18n="tag.multiagent">多 Agent 编排</span><span class="tag">Claude Code</span><span class="tag">Cursor</span><span class="tag">GitHub Copilot</span>
+                </div>
+            </div>
+            <div class="instrument reveal">
+                <p class="inst-purpose" data-i18n="inst4.purpose">可视化、机理与跨文化协作</p>
+                <p class="inst-sub" data-i18n="inst4.sub">VISUALIZATION · PROCESS INTUITION · BILINGUAL</p>
+                <div class="inst-tags">
+                    <span class="tag">Manim</span><span class="tag">Pillow + ffmpeg</span><span class="tag" data-i18n="tag.math">数学建模</span><span class="tag" data-i18n="tag.chem">化工机理</span><span class="tag" data-i18n="skillcard4.zh">中文（母语）</span><span class="tag" data-i18n="skillcard4.en">英文（旅美 8 年）</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
 
-            <div class="footer-box">
-                <h3 class="footer-box-title" data-i18n="contact.docs">简历下载</h3>
-                <p class="footer-box-desc" data-i18n="contact.docs.desc">提供中英文 PDF 版本，包含完整工作经历、项目指标与教育背景。</p>
-                <div class="footer-box-actions">
-                    <a class="btn" href="./resume_zh.pdf" target="_blank" rel="noopener" data-i18n="contact.pdf.zh">中文简历 PDF</a>
-                    <a class="btn" href="./resume_en.pdf" target="_blank" rel="noopener" data-i18n="contact.pdf.en">English Résumé</a>
+<!-- ═══ COLOPHON / CONTACT ═══ -->
+<footer class="exit-hall" id="exit">
+    <div class="container">
+        <div class="hall-plaque reveal">
+            <span class="hall-no">COLOPHON</span>
+            <h2 data-i18n="exit.title">联系与简历</h2>
+            <p class="hall-intro" data-i18n="exit.intro">关注数据工程、AI 工程与先进制造 / 半导体智能化方向，欢迎邮件联系。</p>
+        </div>
+
+        <button class="footer-cta reveal" id="ctaCopy" type="button">
+            <span data-i18n="exit.kicker">CLICK TO COPY EMAIL · 点击复制邮箱</span>
+            <strong>goodzzh222@hotmail.com</strong>
+            <span class="cta-arrow" aria-hidden="true">→</span>
+        </button>
+        <div class="cta-toast" id="ctaToast" role="status" aria-live="polite"></div>
+
+        <div class="archive-grid">
+            <div class="archive-box reveal">
+                <h3 data-i18n="exit.docs">简历档案</h3>
+                <p data-i18n="exit.docs.desc">提供中英文 PDF 版本，包含完整工作经历、项目指标与教育背景。</p>
+                <div class="doc-row">
+                    <a class="doc-btn" href="./resume_zh.pdf" target="_blank" rel="noopener" data-i18n="exit.pdf.zh">中文简历 PDF ↗</a>
+                    <a class="doc-btn" href="./resume_en.pdf" target="_blank" rel="noopener" data-i18n="exit.pdf.en">English Résumé ↗</a>
+                </div>
+            </div>
+            <div class="archive-box reveal">
+                <h3 data-i18n="exit.contact">站外链接</h3>
+                <p data-i18n="exit.contact.desc">开源项目、排坑手册与数学可视化长视频均持续更新于以下平台。</p>
+                <div class="contact-row">
+                    <a href="https://github.com/steinszzh" target="_blank" rel="noopener">GitHub (@steinszzh)</a>
+                    <a href="https://space.bilibili.com/3546576624552910" target="_blank" rel="noopener">Bilibili</a>
                 </div>
             </div>
         </div>
 
-        <div class="footer-bottom">
-            <span data-i18n="footer.copy">© 2026 张志鸿 · Shanghai</span>
-            <a href="#top" data-i18n="footer.top">回到顶部 ↑</a>
+        <div class="footer-line">
+            <span data-i18n="exit.copyright">© 2026 张志鸿 · Shanghai / New York</span>
+            <a href="#top" data-i18n="exit.top">BACK TO TOP ↑</a>
         </div>
     </div>
 </footer>
