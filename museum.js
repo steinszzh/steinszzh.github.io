@@ -431,7 +431,7 @@ function renderCoverflow() {
             <span class="cf-title">${a.title[currentLang]}</span>
             <span class="cf-foot"><span>ZH-${String(i + 1).padStart(2, '0')}</span><span class="cf-type">${a.type.toUpperCase()}</span></span>
         </div>`;
-        el.addEventListener('click', () => { if (i !== cfIndex) setIndex(i); });
+        el.addEventListener('click', () => { if (suppressClick) return; if (i !== cfIndex) setIndex(i); });
         el.addEventListener('keydown', e => {
             if ((e.key === 'Enter' || e.key === ' ') && i !== cfIndex) {
                 e.preventDefault();
@@ -443,21 +443,21 @@ function renderCoverflow() {
     layout();
 }
 
-function layout() {
+function layout(frac = 0) {
     const items = stage.children;
     for (let i = 0; i < items.length; i++) {
-        const off = i - cfIndex;
+        const off = i - cfIndex + frac;
         const abs = Math.abs(off);
         const el = items[i];
         if (abs > 3) { el.style.opacity = '0'; el.style.pointerEvents = 'none'; continue; }
         el.style.pointerEvents = 'auto';
-        el.style.opacity = abs === 0 ? '1' : String(1 - abs * 0.22);
-        el.style.zIndex = String(20 - abs);
-        el.classList.toggle('center', abs === 0);
-        const rot = off === 0 ? 0 : (off > 0 ? -58 : 58);
+        el.style.opacity = String(Math.max(0, 1 - abs * 0.22));
+        el.style.zIndex = String(Math.round(20 - abs));
+        el.classList.toggle('center', abs < 0.5);
+        const rot = -58 * Math.max(-1, Math.min(1, off));
         const x = off * SPACING();
-        const z = off === 0 ? 60 : -abs * 110;
-        const scale = off === 0 ? 1.06 : 0.9;
+        const z = abs <= 1 ? 60 - 170 * abs : -110 * abs;
+        const scale = Math.max(0.86, 1.06 - 0.16 * Math.min(abs, 1));
         el.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${rot}deg) scale(${scale})`;
     }
     document.getElementById('cfNowTitle').textContent = ALBUMS[cfIndex].title[currentLang];
@@ -521,7 +521,7 @@ function renderDetail() {
     });
 }
 
-// 控制：按钮 / 键盘 / 滚轮 / 触摸拖动
+// 控制：按钮 / 键盘 / 滚轮 / 触摸拖动（跟手 + 惯性甩动）
 document.getElementById('cfPrev').addEventListener('click', () => setIndex(cfIndex - 1));
 document.getElementById('cfNext').addEventListener('click', () => setIndex(cfIndex + 1));
 document.addEventListener('keydown', e => {
@@ -540,14 +540,35 @@ stage.addEventListener('wheel', e => {
     setTimeout(() => wheelLock = false, 220);
     setIndex(cfIndex + (e.deltaY + e.deltaX > 0 ? 1 : -1));
 }, { passive: false });
-let dragX = null;
-stage.addEventListener('pointerdown', e => { dragX = e.clientX; });
-stage.addEventListener('pointerup', e => {
-    if (dragX === null) return;
-    const dx = e.clientX - dragX;
-    if (Math.abs(dx) > 40) setIndex(cfIndex + (dx < 0 ? 1 : -1));
-    dragX = null;
+
+let dragStartX = null, dragDX = 0, vel = 0, lastX = 0, lastT = 0, suppressClick = false;
+stage.addEventListener('pointerdown', e => {
+    dragStartX = e.clientX;
+    dragDX = 0; vel = 0;
+    lastX = e.clientX; lastT = performance.now();
+    try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+    stage.classList.add('dragging');
 });
+stage.addEventListener('pointermove', e => {
+    if (dragStartX === null) return;
+    dragDX = e.clientX - dragStartX;
+    const now = performance.now();
+    vel = (e.clientX - lastX) / Math.max(1, now - lastT);
+    lastX = e.clientX; lastT = now;
+    layout(dragDX / SPACING());
+});
+function endDrag() {
+    if (dragStartX === null) return;
+    stage.classList.remove('dragging');
+    let target = cfIndex - Math.round(dragDX / SPACING());
+    const v = (performance.now() - lastT > 100) ? 0 : vel; // 松手前停顿则不算甩动
+    if (target === cfIndex && Math.abs(v) > 0.3) target = cfIndex + (v < 0 ? 1 : -1);
+    if (Math.abs(dragDX) > 8) { suppressClick = true; setTimeout(() => suppressClick = false, 80); }
+    dragStartX = null;
+    setIndex(target);
+}
+stage.addEventListener('pointerup', endDrag);
+stage.addEventListener('pointercancel', endDrag);
 
 // ════════════════════════════════════════════
 // Scroll reveal + stat bars
