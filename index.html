@@ -38,6 +38,9 @@
         </div>
 
         <div class="nav-right">
+            <button class="nav-btn nav-scope-btn" id="navScopeBtn" type="button" aria-label="Toggle turntable audio">
+                <canvas id="navScope" width="46" height="14" aria-hidden="true"></canvas>
+            </button>
             <button class="nav-btn" id="themeToggle" type="button" aria-label="Toggle color theme">
                 <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             </button>
@@ -65,11 +68,26 @@
             </div>
 
             <div class="hero-art reveal">
-                <div class="record-wrap" id="heroVinyl" role="button" tabindex="0" aria-label="Toggle vinyl rotation" title="Click to pause / spin">
-                    <div class="record-disc">
-                        <div class="record-label"><b>ZH</b><small>33⅓ RPM</small></div>
+                <div class="record-wrap paused" id="heroVinyl">
+                    <div class="record-disc" id="vinylPlatter" role="button" tabindex="0" aria-label="Toggle turntable playback">
+                        <canvas class="record-gl" id="vinylCanvas" width="592" height="592"></canvas>
+                        <div class="record-label" id="vinylLabel"><b>ZH</b><small id="vinylCat">ZH-01</small></div>
                     </div>
-                    <div class="record-sleeve">
+
+                    <div class="strobe-tower" aria-hidden="true">
+                        <span class="strobe-dot" id="strobeDot"></span>
+                    </div>
+
+                    <div class="tonearm-pivot" aria-hidden="true"></div>
+                    <div class="tonearm" id="tonearm" role="slider" aria-label="Tonearm track position" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1" tabindex="0">
+                        <div class="tonearm-counterweight"></div>
+                        <div class="tonearm-tube"></div>
+                        <div class="tonearm-headshell" id="tonearmHeadshell">
+                            <span class="cartridge-tip"></span>
+                        </div>
+                    </div>
+
+                    <div class="record-sleeve" id="vinylSleeve">
                         <div class="sleeve-obi">
                             <span>02</span>
                             <span class="obi-vertical">工业数据 · 开源作品辑</span>
@@ -91,10 +109,12 @@
                         </div>
                     </div>
                 </div>
-                <p class="hero-art-note">
-                    <span class="spin-state" id="spinState">● 33⅓ RPM</span>
-                    <span data-i18n="hero.vinyl_hint">点击黑胶暂停 / 播放</span>
-                </p>
+                <div class="hero-art-note">
+                    <button class="cue-btn" id="cueBtn" type="button">
+                        <span class="spin-state" id="spinState">❚❚ CUED UP · CLICK TO PLAY</span>
+                    </button>
+                    <span class="cue-hint" data-i18n="hero.vinyl_hint">拖放唱臂落针或点击黑胶</span>
+                </div>
             </div>
         </div>
 
@@ -248,184 +268,20 @@
             <div class="shelf-stat"><span class="shelf-stat-num">338</span><span class="shelf-stat-label" data-i18n="shelf.stat_notes">笔记</span></div>
         </div>
 
-        <input type="radio" name="shelf-filter" id="sf-all" class="shelf-radio" checked>
-        <input type="radio" name="shelf-filter" id="sf-taleb" class="shelf-radio">
-        <input type="radio" name="shelf-filter" id="sf-feynman" class="shelf-radio">
-        <input type="radio" name="shelf-filter" id="sf-kk" class="shelf-radio">
-        <input type="radio" name="shelf-filter" id="sf-sys" class="shelf-radio">
-        <div class="shelf-filters reveal">
-            <label for="sf-all" class="shelf-filter" data-i18n="shelf.f_all">全部 (15)</label>
-            <label for="sf-taleb" class="shelf-filter" data-i18n="shelf.f_taleb">塔勒布</label>
-            <label for="sf-feynman" class="shelf-filter" data-i18n="shelf.f_feynman">费曼</label>
-            <label for="sf-kk" class="shelf-filter" data-i18n="shelf.f_kk">凯文·凯利</label>
-            <label for="sf-sys" class="shelf-filter" data-i18n="shelf.f_sys">系统与智能</label>
+        <div class="shelf-filters reveal" id="shelfFilters">
+            <button type="button" class="shelf-filter active" data-filter="all" data-i18n="shelf.f_all">全部 (15)</button>
+            <button type="button" class="shelf-filter" data-filter="taleb" data-i18n="shelf.f_taleb">塔勒布</button>
+            <button type="button" class="shelf-filter" data-filter="feynman" data-i18n="shelf.f_feynman">费曼</button>
+            <button type="button" class="shelf-filter" data-filter="kk" data-i18n="shelf.f_kk">凯文·凯利</button>
+            <button type="button" class="shelf-filter" data-filter="sys" data-i18n="shelf.f_sys">系统与智能</button>
         </div>
 
-        <div class="shelf-groups reveal">
-            <div class="shelf-group" data-author="taleb">
-                <h3 class="shelf-group-title"><span data-i18n="shelf.a_taleb">纳西姆·塔勒布</span> <span class="shelf-group-sub" data-i18n="shelf.g_taleb">不确定性五部曲 · 全部读完</span></h3>
-
-                <details class="book">
-                    <summary><span class="book-idx">01</span><span class="book-title" data-i18n="book1.title">反脆弱</span><span class="book-author">Nassim N. Taleb</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
-                    <div class="book-body">
-                        <p class="book-label" data-i18n="shelf.myhighlight">我的划线</p>
-                        <blockquote class="book-quote">「我的诀窍是，你可以厌倦读一本特定的书，但不要厌倦阅读的行为。这样，你所阅读并消化的知识才能快速增长，随后你就会毫不费力地发现，书中自有黄金屋……」</blockquote>
-                        <p class="book-label" data-i18n="shelf.mynote">我的想法</p>
-                        <p class="book-note" data-i18n="book1.note">积极拖延。</p>
-                        <p class="book-label" data-i18n="shelf.note_ext">读后记</p>
-                        <p class="book-why" data-i18n="book1.why">做系统迁移和流程改造时一直遵循这个思路：小步迭代、随时可回滚，比一次性推倒重来稳得多。</p>
-                    </div>
-                </details>
-
-                <details class="book">
-                    <summary><span class="book-idx">02</span><span class="book-title" data-i18n="book2.title">黑天鹅</span><span class="book-author">Nassim N. Taleb</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
-                    <div class="book-body">
-                        <p class="book-label" data-i18n="shelf.famousquote">摘录</p>
-                        <blockquote class="book-quote" data-i18n="book2.quote">「历史不会爬行，只会跳跃。」</blockquote>
-                        <p class="book-label" data-i18n="shelf.note_ext">读后记</p>
-                        <p class="book-why" data-i18n="book2.why">极端故障很难精确预测，所以做加氢站 IoT 预警时重点放在缩短发现与响应链路，把异常暴露出来。</p>
-                    </div>
-                </details>
-
-                <details class="book">
-                    <summary><span class="book-idx">03</span><span class="book-title" data-i18n="book3.title">随机漫步的傻瓜</span><span class="book-author">Nassim N. Taleb</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
-                    <div class="book-body">
-                        <p class="book-label" data-i18n="shelf.famousquote">摘录</p>
-                        <blockquote class="book-quote" data-i18n="book3.quote">「如果失败的代价过于沉重，那么这件事成功的概率有多高，根本无关紧要。」</blockquote>
-                        <p class="book-label" data-i18n="shelf.note_ext">读后记</p>
-                        <p class="book-why" data-i18n="book3.why">早年做量化回测踩过幸存者偏差的坑，后来分析工业设备数据时，习惯先查漏报和缺失记录，再看已有样本。</p>
-                    </div>
-                </details>
-
-                <details class="book">
-                    <summary><span class="book-idx">04</span><span class="book-title" data-i18n="book4.title">非对称风险</span><span class="book-author">Nassim N. Taleb</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
-                    <div class="book-body">
-                        <p class="book-label" data-i18n="shelf.myhighlight">我的划线</p>
-                        <blockquote class="book-quote">「小偷不会光顾穷人，毒酒总是放在金杯而不是普通杯子里——因为放在金杯里更容易让人喝下去。把事情搞复杂，就能轻易地骗到富人的钱。」</blockquote>
-                        <p class="book-label" data-i18n="shelf.note_ext">读后记</p>
-                        <p class="book-why" data-i18n="book4.why">驻场交付三年最深的体会：自己拍板的技术方案，出问题自己得扛得住，尽量少引入花哨但难维护的复杂度。</p>
-                    </div>
-                </details>
-
-                <details class="book">
-                    <summary><span class="book-idx">05</span><span class="book-title" data-i18n="book5.title">智慧与魔咒</span><span class="book-author">Nassim N. Taleb</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
-                    <div class="book-body">
-                        <p class="book-label" data-i18n="shelf.myhighlight">我的划线</p>
-                        <blockquote class="book-quote">「很少有人会意识到，我们宁可用药物改变孩子的大脑，好让他们跟上学校课程，也不愿调整课程安排来配合孩子的天性。」</blockquote>
-                        <p class="book-label" data-i18n="shelf.note_ext">读后记</p>
-                        <p class="book-why" data-i18n="book5.why">做运营看板时经常想起这句话：如果一线人员用起来别扭，优先改界面和指标口径，少抱怨用户看不懂。</p>
-                    </div>
-                </details>
-            </div>
-
-            <div class="shelf-group" data-author="feynman">
-                <h3 class="shelf-group-title"><span data-i18n="shelf.a_feynman">理查德·费曼</span> <span class="shelf-group-sub" data-i18n="shelf.g_feynman">物理与诚实</span></h3>
-
-                <details class="book">
-                    <summary><span class="book-idx">06</span><span class="book-title" data-i18n="book6.title">费曼讲演录</span><span class="book-author">Richard P. Feynman</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
-                    <div class="book-body">
-                        <p class="book-label" data-i18n="shelf.famousquote">摘录</p>
-                        <blockquote class="book-quote" data-i18n="book6.quote">「第一原则是：你不能欺骗自己——而你恰恰是最容易被自己欺骗的人。」</blockquote>
-                        <p class="book-label" data-i18n="shelf.note_ext">读后记</p>
-                        <p class="book-why" data-i18n="book6.why">原书名 The Pleasure of Finding Things Out。写代码或用 AI 辅助生成时都一样，跑过验证才算真正搞定。</p>
-                    </div>
-                </details>
-
-                <details class="book">
-                    <summary><span class="book-idx">07</span><span class="book-title" data-i18n="book7.title">费曼讲物理：入门</span><span class="book-author">Richard P. Feynman</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
-                    <div class="book-body">
-                        <p class="book-label" data-i18n="shelf.note_ext">读后记</p>
-                        <p class="book-why" data-i18n="book7.why">做工业设备建模时，指标再好看也要拿物理常识和工艺机理核一遍，看看结果合不合逻辑。</p>
-                    </div>
-                </details>
-            </div>
-
-            <div class="shelf-group" data-author="kk">
-                <h3 class="shelf-group-title"><span data-i18n="shelf.a_kk">凯文·凯利</span> <span class="shelf-group-sub" data-i18n="shelf.g_kk">技术演进三部曲</span></h3>
-
-                <details class="book">
-                    <summary><span class="book-idx">08</span><span class="book-title" data-i18n="book8.title">失控</span><span class="book-author">Kevin Kelly</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
-                    <div class="book-body">
-                        <p class="book-label" data-i18n="shelf.famousquote">摘录</p>
-                        <blockquote class="book-quote" data-i18n="book8.quote">「机器正在生物化，而生物正在工程化。」</blockquote>
-                        <p class="book-label" data-i18n="shelf.note_ext">读后记</p>
-                        <p class="book-why" data-i18n="book8.why">1994 年写的分布式控制和蜂群协作，放到今天看多智能体编排依然很有启发。</p>
-                    </div>
-                </details>
-
-                <details class="book">
-                    <summary><span class="book-idx">09</span><span class="book-title" data-i18n="book9.title">必然</span><span class="book-author">Kevin Kelly</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
-                    <div class="book-body">
-                        <p class="book-label" data-i18n="shelf.famousquote">摘录</p>
-                        <blockquote class="book-quote" data-i18n="book9.quote">「当复制品免费时，你就得出售无法复制的东西。」</blockquote>
-                        <p class="book-label" data-i18n="shelf.note_ext">读后记</p>
-                        <p class="book-why" data-i18n="book9.why">代码生成越来越便宜之后，现场经验、问题拆解和把东西稳定落地的能力反而更值钱。</p>
-                    </div>
-                </details>
-
-                <details class="book">
-                    <summary><span class="book-idx">10</span><span class="book-title" data-i18n="book10.title">科技想要什么</span><span class="book-author">Kevin Kelly</span><span class="book-badge book-badge-reading" data-i18n="shelf.reading">在读</span></summary>
-                    <div class="book-body">
-                        <p class="book-label" data-i18n="shelf.note_ext">读后记</p>
-                        <p class="book-why" data-i18n="book10.why">正在读。把技术看成一种有自身演化惯性的系统，能帮自己更冷静地判断哪些工具值得长期投入。</p>
-                    </div>
-                </details>
-            </div>
-
-            <div class="shelf-group" data-author="sys">
-                <h3 class="shelf-group-title"><span data-i18n="shelf.a_sys">系统与智能</span> <span class="shelf-group-sub" data-i18n="shelf.g_sys">方法论与工程</span></h3>
-
-                <details class="book">
-                    <summary><span class="book-idx">11</span><span class="book-title" data-i18n="book11.title">心智社会</span><span class="book-author">Marvin Minsky</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
-                    <div class="book-body">
-                        <p class="book-label" data-i18n="shelf.coreidea">核心观点</p>
-                        <blockquote class="book-quote" data-i18n="book11.quote">「大脑不是单一智能，而是无数各司其职的小智能体的社会。」</blockquote>
-                        <p class="book-label" data-i18n="shelf.note_ext">读后记</p>
-                        <p class="book-why" data-i18n="book11.why">把复杂任务拆成职责清晰、边界明确的小模块协同工作，比指望一个大而全的提示词靠谱很多。</p>
-                    </div>
-                </details>
-
-                <details class="book">
-                    <summary><span class="book-idx">12</span><span class="book-title" data-i18n="book12.title">系统之美</span><span class="book-author">Donella H. Meadows</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
-                    <div class="book-body">
-                        <p class="book-label" data-i18n="shelf.coreidea">核心观点</p>
-                        <blockquote class="book-quote" data-i18n="book12.quote">「系统的行为方式，取决于它的结构，而不是系统里的某个部件。」</blockquote>
-                        <p class="book-label" data-i18n="shelf.note_ext">读后记</p>
-                        <p class="book-why" data-i18n="book12.why">存量、流量和反馈回路这套框架，在排查产线和加氢站反复出现的同类故障时非常实用。</p>
-                    </div>
-                </details>
-
-                <details class="book">
-                    <summary><span class="book-idx">13</span><span class="book-title" data-i18n="book13.title">AI 3.0</span><span class="book-author">Melanie Mitchell</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
-                    <div class="book-body">
-                        <p class="book-label" data-i18n="shelf.coreidea">核心观点</p>
-                        <blockquote class="book-quote" data-i18n="book13.quote">「今天的 AI 在狭义任务上超越人类，却依然缺乏人类幼儿都有的常识。」</blockquote>
-                        <p class="book-label" data-i18n="shelf.note_ext">读后记</p>
-                        <p class="book-why" data-i18n="book13.why">很清醒的一本书。日常用 LLM 写草稿、查资料很快，但关键判断和上线签字必须自己把关。</p>
-                    </div>
-                </details>
-
-                <details class="book">
-                    <summary><span class="book-idx">14</span><span class="book-title" data-i18n="book14.title">黑客与画家</span><span class="book-author">Paul Graham</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
-                    <div class="book-body">
-                        <p class="book-label" data-i18n="shelf.famousquote">摘录</p>
-                        <blockquote class="book-quote" data-i18n="book14.quote">「黑客与画家的共同之处是，他们都是创作者。」</blockquote>
-                        <p class="book-label" data-i18n="shelf.note_ext">读后记</p>
-                        <p class="book-why" data-i18n="book14.why">喜欢里面讲的原型思维：先画出能跑的草图，再在真实反馈里一遍遍打磨细节。</p>
-                    </div>
-                </details>
-
-                <details class="book">
-                    <summary><span class="book-idx">15</span><span class="book-title" data-i18n="book15.title">信号与噪声</span><span class="book-author">Nate Silver</span><span class="book-badge" data-i18n="shelf.finished">读完</span></summary>
-                    <div class="book-body">
-                        <p class="book-label" data-i18n="shelf.famousquote">摘录</p>
-                        <blockquote class="book-quote" data-i18n="book15.quote">「信号是真相，噪声是让我们远离真相的东西。」</blockquote>
-                        <p class="book-label" data-i18n="shelf.note_ext">读后记</p>
-                        <p class="book-why" data-i18n="book15.why">工业传感器数据里绝大多数都是噪声。告警阈值调太松会漏报，调太紧会把运维拖垮，平衡点全靠对业务的细看。</p>
-                    </div>
-                </details>
-            </div>
+        <div class="bookshelf-case reveal" id="bookshelfCase">
+            <div class="shelf-plank" id="shelfPlank" role="tablist" aria-label="Bookshelf spines"></div>
+            <div class="shelf-ledge" aria-hidden="true"></div>
         </div>
+
+        <article class="book-spread reveal" id="bookSpread" aria-live="polite"></article>
 
         <p class="shelf-src" data-i18n="shelf.src">数据来自我的微信读书 · 划线与想法均为真实记录</p>
     </div>
@@ -516,6 +372,6 @@
     </div>
 </footer>
 
-<script src="./site.js"></script>
+<script type="module" src="./site.js"></script>
 </body>
 </html>

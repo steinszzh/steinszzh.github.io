@@ -1,7 +1,12 @@
 /**
  * 志鸿精选集 · ZHANG ZHIHONG
- * Editorial Vinyl Archive · 3D Cover Flow · Bespoke SVG Sleeves · Bilingual i18n
+ * Editorial Vinyl Archive · WebGL GLSL Turntable · Web Audio Synth · Spring Cover Flow · Clothbound Bookshelf
  */
+
+import { SonicEngine } from './audio-synth.js';
+import { VinylTurntable } from './vinyl-turntable.js';
+import { drawGenerativeCover } from './sleeve-art.js';
+import { hasMicroLab, mountMicroLab } from './micro-labs.js';
 
 const EMAIL = 'goodzzh222@hotmail.com';
 
@@ -18,7 +23,7 @@ const i18n = {
         'hero.name': '志鸿精选集',
         'hero.role': '工业数据与 AI 工程师 —— 把做过的工业系统、开源工具、固件和数学影片，排成一张可以翻阅的唱片架。',
         'hero.status': '求职中 · OPEN TO WORK',
-        'hero.vinyl_hint': '点击黑胶暂停 / 播放',
+        'hero.vinyl_hint': '拖放唱臂落针或点击黑胶',
         'hero.who.label': 'LINER NOTES · 简介',
         'hero.who': '数学与化工背景，<b>旅美八年</b>，近三年在中石化氢能源一线搭建边缘 IoT 数据管道与设备预测性维护系统。业余时间折腾 ESP32 固件、纯 Python 渲染管线与无框架工具，也在 B 站用 Manim 做数学与工程原理视频。',
         'hero.impact.label': 'KEY METRICS · 交付结果',
@@ -178,7 +183,7 @@ const i18n = {
         'hero.name': 'ZHANG ZHIHONG',
         'hero.role': 'Industrial data & AI engineer — production systems, open-source tools, firmware, and math films pressed onto one browsable crate.',
         'hero.status': 'OPEN TO WORK',
-        'hero.vinyl_hint': 'Click vinyl to pause / spin',
+        'hero.vinyl_hint': 'Drag tonearm onto wax or click platter',
         'hero.who.label': 'LINER NOTES',
         'hero.who': 'Trained in mathematics and chemical engineering across <b>eight years in the US</b>, I spent the past three years at Sinopec Hydrogen Energy building edge-to-cloud IoT pipelines and predictive maintenance systems. Outside work I build ESP32 firmware, pure-Python rendering pipelines, and Manim math videos.',
         'hero.impact.label': 'KEY METRICS',
@@ -568,9 +573,39 @@ const ALBUMS = [
 ];
 
 // ════════════════════════════════════════════
-// State & i18n
+// 15 CLOTHBOUND BOOKS DATA (Preserving genuine WeRead highlights & notes)
+// ════════════════════════════════════════════
+const BOOKS = [
+    { id: 1, group: 'taleb', author: 'Nassim N. Taleb', thickness: 56, bg: '#2c221e', status: 'finished', quoteType: 'myhighlight', quoteZh: '「我的诀窍是，你可以厌倦读一本特定的书，但不要厌倦阅读的行为。这样，你所阅读并消化的知识才能快速增长，随后你就会毫不费力地发现，书中自有黄金屋……」', quoteEn: '"My trick is that you can get bored with a specific book, never with the act of reading. That way what you read and digest grows fast."', noteKey: 'book1.note' },
+    { id: 2, group: 'taleb', author: 'Nassim N. Taleb', thickness: 48, bg: '#1e2024', status: 'finished', quoteType: 'famousquote', quoteKey: 'book2.quote' },
+    { id: 3, group: 'taleb', author: 'Nassim N. Taleb', thickness: 44, bg: '#262b26', status: 'finished', quoteType: 'famousquote', quoteKey: 'book3.quote' },
+    { id: 4, group: 'taleb', author: 'Nassim N. Taleb', thickness: 42, bg: '#35221b', status: 'finished', quoteType: 'myhighlight', quoteZh: '「小偷不会光顾穷人，毒酒总是放在金杯而不是普通杯子里——因为放在金杯里更容易让人喝下去。把事情搞复杂，就能轻易地骗到富人的钱。」', quoteEn: '"Thieves never visit the poor, and poison is served in a golden cup rather than an ordinary one — complexity makes it easier to fool the rich."' },
+    { id: 5, group: 'taleb', author: 'Nassim N. Taleb', thickness: 36, bg: '#241d29', status: 'finished', quoteType: 'myhighlight', quoteZh: '「很少有人会意识到，我们宁可用药物改变孩子的大脑，好让他们跟上学校课程，也不愿调整课程安排来配合孩子的天性。」', quoteEn: '"Few realize we would rather medicate children to fit a school curriculum than adjust the curriculum to fit the child."' },
+    { id: 6, group: 'feynman', author: 'Richard P. Feynman', thickness: 44, bg: '#1f2b36', status: 'finished', quoteType: 'famousquote', quoteKey: 'book6.quote' },
+    { id: 7, group: 'feynman', author: 'Richard P. Feynman', thickness: 40, bg: '#29333d', status: 'finished', quoteType: null },
+    { id: 8, group: 'kk', author: 'Kevin Kelly', thickness: 64, bg: '#1f2b22', status: 'finished', quoteType: 'famousquote', quoteKey: 'book8.quote' },
+    { id: 9, group: 'kk', author: 'Kevin Kelly', thickness: 46, bg: '#2c291f', status: 'finished', quoteType: 'famousquote', quoteKey: 'book9.quote' },
+    { id: 10, group: 'kk', author: 'Kevin Kelly', thickness: 50, bg: '#2b241d', status: 'reading', quoteType: null },
+    { id: 11, group: 'sys', author: 'Marvin Minsky', thickness: 52, bg: '#201e2b', status: 'finished', quoteType: 'coreidea', quoteKey: 'book11.quote' },
+    { id: 12, group: 'sys', author: 'Donella H. Meadows', thickness: 42, bg: '#1d2d2a', status: 'finished', quoteType: 'coreidea', quoteKey: 'book12.quote' },
+    { id: 13, group: 'sys', author: 'Melanie Mitchell', thickness: 46, bg: '#242934', status: 'finished', quoteType: 'coreidea', quoteKey: 'book13.quote' },
+    { id: 14, group: 'sys', author: 'Paul Graham', thickness: 40, bg: '#302220', status: 'finished', quoteType: 'famousquote', quoteKey: 'book14.quote' },
+    { id: 15, group: 'sys', author: 'Nate Silver', thickness: 58, bg: '#1e262c', status: 'finished', quoteType: 'famousquote', quoteKey: 'book15.quote' }
+];
+
+let activeBookId = 1;
+let activeShelfFilter = 'all';
+
+// ════════════════════════════════════════════
+// State, Audio & Turntable Setup
 // ════════════════════════════════════════════
 let currentLang = localStorage.getItem('site-lang') || localStorage.getItem('gh-lang') || 'zh';
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let beatState = { step: 0, hit: false };
+
+const sonic = new SonicEngine((step, hit) => {
+    beatState = { step, hit };
+});
 
 function t(key) {
     return (i18n[currentLang] && i18n[currentLang][key]) || key;
@@ -598,6 +633,8 @@ function applyLang(lang) {
     renderCoverflow();
     renderIndex();
     renderDetail();
+    renderBookshelf();
+    renderBookSpread();
 }
 
 document.getElementById('langToggle').addEventListener('click', () => {
@@ -605,7 +642,7 @@ document.getElementById('langToggle').addEventListener('click', () => {
 });
 
 // ════════════════════════════════════════════
-// Theme (Light / Dark, Sun & Moon SVG)
+// Theme (Light / Dark Listening Room)
 // ════════════════════════════════════════════
 const SUN_PATH = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
 const MOON_PATH = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
@@ -616,7 +653,7 @@ function setTheme(theme) {
     const icon = document.getElementById('themeIcon');
     if (icon) icon.innerHTML = resolved === 'dark' ? SUN_PATH : MOON_PATH;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = resolved === 'dark' ? '#10110f' : '#f3efe6';
+    if (meta) meta.content = resolved === 'dark' ? '#0d0d0b' : '#f3efe6';
     localStorage.setItem('site-theme', resolved);
 }
 
@@ -626,31 +663,73 @@ document.getElementById('themeToggle').addEventListener('click', () => {
 });
 
 // ════════════════════════════════════════════
-// Hero Vinyl Click-to-Spin / Pause
+// WebGL Turntable + Tonearm + Top-Nav Oscilloscope
 // ════════════════════════════════════════════
-const heroVinyl = document.getElementById('heroVinyl');
-const spinState = document.getElementById('spinState');
-if (heroVinyl) {
-    const toggleSpin = () => {
-        const paused = heroVinyl.classList.toggle('paused');
-        if (spinState) spinState.textContent = paused ? '❚❚ PAUSED' : '● 33⅓ RPM';
-    };
-    heroVinyl.addEventListener('click', toggleSpin);
-    heroVinyl.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            toggleSpin();
-        }
-    });
-}
+const navScopeBtn = document.getElementById('navScopeBtn');
+const navScopeCanvas = document.getElementById('navScope');
+
+const turntable = new VinylTurntable({
+    wrap: document.getElementById('heroVinyl'),
+    canvas: document.getElementById('vinylCanvas'),
+    tonearm: document.getElementById('tonearm'),
+    headshell: document.getElementById('tonearmHeadshell'),
+    labelEl: document.getElementById('vinylLabel'),
+    catEl: document.getElementById('vinylCat'),
+    spinStateEl: document.getElementById('spinState'),
+    strobeEl: document.getElementById('strobeDot'),
+    totalTracks: ALBUMS.length,
+    onNeedleDrop: (idx) => {
+        sonic.dropNeedle(idx);
+        navScopeBtn?.classList.add('playing');
+    },
+    onNeedleLift: () => {
+        sonic.liftNeedle();
+        navScopeBtn?.classList.remove('playing');
+    },
+    onScrubTrack: (idx) => {
+        if (idx !== cfIndex) setIndex(idx);
+        sonic.setTrack(idx);
+    }
+});
+
+document.getElementById('vinylPlatter')?.addEventListener('click', () => turntable.toggle());
+document.getElementById('cueBtn')?.addEventListener('click', () => turntable.toggle());
+navScopeBtn?.addEventListener('click', () => turntable.toggle());
+document.getElementById('vinylPlatter')?.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        turntable.toggle();
+    }
+});
+document.getElementById('tonearm')?.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        turntable.toggle();
+    } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        setIndex(cfIndex + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        setIndex(cfIndex - 1);
+    }
+});
 
 // ════════════════════════════════════════════
-// 3D COVER FLOW
+// 3D COVER FLOW 2.0 (Spring ODE + Sleeve-to-Platter + Live Generative Covers)
 // ════════════════════════════════════════════
 const stage = document.getElementById('cfStage');
 const detail = document.getElementById('cfDetail');
 const indexBar = document.getElementById('cfIndex');
 let cfIndex = 0;
+let cfPos = 0;
+let cfVel = 0;
+let cfTarget = 0;
+let cfDragOffset = 0;
+let cfSpringRaf = null;
+let cfLabCleanup = null;
+let coverPointer = { x: 0, y: 0 };
+let hitsVisible = false;
+let heroVisible = true;
 const SPACING = () => window.innerWidth < 900 ? 132 : 188;
 
 function renderCoverflow() {
@@ -663,15 +742,27 @@ function renderCoverflow() {
         el.setAttribute('role', 'button');
         el.setAttribute('aria-label', a.title[currentLang]);
         const num = String(i + 1).padStart(2, '0');
-        el.innerHTML = `<div class="cf-cover" style="background:${a.bg};color:${a.fg}">
-            ${a.svg}
-            <div class="cf-head-row">
-                <span class="cf-cat">${a.cat[currentLang]}</span>
-                <span class="cf-num-sm">${num}</span>
+        el.innerHTML = `
+            <div class="cf-platter" aria-hidden="true">
+                <div class="cf-platter-inner">
+                    <div class="cf-platter-label" style="background:${a.stroke}">
+                        <span>ZH-${num}</span>
+                    </div>
+                </div>
             </div>
-            <span class="cf-title">${a.title[currentLang]}</span>
-            <span class="cf-foot"><span>ZH-${num}</span><span class="cf-type">${a.tagType}</span></span>
-        </div>`;
+            <div class="cf-cover" style="background:${a.bg};color:${a.fg}">
+                <canvas class="cf-canvas" width="420" height="420"></canvas>
+                <div class="cf-head-row">
+                    <span class="cf-cat">${a.cat[currentLang]}</span>
+                    <span class="cf-num-sm">${num}</span>
+                </div>
+                <span class="cf-title">${a.title[currentLang]}</span>
+                <span class="cf-foot"><span>ZH-${num}</span><span class="cf-type">${a.tagType}</span></span>
+            </div>`;
+        // Draw initial static generative cover frame immediately
+        const canvas = el.querySelector('.cf-canvas');
+        drawGenerativeCover(canvas, i, i * 0.9, coverPointer, beatState);
+
         el.addEventListener('click', () => {
             if (suppressClick) return;
             if (i !== cfIndex) setIndex(i);
@@ -684,7 +775,7 @@ function renderCoverflow() {
         });
         stage.appendChild(el);
     });
-    layout();
+    layoutAt(cfPos);
 }
 
 function renderIndex() {
@@ -699,27 +790,30 @@ function renderIndex() {
     });
 }
 
-function layout(frac = 0) {
+function layoutAt(pos) {
     const items = stage.children;
     for (let i = 0; i < items.length; i++) {
-        const off = i - cfIndex + frac;
+        const off = i - pos;
         const abs = Math.abs(off);
         const el = items[i];
-        if (abs > 3) {
+        if (abs > 3.1) {
             el.style.opacity = '0';
             el.style.pointerEvents = 'none';
             continue;
         }
         el.style.pointerEvents = 'auto';
         el.style.opacity = String(Math.max(0, 1 - abs * 0.24));
-        el.style.zIndex = String(Math.round(20 - abs));
-        el.classList.toggle('center', abs < 0.5);
+        el.style.zIndex = String(Math.round(20 - abs * 2));
+        el.classList.toggle('center', abs < 0.18 && dragStartX === null);
         const rot = -56 * Math.max(-1, Math.min(1, off));
         const x = off * SPACING();
         const z = abs <= 1 ? 60 - 170 * abs : -110 * abs;
         const scale = Math.max(0.86, 1.05 - 0.15 * Math.min(abs, 1));
-        el.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${rot}deg) scale(${scale})`;
+        el.style.transform = `translateX(${x.toFixed(2)}px) translateZ(${z.toFixed(2)}px) rotateY(${rot.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
     }
+}
+
+function syncHud() {
     document.getElementById('cfNowTitle').textContent = ALBUMS[cfIndex].title[currentLang];
     document.getElementById('cfCurrent').textContent = String(cfIndex + 1).padStart(2, '0');
     document.getElementById('cfTotal').textContent = String(ALBUMS.length).padStart(2, '0');
@@ -734,13 +828,52 @@ function layout(frac = 0) {
     }
 }
 
+function startSpringLoop() {
+    if (cfSpringRaf) return;
+    let last = performance.now();
+    const step = (now) => {
+        const dt = Math.min(0.04, Math.max(0.001, (now - last) / 1000));
+        last = now;
+        if (dragStartX === null) {
+            if (reducedMotion) {
+                cfPos = cfTarget;
+                cfVel = 0;
+            } else {
+                const force = (cfTarget - cfPos) * 145 - cfVel * 19;
+                cfVel += force * dt;
+                cfPos += cfVel * dt;
+            }
+            layoutAt(cfPos);
+            if (Math.abs(cfTarget - cfPos) < 0.002 && Math.abs(cfVel) < 0.005) {
+                cfPos = cfTarget;
+                cfVel = 0;
+                layoutAt(cfPos);
+                cfSpringRaf = null;
+                return;
+            }
+        } else {
+            layoutAt(cfTarget - cfDragOffset);
+        }
+        cfSpringRaf = requestAnimationFrame(step);
+    };
+    cfSpringRaf = requestAnimationFrame(step);
+}
+
 function setIndex(i) {
     cfIndex = Math.max(0, Math.min(ALBUMS.length - 1, i));
-    layout();
+    cfTarget = cfIndex;
+    syncHud();
     renderDetail();
+    turntable.setTrack(cfIndex);
+    sonic.setTrack(cfIndex);
+    startSpringLoop();
 }
 
 function renderDetail() {
+    if (cfLabCleanup) {
+        cfLabCleanup();
+        cfLabCleanup = null;
+    }
     const a = ALBUMS[cfIndex];
     const L = currentLang;
     const num = String(cfIndex + 1).padStart(2, '0');
@@ -754,6 +887,7 @@ function renderDetail() {
             <div><b>${t('view.tech')}</b><p>${a.tech[L]}</p></div>
             <div><b>${t('view.bts')}</b><p>${a.bts[L]}</p></div>
         </div>
+        ${hasMicroLab(cfIndex) ? '<div class="cf-lab" id="cfLab"></div>' : ''}
         <div class="cf-meta">
             <span class="cf-hl">${a.hl}</span>
             ${a.tags.map(x => `<span class="tag">${x}</span>`).join('')}
@@ -767,12 +901,18 @@ function renderDetail() {
                 <span class="video-meta-label">${t('cf.play')} · ${a.dur} · BILIBILI</span>
             </button>
         </div>
+        ${hasMicroLab(cfIndex) ? '<div class="cf-lab" id="cfLab"></div>' : ''}
         <div class="cf-actions">
             <a class="cf-btn" href="https://www.bilibili.com/video/${a.bvid}" target="_blank" rel="noopener">${t('cf.watch')} ↗</a>
         </div>`;
     }
 
     detail.innerHTML = `<div class="cf-panel">${inner}</div>`;
+
+    const labHost = detail.querySelector('#cfLab');
+    if (labHost) {
+        cfLabCleanup = mountMicroLab(labHost, cfIndex, currentLang, sonic);
+    }
 
     const vbox = detail.querySelector('.cf-video-box');
     if (vbox) {
@@ -797,20 +937,26 @@ document.addEventListener('keydown', e => {
     setIndex(cfIndex + (e.key === 'ArrowRight' ? 1 : -1));
 });
 
-let wheelLock = false;
+let wheelAccum = 0, wheelLastT = 0;
 stage.addEventListener('wheel', e => {
-    if (Math.abs(e.deltaX) < Math.abs(e.deltaY) && Math.abs(e.deltaY) < 8) return;
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (Math.abs(delta) < 6) return;
     e.preventDefault();
-    if (wheelLock) return;
-    wheelLock = true;
-    setTimeout(() => { wheelLock = false; }, 220);
-    setIndex(cfIndex + (e.deltaY + e.deltaX > 0 ? 1 : -1));
+    const now = performance.now();
+    if (now - wheelLastT > 160) wheelAccum = 0;
+    wheelLastT = now;
+    wheelAccum += delta;
+    if (Math.abs(wheelAccum) > 48) {
+        setIndex(cfIndex + (wheelAccum > 0 ? 1 : -1));
+        wheelAccum = 0;
+    }
 }, { passive: false });
 
 let dragStartX = null, dragDX = 0, vel = 0, lastX = 0, lastT = 0, suppressClick = false;
 stage.addEventListener('pointerdown', e => {
     dragStartX = e.clientX;
     dragDX = 0;
+    cfDragOffset = 0;
     vel = 0;
     lastX = e.clientX;
     lastT = performance.now();
@@ -818,13 +964,20 @@ stage.addEventListener('pointerdown', e => {
     stage.classList.add('dragging');
 });
 stage.addEventListener('pointermove', e => {
+    const rect = stage.getBoundingClientRect();
+    coverPointer = {
+        x: ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1,
+        y: ((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1
+    };
     if (dragStartX === null) return;
     dragDX = e.clientX - dragStartX;
     const now = performance.now();
     vel = (e.clientX - lastX) / Math.max(1, now - lastT);
     lastX = e.clientX;
     lastT = now;
-    layout(dragDX / SPACING());
+    cfDragOffset = dragDX / SPACING();
+    cfPos = cfTarget - cfDragOffset;
+    layoutAt(cfPos);
 });
 function endDrag() {
     if (dragStartX === null) return;
@@ -837,10 +990,145 @@ function endDrag() {
         setTimeout(() => { suppressClick = false; }, 80);
     }
     dragStartX = null;
+    cfDragOffset = 0;
     setIndex(target);
 }
 stage.addEventListener('pointerup', endDrag);
 stage.addEventListener('pointercancel', endDrag);
+
+// ════════════════════════════════════════════
+// Proportional Clothbound Bookshelf + Open-Spread Marginalia
+// ════════════════════════════════════════════
+const shelfPlank = document.getElementById('shelfPlank');
+const bookSpread = document.getElementById('bookSpread');
+const shelfFilters = document.getElementById('shelfFilters');
+
+function renderBookshelf() {
+    if (!shelfPlank) return;
+    shelfPlank.innerHTML = BOOKS.map(b => {
+        const num = String(b.id).padStart(2, '0');
+        const dimmed = activeShelfFilter !== 'all' && b.group !== activeShelfFilter ? ' dimmed' : '';
+        const active = b.id === activeBookId ? ' active' : '';
+        const title = t(`book${b.id}.title`);
+        const readingCls = b.status === 'reading' ? ' reading' : '';
+        return `<button class="book-spine${active}${dimmed}" type="button" data-book-id="${b.id}" style="width:${b.thickness}px;background-color:${b.bg}" role="tab" aria-selected="${b.id === activeBookId}">
+            <span class="spine-idx">${num}</span>
+            <span class="spine-title">${title}</span>
+            <span class="spine-dot${readingCls}" aria-hidden="true"></span>
+        </button>`;
+    }).join('');
+
+    shelfPlank.querySelectorAll('.book-spine').forEach(btn => {
+        btn.addEventListener('click', () => {
+            activeBookId = Number(btn.dataset.bookId);
+            renderBookshelf();
+            renderBookSpread();
+        });
+    });
+}
+
+function renderBookSpread() {
+    if (!bookSpread) return;
+    const b = BOOKS.find(x => x.id === activeBookId) || BOOKS[0];
+    const num = String(b.id).padStart(2, '0');
+    const title = t(`book${b.id}.title`);
+    const statusLabel = t(b.status === 'reading' ? 'shelf.reading' : 'shelf.finished');
+    const badgeCls = b.status === 'reading' ? 'book-badge book-badge-reading' : 'book-badge';
+
+    let quoteText = '';
+    if (b.quoteKey) quoteText = t(b.quoteKey);
+    else if (b.quoteZh) quoteText = currentLang === 'en' ? b.quoteEn : b.quoteZh;
+
+    const quoteSection = b.quoteType && quoteText
+        ? `<p class="book-label">${t(`shelf.${b.quoteType}`)}</p><blockquote class="book-quote">${quoteText}</blockquote>`
+        : '';
+
+    const noteSection = b.noteKey
+        ? `<p class="book-label">${t('shelf.mynote')}</p><div class="book-note-wrap"><span class="cinnabar-seal">${currentLang === 'zh' ? '读批' : 'NOTE'}</span><p class="book-note">${t(b.noteKey)}</p></div>`
+        : '';
+
+    const whyText = t(`book${b.id}.why`);
+    const groupTitle = `${t(`shelf.a_${b.group}`)} · ${t(`shelf.g_${b.group}`)}`;
+
+    bookSpread.innerHTML = `
+        <div class="spread-page spread-left">
+            <div class="spread-meta">
+                <span class="book-idx">${num} · ${groupTitle}</span>
+                <span class="${badgeCls}">${statusLabel}</span>
+            </div>
+            <h3 class="spread-title">${title}</h3>
+            <p class="spread-author">${b.author}</p>
+            ${quoteSection}
+        </div>
+        <div class="spread-page spread-right">
+            ${noteSection}
+            <p class="book-label">${t('shelf.note_ext')}</p>
+            <p class="book-why">${whyText}</p>
+        </div>
+    `;
+}
+
+shelfFilters?.querySelectorAll('.shelf-filter').forEach(btn => {
+    btn.addEventListener('click', () => {
+        activeShelfFilter = btn.dataset.filter || 'all';
+        shelfFilters.querySelectorAll('.shelf-filter').forEach(x => x.classList.toggle('active', x === btn));
+        if (activeShelfFilter !== 'all') {
+            const cur = BOOKS.find(b => b.id === activeBookId);
+            if (!cur || cur.group !== activeShelfFilter) {
+                const firstMatch = BOOKS.find(b => b.group === activeShelfFilter);
+                if (firstMatch) activeBookId = firstMatch.id;
+            }
+        }
+        renderBookshelf();
+        renderBookSpread();
+    });
+});
+
+// ════════════════════════════════════════════
+// Global Viewport-Aware Render Loop (0% Idle GPU)
+// ════════════════════════════════════════════
+const topSec = document.getElementById('top');
+const hitsSec = document.getElementById('hits');
+
+const visObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.target === topSec) {
+            heroVisible = entry.isIntersecting;
+            turntable.setVisible(heroVisible && document.visibilityState === 'visible');
+        } else if (entry.target === hitsSec) {
+            hitsVisible = entry.isIntersecting;
+        }
+    });
+}, { threshold: 0.05 });
+
+if (topSec) visObserver.observe(topSec);
+if (hitsSec) visObserver.observe(hitsSec);
+
+document.addEventListener('visibilitychange', () => {
+    const visible = document.visibilityState === 'visible';
+    turntable.setVisible(visible && heroVisible);
+    if (!visible && sonic.isPlaying) {
+        turntable.liftNeedle();
+    }
+});
+
+function globalLoop(now) {
+    if (document.visibilityState === 'visible') {
+        // Update nav oscilloscope
+        const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#d4472a';
+        sonic.drawScope(navScopeCanvas, accentColor);
+
+        // Animate centered Cover Flow generative cover only when #hits is in viewport
+        if (hitsVisible && !reducedMotion) {
+            const centerEl = stage.children[cfIndex];
+            const canvas = centerEl?.querySelector('.cf-canvas');
+            if (canvas) {
+                drawGenerativeCover(canvas, cfIndex, now / 1000, coverPointer, beatState);
+            }
+        }
+    }
+    requestAnimationFrame(globalLoop);
+}
 
 // ════════════════════════════════════════════
 // Scroll Reveal & Active Nav Spy
@@ -901,3 +1189,6 @@ const savedTheme = localStorage.getItem('site-theme')
     || (localStorage.getItem('gh-theme') === 'closed' ? 'dark' : 'light');
 setTheme(savedTheme);
 applyLang(currentLang);
+syncHud();
+turntable.start();
+requestAnimationFrame(globalLoop);

@@ -28,9 +28,9 @@
 }
 
 :root[data-theme="dark"] {
-    --bg: #10110f;
-    --bg-alt: #161714;
-    --panel: #1a1b17;
+    --bg: #0d0d0b;
+    --bg-alt: #141411;
+    --panel: #181814;
     --ink: #efece3;
     --text: #efece3;
     --text-dim: #a5a399;
@@ -39,7 +39,7 @@
     --accent-2: #8bc2a4;
     --border: rgba(239, 236, 227, 0.13);
     --border-strong: rgba(239, 236, 227, 0.32);
-    --shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+    --shadow: 0 28px 70px rgba(0, 0, 0, 0.56);
 }
 
 *,
@@ -63,6 +63,7 @@ body {
     font-family: var(--font-body);
     font-size: 15.5px;
     line-height: 1.7;
+    font-feature-settings: "palt" 1, "tnum" 1;
     overflow-x: hidden;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -242,6 +243,25 @@ html[lang="en"] .logo-type {
     color: var(--bg);
 }
 
+.nav-scope-btn {
+    padding: 6px 8px;
+}
+
+.nav-scope-btn:hover {
+    background: transparent;
+    border-color: var(--accent);
+}
+
+.nav-scope-btn.playing {
+    border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+}
+
+#navScope {
+    display: block;
+    width: 46px;
+    height: 14px;
+}
+
 .nav-btn svg {
     width: 14px;
     height: 14px;
@@ -368,10 +388,10 @@ html[lang="en"] .museum-sign h1 {
     50% { opacity: 0.45; box-shadow: 0 0 0 7px transparent; }
 }
 
-/* Tactile Vinyl Sleeve + Japanese Obi + Spinning LP */
+/* Tactile Vinyl Sleeve + Japanese Obi + WebGL GLSL Platter + Physical Tonearm */
 .hero-art {
     position: relative;
-    height: 410px;
+    height: 416px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -379,10 +399,10 @@ html[lang="en"] .museum-sign h1 {
 
 .record-wrap {
     position: relative;
-    width: 440px;
+    width: 452px;
     height: 320px;
-    cursor: pointer;
     user-select: none;
+    -webkit-user-select: none;
 }
 
 .record-sleeve {
@@ -403,7 +423,7 @@ html[lang="en"] .museum-sign h1 {
 }
 
 .record-wrap:hover .record-sleeve {
-    transform: translateX(-6px) rotate(-1.2deg);
+    transform: translateX(-6px) rotate(-1.1deg);
 }
 
 /* Japanese Obi Strip */
@@ -477,37 +497,27 @@ html[lang="en"] .museum-sign h1 {
 .record-disc {
     position: absolute;
     z-index: 2;
-    right: 0;
+    right: 12px;
     top: 12px;
     width: 296px;
     height: 296px;
     border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 12px 24px 48px rgba(0, 0, 0, 0.36);
+}
+
+.record-gl {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.record-wrap.no-webgl .record-disc {
     background:
         radial-gradient(circle at center, #111 0 33%, transparent 33.5%),
         repeating-radial-gradient(circle at center, #20211d 0 1.5px, #121310 2.5px 4px, #252621 5px 5.8px);
-    box-shadow: 12px 24px 48px rgba(0, 0, 0, 0.34);
-    animation: spin 24s linear infinite;
-    transition: transform 0.5s var(--ease);
-}
-
-.record-wrap.paused .record-disc {
-    animation-play-state: paused;
-}
-
-.record-disc::after {
-    content: "";
-    position: absolute;
-    inset: 4px;
-    border-radius: 50%;
-    background: conic-gradient(
-        from 20deg,
-        rgba(255, 255, 255, 0.16) 0deg,
-        transparent 45deg,
-        transparent 165deg,
-        rgba(255, 255, 255, 0.12) 205deg,
-        transparent 250deg,
-        transparent 360deg
-    );
 }
 
 .record-label {
@@ -524,6 +534,7 @@ html[lang="en"] .museum-sign h1 {
     background: var(--accent);
     color: #151513;
     border: 3px solid #151513;
+    pointer-events: none;
 }
 
 .record-label::after {
@@ -545,28 +556,143 @@ html[lang="en"] .museum-sign h1 {
 }
 
 .record-label small {
-    font: 8px/1 var(--font-mono);
+    font: 8.5px/1 var(--font-mono);
     letter-spacing: 0.12em;
+}
+
+/* Darkroom Strobe Beacon */
+.strobe-tower {
+    position: absolute;
+    z-index: 4;
+    right: 6px;
+    bottom: 24px;
+    width: 16px;
+    height: 28px;
+    background: #232420;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 2px;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.strobe-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    opacity: 0.2;
+}
+
+:root[data-theme="dark"] .record-wrap.playing .strobe-dot {
+    box-shadow: 0 0 16px var(--accent), 0 0 32px rgba(232, 101, 72, 0.65);
+}
+
+/* Machined Physical Tonearm */
+.tonearm-pivot {
+    position: absolute;
+    z-index: 4;
+    right: 6px;
+    top: 8px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #565650, #1e1f1c 72%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+}
+
+.tonearm {
+    position: absolute;
+    z-index: 6;
+    right: 11px;
+    top: 1px;
+    width: 24px;
+    height: 224px;
+    transform-origin: 50% 24px;
+    transform: rotate(-11deg);
+    cursor: grab;
+    touch-action: none;
+    filter: drop-shadow(-4px 10px 10px rgba(0, 0, 0, 0.38));
+}
+
+.tonearm.dragging {
+    cursor: grabbing;
+}
+
+.tonearm-counterweight {
+    position: absolute;
+    left: 4px;
+    top: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #32332e, #66675f, #272824);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.tonearm-tube {
+    position: absolute;
+    left: 10px;
+    top: 22px;
+    width: 4px;
+    height: 166px;
+    background: linear-gradient(90deg, #98978f, #eae8e0 48%, #6d6c65);
+    border-radius: 2px;
+}
+
+.tonearm-headshell {
+    position: absolute;
+    left: 3px;
+    bottom: 6px;
+    width: 14px;
+    height: 34px;
+    background: #1a1b18;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 2px;
+    transform: rotate(22deg);
+    transform-origin: top center;
+}
+
+.cartridge-tip {
+    position: absolute;
+    left: 4px;
+    bottom: 3px;
+    width: 5px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 1px;
 }
 
 .hero-art-note {
     position: absolute;
     right: 0;
-    bottom: 6px;
+    bottom: 2px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     color: var(--text-faint);
     font: 10px/1 var(--font-mono);
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
+}
+
+.cue-btn {
+    padding: 5px 10px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    color: var(--text);
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.cue-btn:hover {
+    border-color: var(--accent);
 }
 
 .spin-state {
     color: var(--accent);
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
 }
 
 /* Hero Lower Ledger */
@@ -764,17 +890,90 @@ html[lang="en"] .hall-plaque h2 {
     height: 284px;
     margin-left: -142px;
     transform-style: preserve-3d;
-    transition: transform 0.6s var(--ease), opacity 0.45s, filter 0.45s;
+    transition: opacity 0.25s;
     cursor: pointer;
     will-change: transform;
 }
 
-.cf-stage.dragging .cf-item {
-    transition: none;
+/* Sleeve-to-Platter sliding LP inside centered Cover Flow card */
+.cf-platter {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    width: 268px;
+    height: 268px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at center, #111 0 32%, transparent 32.5%),
+        repeating-radial-gradient(circle at center, #20211d 0 1.4px, #10110f 2.3px 3.8px);
+    box-shadow: 10px 18px 40px rgba(0, 0, 0, 0.55);
+    transform: translateX(0) rotate(0deg);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.65s var(--ease), opacity 0.4s;
+    z-index: 0;
+}
+
+.cf-item.center .cf-platter {
+    opacity: 1;
+    transform: translateX(38%);
+}
+
+.cf-platter-inner {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    animation: cfSpin 18s linear infinite;
+    animation-play-state: paused;
+}
+
+.cf-item.center .cf-platter-inner {
+    animation-play-state: running;
+}
+
+.cf-platter-inner::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: conic-gradient(from 25deg, rgba(255,255,255,0.14) 0deg, transparent 48deg, transparent 175deg, rgba(255,255,255,0.10) 215deg, transparent 260deg);
+}
+
+.cf-platter-label {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 84px;
+    height: 84px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    border: 2px solid #141513;
+    font: 600 10px/1.2 var(--font-mono);
+    color: #141513;
+}
+
+.cf-platter-label::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #141513;
+}
+
+@keyframes cfSpin {
+    to { transform: rotate(360deg); }
 }
 
 .cf-cover {
     position: relative;
+    z-index: 2;
     width: 100%;
     height: 100%;
     padding: 20px;
@@ -784,6 +983,15 @@ html[lang="en"] .hall-plaque h2 {
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow: 0 24px 52px rgba(0, 0, 0, 0.45);
+}
+
+.cf-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
 }
 
 /* Subtle archival sleeve paper sheen */
@@ -1144,6 +1352,117 @@ html[lang="en"] .cf-panel h3 {
     color: #141513;
 }
 
+/* Interactive Liner-Notes Micro-Labs */
+.cf-lab {
+    margin-top: 26px;
+}
+
+.lab-box {
+    padding: 20px 22px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border);
+}
+
+.lab-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.lab-kicker {
+    color: var(--accent);
+    font: 10px/1 var(--font-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.lab-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    color: var(--text-dim);
+    font: 11px/1 var(--font-mono);
+}
+
+.lab-toggle input {
+    accent-color: var(--accent);
+}
+
+.lab-canvas {
+    display: block;
+    width: 100%;
+    max-width: 680px;
+    height: auto;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.lab-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+.lab-slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-dim);
+    font: 11.5px/1 var(--font-mono);
+}
+
+.lab-slider-wrap strong {
+    color: var(--text);
+}
+
+.lab-slider-wrap input[type="range"] {
+    width: 136px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.lab-readout {
+    color: var(--text-dim);
+    font: 11.5px/1.4 var(--font-mono);
+}
+
+.lab-readout b {
+    color: var(--accent-2);
+}
+
+.lab-readout .warn {
+    color: var(--accent);
+}
+
+.lab-btn-group {
+    display: flex;
+    gap: 6px;
+}
+
+.lab-btn {
+    padding: 6px 11px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    font: 11px/1 var(--font-mono);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.lab-btn:hover,
+.lab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #141513;
+}
+
 /* ── SIDE B: Experience ───────────────────────────────────── */
 #hall1 {
     background: var(--bg);
@@ -1321,22 +1640,17 @@ html[lang="en"] .edu-card h4 {
     letter-spacing: 0.12em;
 }
 
-.shelf-radio {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-}
-
 .shelf-filters {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
-    margin-bottom: 42px;
+    margin-bottom: 34px;
 }
 
 .shelf-filter {
     padding: 7px 13px;
     border: 1px solid var(--border);
+    background: transparent;
     color: var(--text-dim);
     cursor: pointer;
     font: 11px/1 var(--font-mono);
@@ -1348,80 +1662,161 @@ html[lang="en"] .edu-card h4 {
     color: var(--text);
 }
 
-#sf-all:checked ~ .shelf-filters label[for="sf-all"],
-#sf-taleb:checked ~ .shelf-filters label[for="sf-taleb"],
-#sf-feynman:checked ~ .shelf-filters label[for="sf-feynman"],
-#sf-kk:checked ~ .shelf-filters label[for="sf-kk"],
-#sf-sys:checked ~ .shelf-filters label[for="sf-sys"] {
+.shelf-filter.active {
     background: var(--accent);
     border-color: var(--accent);
     color: #fff;
 }
 
-#sf-taleb:checked ~ .shelf-groups .shelf-group:not([data-author="taleb"]),
-#sf-feynman:checked ~ .shelf-groups .shelf-group:not([data-author="feynman"]),
-#sf-kk:checked ~ .shelf-groups .shelf-group:not([data-author="kk"]),
-#sf-sys:checked ~ .shelf-groups .shelf-group:not([data-author="sys"]) {
-    display: none;
+/* Proportional Clothbound Spine Bookshelf */
+.bookshelf-case {
+    position: relative;
+    margin-bottom: 28px;
 }
 
-.shelf-groups {
+.shelf-plank {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    padding: 18px 14px 0;
+    min-height: 244px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.book-spine {
+    position: relative;
+    flex-shrink: 0;
+    height: 214px;
+    padding: 12px 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 0;
     display: flex;
     flex-direction: column;
-    gap: 46px;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    color: #f3efe6;
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.025) 0 1px,
+        transparent 1px 3px
+    );
+    box-shadow: inset 2px 0 6px rgba(255, 255, 255, 0.08), inset -3px 0 8px rgba(0, 0, 0, 0.28);
+    transition: transform 0.35s var(--ease), opacity 0.25s, filter 0.25s;
+    transform-origin: bottom center;
 }
 
-.shelf-group-title {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
+.book-spine::before,
+.book-spine::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    height: 1px;
+    background: rgba(243, 239, 230, 0.28);
+}
+
+.book-spine::before { top: 28px; }
+.book-spine::after { bottom: 26px; }
+
+.book-spine:hover {
+    transform: translateY(-9px);
+}
+
+.book-spine.active {
+    transform: translateY(-18px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.26), inset 0 0 0 1px rgba(232, 101, 72, 0.7);
+}
+
+.book-spine.dimmed {
+    opacity: 0.22;
+    filter: saturate(0.25);
+}
+
+.spine-idx {
+    font: 9px/1 var(--font-mono);
+    opacity: 0.72;
+}
+
+.spine-title {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
     font-family: var(--font-display);
-    font-size: 24px;
-    letter-spacing: -0.02em;
+    font-size: 13px;
+    line-height: 1.15;
+    letter-spacing: 0.06em;
+    max-height: 132px;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-html[lang="en"] .shelf-group-title {
+html[lang="en"] .spine-title {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+}
+
+.spine-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-2);
+}
+
+.spine-dot.reading {
+    background: var(--accent);
+}
+
+.shelf-ledge {
+    height: 10px;
+    background: linear-gradient(180deg, var(--ink), color-mix(in srgb, var(--ink) 78%, transparent));
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Open-Spread Marginalia Reading Card */
+.book-spread {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--panel);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 16px 40px rgba(21, 21, 19, 0.08);
+}
+
+.spread-page {
+    padding: 28px 32px;
+}
+
+.spread-left {
+    border-right: 1px solid var(--border-strong);
+}
+
+.spread-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.spread-title {
+    font-family: var(--font-display);
+    font-size: 26px;
+    line-height: 1.25;
+}
+
+html[lang="en"] .spread-title {
     font-weight: 400;
-    font-size: 27px;
+    font-size: 29px;
 }
 
-.shelf-group-sub {
+.spread-author {
+    margin: 4px 0 18px;
     color: var(--text-faint);
     font: 11px/1.4 var(--font-mono);
 }
 
-.book {
-    border-bottom: 1px solid var(--border);
-}
-
-.book summary {
-    display: grid;
-    grid-template-columns: 40px minmax(160px, 1fr) 210px 70px 18px;
-    align-items: center;
-    gap: 12px;
-    padding: 17px 0;
-    cursor: pointer;
-    list-style: none;
-    transition: color 0.2s, padding 0.25s var(--ease);
-}
-
-.book summary::-webkit-details-marker { display: none; }
-.book summary:hover { color: var(--accent); padding-left: 8px; }
-
-.book summary::after {
-    content: "+";
-    color: var(--accent);
-    font: 20px/1 var(--font-mono);
-    transition: transform 0.25s;
-}
-
-.book[open] summary::after { transform: rotate(45deg); }
-
 .book-idx { color: var(--text-faint); font: 11px/1 var(--font-mono); }
-.book-title { font-size: 15px; font-weight: 600; }
-.book-author { color: var(--text-faint); font: 11px/1.4 var(--font-mono); }
 
 .book-badge {
     justify-self: start;
@@ -1436,13 +1831,6 @@ html[lang="en"] .shelf-group-title {
     color: var(--accent);
 }
 
-.book-body {
-    max-width: 840px;
-    margin-left: 52px;
-    padding: 4px 0 26px 24px;
-    border-left: 1px solid var(--border-strong);
-}
-
 .book-label {
     margin: 14px 0 6px;
     color: var(--accent);
@@ -1451,25 +1839,47 @@ html[lang="en"] .shelf-group-title {
     text-transform: uppercase;
 }
 
+.book-label:first-child {
+    margin-top: 0;
+}
+
 .book-quote {
-    padding: 12px 16px;
-    background: color-mix(in srgb, var(--accent) 7%, transparent);
+    padding: 13px 16px;
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    border-left: 2px solid var(--accent);
     color: var(--text);
     font-family: var(--font-display);
     font-size: 15.5px;
     line-height: 1.8;
 }
 
+.book-note-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.cinnabar-seal {
+    display: inline-grid;
+    place-items: center;
+    padding: 3px 6px;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    font: 600 10px/1.1 var(--font-display);
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+}
+
 .book-note,
 .book-why {
-    max-width: 740px;
     color: var(--text-dim);
     font-size: 13.5px;
-    line-height: 1.82;
+    line-height: 1.85;
 }
 
 .shelf-src {
-    margin-top: 26px;
+    margin-top: 22px;
     color: var(--text-faint);
     font: 10.5px/1.5 var(--font-mono);
 }
@@ -1775,7 +2185,8 @@ html[lang="en"] .archive-box h3 {
     .impact-panel { padding: 24px 0; }
     .cf-views { grid-template-columns: 1fr; gap: 18px; }
     .frame { grid-template-columns: 150px 1fr; gap: 22px; }
-    .book summary { grid-template-columns: 34px minmax(150px, 1fr) 150px 62px 18px; }
+    .book-spread { grid-template-columns: 1fr; }
+    .spread-left { border-right: 0; border-bottom: 1px solid var(--border-strong); }
     .instruments { grid-template-columns: 1fr 1fr; }
     .instrument:nth-child(n) { grid-column: span 1; }
     .archive-grid { gap: 34px; }
@@ -1806,7 +2217,8 @@ html[lang="en"] .archive-box h3 {
     .hall-plaque { grid-template-columns: 1fr; gap: 14px; margin-bottom: 32px; }
     .hall-no { grid-row: auto; }
     .cf-stage { height: 265px; margin: 0 28px; }
-    .cf-item { width: 214px; height: 214px; margin-left: -107px; transition-duration: 0.45s, 0.35s, 0.35s; }
+    .cf-item { width: 214px; height: 214px; margin-left: -107px; }
+    .cf-platter { width: 202px; height: 202px; top: 6px; }
     .cf-cover { padding: 15px; }
     .cf-title { font-size: 18px; }
     .cf-arrow { top: 88px; width: 42px; height: 42px; }
@@ -1819,9 +2231,8 @@ html[lang="en"] .archive-box h3 {
     .shelf-stats { grid-template-columns: repeat(2, 1fr); gap: 22px 0; }
     .shelf-stat:nth-child(3) { border-left: 0; }
     .shelf-stat-num { font-size: 32px; }
-    .book summary { grid-template-columns: 28px minmax(0, 1fr) auto 16px; gap: 8px; }
-    .book-author { display: none; }
-    .book-body { margin-left: 24px; padding-left: 14px; }
+    .spread-page { padding: 22px 20px; }
+    .book-spine { height: 184px; }
     .instruments { grid-template-columns: 1fr; }
     .archive-grid { grid-template-columns: 1fr; gap: 36px; }
     .footer-cta { padding-right: 40px; }
