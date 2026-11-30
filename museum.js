@@ -258,6 +258,26 @@ const ALBUMS = [
       hl: '▲ Built with AI agents', tags: ['CSS 3D', 'i18n', 'Pages'],
       link: 'https://github.com/steinszzh/steinszzh.github.io' },
 
+    { type: 'project', hue: 16, cat: { zh: '嵌入式 × 硬件', en: 'EMBEDDED × HARDWARE' },
+      title: { zh: 'AI Passport 飞书终端', en: 'AI Passport Feishu Terminal' },
+      desc: { zh: '把一块 ESP32-C3 小硬件做成独立的飞书消息终端：配网、扫码授权、语音转文字、图片端上预览——配网后不依赖手机和电脑。',
+              en: 'Turning an ESP32-C3 gadget into a standalone Feishu messenger: provisioning, QR auth, voice-to-text, on-device image preview — no phone or PC needed after setup.' },
+      biz: { zh: '它把「工业 IoT」叙事从云端管道补全到固件层：边缘设备我是真的写过 C、调过 BLE 的。', en: 'It completes my industrial-IoT story down to the firmware layer: I have written C and debugged BLE on real edge devices.' },
+      tech: { zh: 'C 固件：AP/BLUFI 双配网、扫码 OAuth 授权、GATT 语音链路、端上图片解码与预览、前后台定时刷新。', en: 'C firmware: AP/BLUFI provisioning, QR-code OAuth, GATT voice link, on-device image decode & preview, periodic refresh.' },
+      bts: { zh: '配套的 Linux BLE 排坑实录在 hardware-tutorials 仓库——现象 → 根因 → 诊断命令 → 解决方案，全程记录。', en: 'The companion Linux BLE troubleshooting log lives in hardware-tutorials: symptom → root cause → diagnostic commands → fix.' },
+      hl: '▲ ESP32-C3 · C', tags: ['Embedded', 'BLE', 'Firmware'],
+      link: 'https://github.com/steinszzh/ai-passport-feishu' },
+
+    { type: 'project', hue: 320, cat: { zh: '创作工具', en: 'CREATIVE TOOLING' },
+      title: { zh: 'pillow-film：Python 拍电影', en: 'pillow-film: Movies in Pure Python' },
+      desc: { zh: '不要浏览器、不要 GPU、不要生成式模型：Pillow + numpy 逐帧把画面画出来，自写多边形软件 3D，ffmpeg 管道直接出片。',
+              en: 'No browser, no GPU, no generative models: frames drawn with Pillow + numpy, a hand-written polygon software-3D backend, straight into an ffmpeg pipe.' },
+      biz: { zh: 'B站数学可视化视频的同门工具链——内容产能不是靠熬夜，是靠把创作流程工程化。', en: 'The same toolchain family behind my Bilibili math videos — content output comes from engineering the creative process, not from overtime.' },
+      tech: { zh: '时间轴驱动，2D + 软件 3D 双渲染后端；仓库带 30 镜 / 330 秒 / 24fps 完整参考实现和可拖视角的交互分镜页。', en: 'Timeline-driven, dual 2D + software-3D backends; ships with a 30-shot / 330s / 24fps reference film and an interactive draggable storyboard.' },
+      bts: { zh: 'README 里有一张赛道对比表：和 three.js / Remotion / headless Chrome 路线正面刚，这条纯 Python 路线几乎没人走。', en: 'The README has a landscape table: versus the three.js / Remotion / headless-Chrome route, this pure-Python path is nearly empty.' },
+      hl: '▲ 330s @ 24fps', tags: ['Python', 'Software 3D', 'ffmpeg'],
+      link: 'https://github.com/steinszzh/pillow-film' },
+
     { type: 'video', hue: 210, bvid: 'BV13a1FznEFw', dur: "10'28\"",
       cat: { zh: '数学可视化', en: 'MATH VISUALIZED' },
       title: { zh: '梯度下降的几何', en: 'The Geometry of Gradient Descent' },
@@ -292,8 +312,8 @@ const ALBUMS = [
     { type: 'link', hue: 222, href: 'https://github.com/steinszzh',
       cat: { zh: 'B面 · 更多馆藏', en: 'B-SIDE · ARCHIVE' },
       title: { zh: 'GitHub：31 个公开仓库', en: 'GitHub: 31 Public Repos' },
-      desc: { zh: '多 Agent 编排框架 agent-orchestra、Hermes 技能集、A 股热力图分析、硬件折腾笔记……完整的我在仓库里。',
-              en: 'A multi-agent orchestration framework, Hermes skill collections, A-share analysis, hardware notes — the full me lives in repos.' } }
+      desc: { zh: '多 Agent 编排框架 agent-orchestra、ESP32 飞书固件、纯 Python 渲染管线 pillow-film、Hermes 技能集、A 股热力图……完整的我在仓库里。',
+              en: 'A multi-agent orchestration framework, ESP32 Feishu firmware, the pure-Python pillow-film pipeline, Hermes skill collections, A-share analysis — the full me lives in repos.' } }
 ];
 
 // ════════════════════════════════════════════
