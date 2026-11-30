@@ -600,6 +600,35 @@ const navObserver = new IntersectionObserver(entries => {
 document.querySelectorAll('main section[id], footer[id]').forEach(section => navObserver.observe(section));
 
 // ════════════════════════════════════════════
+// CTA：点击复制邮箱（不依赖手机 mailto 处理器）
+// ════════════════════════════════════════════
+const EMAIL = 'goodzzh222@hotmail.com';
+const ctaBtn = document.getElementById('ctaCopy');
+const ctaToast = document.getElementById('ctaToast');
+let toastTimer = null;
+ctaBtn.addEventListener('click', async () => {
+    let ok = false;
+    try {
+        await navigator.clipboard.writeText(EMAIL);
+        ok = true;
+    } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = EMAIL;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand('copy'); } catch (_) {}
+        ta.remove();
+    }
+    ctaToast.textContent = ok
+        ? (currentLang === 'zh' ? `✓ 邮箱已复制：${EMAIL}` : `✓ Email copied: ${EMAIL}`)
+        : EMAIL;
+    ctaToast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => ctaToast.classList.remove('show'), 2600);
+});
+
+// ════════════════════════════════════════════
 // Init
 // ════════════════════════════════════════════
 applyLang(currentLang);

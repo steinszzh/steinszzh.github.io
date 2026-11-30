@@ -335,11 +335,13 @@ html[lang="en"] .museum-sign h1 { max-width: 700px; font-family: var(--font-body
     scroll-margin-top: 0;
 }
 .exit-hall .hall-no { background: var(--ink); color: #ed5535; }
-.footer-cta { position: relative; display: block; padding: 28px 80px 34px 0; margin-bottom: 60px; border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border-strong); color: var(--text); text-decoration: none; }
+.footer-cta { position: relative; display: block; width: 100%; padding: 28px 80px 34px 0; margin-bottom: 60px; border: none; border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border-strong); background: none; color: var(--text); text-decoration: none; text-align: left; cursor: pointer; font: inherit; }
 .footer-cta > span { display: block; margin-bottom: 12px; font: 11px/1 var(--font-mono); letter-spacing: .12em; }
 .footer-cta strong { display: block; font-family: var(--font-display); font-size: clamp(54px, 7.5vw, 96px); line-height: 1.05; letter-spacing: -.06em; }
 .footer-cta i { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 42px; transition: transform .3s var(--ease); }
 .footer-cta:hover i { transform: translate(12px, -50%); }
+.cta-toast { max-height: 0; overflow: hidden; margin: -40px 0 60px; color: var(--accent); font: 13px/1.6 var(--font-mono); letter-spacing: .06em; opacity: 0; transition: max-height .3s var(--ease), opacity .3s, margin .3s; }
+.cta-toast.show { max-height: 40px; margin: -40px 0 24px; opacity: 1; }
 .archive-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
 .archive-box { padding-top: 20px; border-top: 3px solid var(--ink); }
 .archive-box h3 { font-family: var(--font-display); font-size: 22px; }
