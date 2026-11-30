@@ -1,23 +1,14 @@
-# Zhihong Zhang — Digital Resume
+# Zhihong Zhang — Personal Site
 
-AI-Native Engineer & Data Analyst · Industrial IoT × ML × Agentic AI workflows
+Live at **https://steinszzh.github.io/**
 
-**Live site:** https://steinszzh.github.io/ (enable GitHub Pages: Settings → Pages → Deploy from branch → `main` / root)
+Static personal homepage and portfolio for Zhihong Zhang (Industrial Data & AI Engineer).
 
-## What this repo is
+## Structure
 
-This resume is itself a work sample. It was spec'd and built with a multi-agent
-AI pipeline (planner → designer → content → review), then human-reviewed and
-deployed as a static site — no build step, no framework.
+- `index.html` — semantic HTML structure (bilingual ZH/EN via `data-i18n`)
+- `site.css` — editorial light/dark design system, responsive layout
+- `site.js` — i18n, theme toggle, project category filter, lazy Bilibili embeds
+- `resume_zh.pdf` / `resume_en.pdf` — downloadable bilingual résumés
 
-```
-index.html   structure & content (EN/中 bilingual via data-i18n)
-style.css    editorial-tech design system, print-optimized
-main.js      i18n, scroll reveal, Chart.js radar, PDF/print
-```
-
-## Deploy
-
-1. Push these three files (plus this README) to a repo named `<username>.github.io`, or any repo.
-2. Settings → Pages → Source: `main` branch, `/ (root)`.
-3. Done — updates go live on every push.
+No build step or frontend framework required — GitHub Pages serves directly from `main`.
