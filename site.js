@@ -1112,11 +1112,21 @@ document.addEventListener('visibilitychange', () => {
     }
 });
 
+let scopeTheme = null, scopeAccent = '#d4472a', scopeIdleDrawn = false;
 function globalLoop(now) {
     if (document.visibilityState === 'visible') {
         // Update nav oscilloscope
-        const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#d4472a';
-        sonic.drawScope(navScopeCanvas, accentColor);
+        const live = sonic.isPlaying || sonic.ctx?.state === 'running';
+        const themeNow = document.documentElement.getAttribute('data-theme');
+        if (themeNow !== scopeTheme) {
+            scopeTheme = themeNow;
+            scopeAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#d4472a';
+            scopeIdleDrawn = false;
+        }
+        if (live || !scopeIdleDrawn) {
+            sonic.drawScope(navScopeCanvas, scopeAccent);
+            scopeIdleDrawn = !live;
+        }
 
         // Animate centered Cover Flow generative cover only when #hits is in viewport
         if (hitsVisible && !reducedMotion) {
@@ -1190,5 +1200,6 @@ const savedTheme = localStorage.getItem('site-theme')
 setTheme(savedTheme);
 applyLang(currentLang);
 syncHud();
-turntable.start();
+const deferInit = window.requestIdleCallback || (fn => setTimeout(fn, 200));
+deferInit(() => turntable.start(), { timeout: 800 });
 requestAnimationFrame(globalLoop);

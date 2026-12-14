@@ -156,7 +156,7 @@ export class VinylTurntable {
         this.canvas.width = size * dpr;
         this.canvas.height = size * dpr;
 
-        const gl = this.canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
+        const gl = this.canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: false });
         if (!gl) {
             this.wrap?.classList.add('no-webgl');
             return;
@@ -367,6 +367,17 @@ export class VinylTurntable {
             this.armVel += force * dt;
             this.armAngle += this.armVel * dt;
         }
+
+        // Idle skip: nothing is moving -> do not touch DOM/GL (settled frame already drawn)
+        const moving = this.isPlaying || Math.abs(this.angularVel) > 0.002 ||
+            Math.abs(this.armVel) > 0.02 || Math.abs(this.armTarget - this.armAngle) > 0.02 ||
+            Math.abs(this.targetLightX - this.lightX) > 0.0005 || Math.abs(this.targetLightY - this.lightY) > 0.0005 ||
+            this.isDraggingArm;
+        if (!moving && this._idleDrawn) {
+            this.rafId = requestAnimationFrame(() => this._tick());
+            return;
+        }
+        this._idleDrawn = !moving;
 
         // Smooth light direction
         this.lightX += (this.targetLightX - this.lightX) * 0.08;
