@@ -19,8 +19,10 @@
     --ink: #151513;
     --text: #151513;
     --text-dim: #58554c;
-    --text-faint: #878275;
+    --text-faint: #666257;
     --accent: #d4472a;
+    --accent-text: #b8361c;
+    --accent-obi: #df5336;
     --accent-2: #1f5c47;
     --border: rgba(21, 21, 19, 0.14);
     --border-strong: rgba(21, 21, 19, 0.36);
@@ -34,8 +36,10 @@
     --ink: #efece3;
     --text: #efece3;
     --text-dim: #a5a399;
-    --text-faint: #706f66;
+    --text-faint: #8d8b80;
     --accent: #e86548;
+    --accent-text: #e86548;
+    --accent-obi: #e86548;
     --accent-2: #8bc2a4;
     --border: rgba(239, 236, 227, 0.13);
     --border-strong: rgba(239, 236, 227, 0.32);
@@ -76,7 +80,8 @@ body::before {
     z-index: 999;
     pointer-events: none;
     opacity: 0.032;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 button, input { font: inherit; }
@@ -319,7 +324,7 @@ html[lang="en"] .logo-type {
 .hero-edition {
     padding: 4px 8px;
     border: 1px solid var(--border-strong);
-    color: var(--accent);
+    color: var(--accent-text);
     font: 10.5px/1 var(--font-mono);
     letter-spacing: 0.1em;
 }
@@ -334,7 +339,7 @@ html[lang="en"] .logo-type {
 
 .museum-sign h1::after {
     content: ".";
-    color: var(--accent);
+    color: var(--accent-text);
 }
 
 html[lang="en"] .museum-sign h1 {
@@ -385,7 +390,7 @@ html[lang="en"] .museum-sign h1 {
 }
 
 @keyframes pulse {
-    50% { opacity: 0.45; box-shadow: 0 0 0 7px transparent; }
+    50% { opacity: 0.45; transform: scale(0.88); }
 }
 
 /* Tactile Vinyl Sleeve + Japanese Obi + WebGL GLSL Platter + Physical Tonearm */
@@ -428,7 +433,7 @@ html[lang="en"] .museum-sign h1 {
 
 /* Japanese Obi Strip */
 .sleeve-obi {
-    background: var(--accent);
+    background: var(--accent-obi);
     color: #151513;
     display: flex;
     flex-direction: column;
@@ -502,8 +507,17 @@ html[lang="en"] .museum-sign h1 {
     width: 296px;
     height: 296px;
     border-radius: 50%;
-    cursor: pointer;
     box-shadow: 12px 24px 48px rgba(0, 0, 0, 0.36);
+}
+
+.record-hit {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
 }
 
 .record-gl {
@@ -692,7 +706,7 @@ html[lang="en"] .museum-sign h1 {
 }
 
 .spin-state {
-    color: var(--accent);
+    color: var(--accent-text);
 }
 
 /* Hero Lower Ledger */
@@ -755,7 +769,7 @@ html[lang="en"] .museum-sign h1 {
 }
 
 .stat-num span {
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: 0.56em;
     letter-spacing: -0.02em;
 }
@@ -802,6 +816,8 @@ html[lang="en"] .museum-sign h1 {
     position: relative;
     padding: 104px 0;
     scroll-margin-top: 0;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 950px;
 }
 
 .hall-plaque {
@@ -1499,7 +1515,7 @@ html[lang="en"] .cf-panel h3 {
     grid-column: 1;
     grid-row: 1 / 5;
     padding-top: 6px;
-    color: var(--accent);
+    color: var(--accent-text);
     font: 12px/1.4 var(--font-mono);
     font-variant-numeric: tabular-nums;
 }
@@ -1526,7 +1542,7 @@ html[lang="en"] .frame h3 {
 }
 
 .frame:hover h3 {
-    color: var(--accent);
+    color: var(--accent-text);
 }
 
 .frame h4 {
@@ -1553,7 +1569,7 @@ html[lang="en"] .frame h3 {
     content: "—";
     position: absolute;
     left: 0;
-    color: var(--accent);
+    color: var(--accent-text);
 }
 
 .frame-tags {
@@ -1828,12 +1844,12 @@ html[lang="en"] .spread-title {
 
 .book-badge-reading {
     border-color: var(--accent);
-    color: var(--accent);
+    color: var(--accent-text);
 }
 
 .book-label {
     margin: 14px 0 6px;
-    color: var(--accent);
+    color: var(--accent-text);
     font: 9.5px/1 var(--font-mono);
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -1865,7 +1881,7 @@ html[lang="en"] .spread-title {
     place-items: center;
     padding: 3px 6px;
     border: 1.5px solid var(--accent);
-    color: var(--accent);
+    color: var(--accent-text);
     font: 600 10px/1.1 var(--font-display);
     letter-spacing: 0.08em;
     flex-shrink: 0;
@@ -1966,14 +1982,14 @@ html[lang="en"] .inst-purpose {
 
 .instrument .tag:hover {
     border-color: var(--accent);
-    color: var(--accent);
+    color: var(--accent-text);
 }
 
 /* ── COLOPHON / Contact Footer (High-Contrast Obsidian Print) ── */
 .exit-hall {
     --text: #f0ede4;
     --text-dim: #a8a69c;
-    --text-faint: #75746b;
+    --text-faint: #939187;
     --ink: #f0ede4;
     --bg: #141513;
     --border: rgba(240, 237, 228, 0.16);

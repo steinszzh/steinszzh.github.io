@@ -25,8 +25,8 @@
 <!-- ═══ NAV ═══ -->
 <nav class="nav">
     <div class="nav-inner">
-        <a href="#top" class="nav-logo" aria-label="Zhihong Zhang — home">
-            <span class="logo-mark">ZH</span>
+        <a href="#top" class="nav-logo">
+            <span class="logo-mark" aria-hidden="true">ZH</span>
             <span class="logo-type"><span data-i18n="nav.brand">志鸿精选集</span><small>CAT. 2026 · EDITION 02</small></span>
         </a>
 
@@ -45,7 +45,7 @@
             <button class="nav-btn" id="themeToggle" type="button" aria-label="Toggle color theme">
                 <svg id="themeIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             </button>
-            <button class="nav-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
+            <button class="nav-btn" id="langToggle" type="button" aria-label="EN — Switch to English">EN</button>
             <a class="nav-btn nav-resume" href="./resume_zh.pdf" id="pdfBtn" target="_blank" rel="noopener" data-i18n="nav.pdf">简历 PDF ↗</a>
         </div>
     </div>
@@ -70,9 +70,10 @@
 
             <div class="hero-art reveal">
                 <div class="record-wrap paused" id="heroVinyl">
-                    <div class="record-disc" id="vinylPlatter" role="button" tabindex="0" aria-label="Toggle turntable playback">
+                    <div class="record-disc">
+                        <button class="record-hit" id="vinylPlatter" type="button" aria-label="Toggle turntable playback"></button>
                         <canvas class="record-gl" id="vinylCanvas" width="592" height="592"></canvas>
-                        <div class="record-label" id="vinylLabel"><b>ZH</b><small id="vinylCat">ZH-01</small></div>
+                        <div class="record-label" id="vinylLabel" aria-hidden="true"><b>ZH</b><small id="vinylCat">ZH-01</small></div>
                     </div>
 
                     <div class="strobe-tower" aria-hidden="true">

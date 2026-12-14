@@ -139,14 +139,34 @@ export class VinylTurntable {
         this.targetLightY = -0.68;
 
         this.gl = null;
+        this.glTried = false;
         this.program = null;
         this.uniforms = {};
         this.lastTs = performance.now();
         this.visible = true;
         this.rafId = null;
+        this._idleDrawn = true;
 
-        this._initWebGL();
+        this.wrap?.classList.add('no-webgl');
         this._bindEvents();
+    }
+
+    _ensureWebGL() {
+        if (this.glTried) return;
+        this.glTried = true;
+        this._initWebGL();
+        if (this.gl && this.program) {
+            this.wrap?.classList.remove('no-webgl');
+            this._wake();
+        }
+    }
+
+    _wake() {
+        this._idleDrawn = false;
+        if (this.visible && !this.rafId) {
+            this.lastTs = performance.now();
+            this._tick();
+        }
     }
 
     _initWebGL() {
@@ -215,13 +235,19 @@ export class VinylTurntable {
     }
 
     _bindEvents() {
+        // Lazy-compile WebGL shader on first interaction with the turntable
+        const onInteract = () => this._ensureWebGL();
+        this.wrap?.addEventListener('pointerenter', onInteract, { passive: true, once: true });
+        this.wrap?.addEventListener('pointerdown', onInteract, { passive: true, once: true });
+
         // Light angle reacts to cursor over hero area
         window.addEventListener('pointermove', (e) => {
-            if (!this.visible) return;
+            if (!this.visible || !this.gl || !this.program) return;
             const nx = (e.clientX / window.innerWidth) * 2 - 1;
             const ny = -((e.clientY / window.innerHeight) * 2 - 1);
             this.targetLightX = 0.55 + nx * 0.65;
             this.targetLightY = -0.55 + ny * 0.65;
+            this._wake();
         }, { passive: true });
 
         // Draggable Tonearm
@@ -237,9 +263,11 @@ export class VinylTurntable {
 
             const onDown = (e) => {
                 e.stopPropagation();
+                this._ensureWebGL();
                 this.isDraggingArm = true;
                 this.tonearm.classList.add('dragging');
                 try { this.tonearm.setPointerCapture(e.pointerId); } catch (_) {}
+                this._wake();
             };
 
             const onMove = (e) => {
@@ -287,12 +315,14 @@ export class VinylTurntable {
     }
 
     dropNeedle(idx = this.trackIdx) {
+        this._ensureWebGL();
         this.trackIdx = idx;
         this.isPlaying = true;
         this.armTarget = this._grooveAngleForTrack(idx);
         this.wrap?.classList.add('playing');
         this.wrap?.classList.remove('paused');
         this._updateLabelUI();
+        this._wake();
         if (this.onNeedleDrop) this.onNeedleDrop(idx);
     }
 
@@ -302,6 +332,7 @@ export class VinylTurntable {
         this.wrap?.classList.remove('playing');
         this.wrap?.classList.add('paused');
         this._updateLabelUI();
+        this._wake();
         if (this.onNeedleLift) this.onNeedleLift();
     }
 
@@ -316,6 +347,7 @@ export class VinylTurntable {
             this.armTarget = this._grooveAngleForTrack(this.trackIdx);
         }
         this._updateLabelUI();
+        this._wake();
     }
 
     _updateLabelUI() {
@@ -328,7 +360,7 @@ export class VinylTurntable {
 
     setVisible(vis) {
         this.visible = vis;
-        if (vis && !this.rafId) {
+        if (vis && !this.rafId && !this._idleDrawn) {
             this.lastTs = performance.now();
             this._tick();
         } else if (!vis && this.rafId) {
@@ -339,7 +371,7 @@ export class VinylTurntable {
 
     start() {
         this._updateLabelUI();
-        if (!this.rafId) {
+        if (!this._idleDrawn && !this.rafId) {
             this.lastTs = performance.now();
             this._tick();
         }
@@ -374,7 +406,7 @@ export class VinylTurntable {
             Math.abs(this.targetLightX - this.lightX) > 0.0005 || Math.abs(this.targetLightY - this.lightY) > 0.0005 ||
             this.isDraggingArm;
         if (!moving && this._idleDrawn) {
-            this.rafId = requestAnimationFrame(() => this._tick());
+            this.rafId = null;
             return;
         }
         this._idleDrawn = !moving;

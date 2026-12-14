@@ -618,13 +618,17 @@ function applyLang(lang) {
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (i18n[currentLang][key] !== undefined) {
-            el.innerHTML = i18n[currentLang][key];
+        const val = i18n[currentLang][key];
+        if (val !== undefined && el.innerHTML !== val) {
+            el.innerHTML = val;
         }
     });
 
     const langBtn = document.getElementById('langToggle');
-    if (langBtn) langBtn.textContent = currentLang === 'zh' ? 'EN' : '中文';
+    if (langBtn) {
+        langBtn.textContent = currentLang === 'zh' ? 'EN' : '中文';
+        langBtn.setAttribute('aria-label', currentLang === 'zh' ? 'EN — Switch to English' : '中文 — 切换为中文');
+    }
 
     const pdfBtn = document.getElementById('pdfBtn');
     if (pdfBtn) pdfBtn.href = currentLang === 'zh' ? './resume_zh.pdf' : './resume_en.pdf';
@@ -655,6 +659,7 @@ function setTheme(theme) {
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = resolved === 'dark' ? '#0d0d0b' : '#f3efe6';
     localStorage.setItem('site-theme', resolved);
+    if (typeof ensureGlobalLoop === 'function') ensureGlobalLoop();
 }
 
 document.getElementById('themeToggle').addEventListener('click', () => {
@@ -681,6 +686,7 @@ const turntable = new VinylTurntable({
     onNeedleDrop: (idx) => {
         sonic.dropNeedle(idx);
         navScopeBtn?.classList.add('playing');
+        ensureGlobalLoop();
     },
     onNeedleLift: () => {
         sonic.liftNeedle();
@@ -695,12 +701,6 @@ const turntable = new VinylTurntable({
 document.getElementById('vinylPlatter')?.addEventListener('click', () => turntable.toggle());
 document.getElementById('cueBtn')?.addEventListener('click', () => turntable.toggle());
 navScopeBtn?.addEventListener('click', () => turntable.toggle());
-document.getElementById('vinylPlatter')?.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        turntable.toggle();
-    }
-});
 document.getElementById('tonearm')?.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -729,8 +729,30 @@ let cfSpringRaf = null;
 let cfLabCleanup = null;
 let coverPointer = { x: 0, y: 0 };
 let hitsVisible = false;
+let coversReady = false;
 let heroVisible = true;
-const SPACING = () => window.innerWidth < 900 ? 132 : 188;
+let cachedSpacing = window.innerWidth < 900 ? 132 : 188;
+const SPACING = () => cachedSpacing;
+window.addEventListener('resize', () => {
+    cachedSpacing = window.innerWidth < 900 ? 132 : 188;
+}, { passive: true });
+
+function ensureCoverflowArt() {
+    if (!stage) return;
+    coversReady = true;
+    const items = stage.children;
+    for (let i = 0; i < items.length; i++) {
+        const canvas = items[i].querySelector('.cf-canvas');
+        if (canvas && !canvas.dataset.drawn) {
+            drawGenerativeCover(canvas, i, i * 0.9, coverPointer, beatState);
+            canvas.dataset.drawn = '1';
+        }
+    }
+    const labHost = detail?.querySelector('#cfLab');
+    if (labHost && !cfLabCleanup) {
+        cfLabCleanup = mountMicroLab(labHost, cfIndex, currentLang, sonic);
+    }
+}
 
 function renderCoverflow() {
     stage.innerHTML = '';
@@ -759,9 +781,11 @@ function renderCoverflow() {
                 <span class="cf-title">${a.title[currentLang]}</span>
                 <span class="cf-foot"><span>ZH-${num}</span><span class="cf-type">${a.tagType}</span></span>
             </div>`;
-        // Draw initial static generative cover frame immediately
-        const canvas = el.querySelector('.cf-canvas');
-        drawGenerativeCover(canvas, i, i * 0.9, coverPointer, beatState);
+        if (coversReady) {
+            const canvas = el.querySelector('.cf-canvas');
+            drawGenerativeCover(canvas, i, i * 0.9, coverPointer, beatState);
+            if (canvas) canvas.dataset.drawn = '1';
+        }
 
         el.addEventListener('click', () => {
             if (suppressClick) return;
@@ -792,6 +816,7 @@ function renderIndex() {
 
 function layoutAt(pos) {
     const items = stage.children;
+    const spacing = SPACING();
     for (let i = 0; i < items.length; i++) {
         const off = i - pos;
         const abs = Math.abs(off);
@@ -806,7 +831,7 @@ function layoutAt(pos) {
         el.style.zIndex = String(Math.round(20 - abs * 2));
         el.classList.toggle('center', abs < 0.18 && dragStartX === null);
         const rot = -56 * Math.max(-1, Math.min(1, off));
-        const x = off * SPACING();
+        const x = off * spacing;
         const z = abs <= 1 ? 60 - 170 * abs : -110 * abs;
         const scale = Math.max(0.86, 1.05 - 0.15 * Math.min(abs, 1));
         el.style.transform = `translateX(${x.toFixed(2)}px) translateZ(${z.toFixed(2)}px) rotateY(${rot.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
@@ -860,6 +885,7 @@ function startSpringLoop() {
 }
 
 function setIndex(i) {
+    ensureCoverflowArt();
     cfIndex = Math.max(0, Math.min(ALBUMS.length - 1, i));
     cfTarget = cfIndex;
     syncHud();
@@ -910,7 +936,7 @@ function renderDetail() {
     detail.innerHTML = `<div class="cf-panel">${inner}</div>`;
 
     const labHost = detail.querySelector('#cfLab');
-    if (labHost) {
+    if (labHost && coversReady) {
         cfLabCleanup = mountMicroLab(labHost, cfIndex, currentLang, sonic);
     }
 
@@ -1097,47 +1123,72 @@ const visObserver = new IntersectionObserver(entries => {
             turntable.setVisible(heroVisible && document.visibilityState === 'visible');
         } else if (entry.target === hitsSec) {
             hitsVisible = entry.isIntersecting;
+            if (hitsVisible) {
+                ensureCoverflowArt();
+                ensureGlobalLoop();
+            }
         }
     });
 }, { threshold: 0.05 });
 
 if (topSec) visObserver.observe(topSec);
-if (hitsSec) visObserver.observe(hitsSec);
+if (hitsSec) {
+    visObserver.observe(hitsSec);
+    const hitsNearObserver = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) {
+            ensureCoverflowArt();
+            hitsNearObserver.disconnect();
+        }
+    }, { rootMargin: '450px 0px' });
+    hitsNearObserver.observe(hitsSec);
+}
 
 document.addEventListener('visibilitychange', () => {
     const visible = document.visibilityState === 'visible';
     turntable.setVisible(visible && heroVisible);
     if (!visible && sonic.isPlaying) {
         turntable.liftNeedle();
+    } else if (visible) {
+        ensureGlobalLoop();
     }
 });
 
 let scopeTheme = null, scopeAccent = '#d4472a', scopeIdleDrawn = false;
+let globalLoopRaf = null;
+function ensureGlobalLoop() {
+    if (!globalLoopRaf && document.visibilityState === 'visible') {
+        globalLoopRaf = requestAnimationFrame(globalLoop);
+    }
+}
 function globalLoop(now) {
-    if (document.visibilityState === 'visible') {
-        // Update nav oscilloscope
-        const live = sonic.isPlaying || sonic.ctx?.state === 'running';
-        const themeNow = document.documentElement.getAttribute('data-theme');
-        if (themeNow !== scopeTheme) {
-            scopeTheme = themeNow;
-            scopeAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#d4472a';
-            scopeIdleDrawn = false;
-        }
-        if (live || !scopeIdleDrawn) {
-            sonic.drawScope(navScopeCanvas, scopeAccent);
-            scopeIdleDrawn = !live;
-        }
+    globalLoopRaf = null;
+    if (document.visibilityState !== 'visible') return;
 
-        // Animate centered Cover Flow generative cover only when #hits is in viewport
-        if (hitsVisible && !reducedMotion) {
-            const centerEl = stage.children[cfIndex];
-            const canvas = centerEl?.querySelector('.cf-canvas');
-            if (canvas) {
-                drawGenerativeCover(canvas, cfIndex, now / 1000, coverPointer, beatState);
-            }
+    const live = sonic.isPlaying || sonic.ctx?.state === 'running';
+    const themeNow = document.documentElement.getAttribute('data-theme');
+    if (themeNow !== scopeTheme) {
+        scopeTheme = themeNow;
+        scopeAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#d4472a';
+        scopeIdleDrawn = false;
+    }
+    if (live || !scopeIdleDrawn) {
+        sonic.drawScope(navScopeCanvas, scopeAccent);
+        scopeIdleDrawn = !live;
+    }
+
+    // Animate centered Cover Flow generative cover only when #hits is in viewport
+    if (hitsVisible && !reducedMotion) {
+        const centerEl = stage.children[cfIndex];
+        const canvas = centerEl?.querySelector('.cf-canvas');
+        if (canvas) {
+            drawGenerativeCover(canvas, cfIndex, now / 1000, coverPointer, beatState);
+            canvas.dataset.drawn = '1';
         }
     }
-    requestAnimationFrame(globalLoop);
+
+    if (live || (hitsVisible && !reducedMotion)) {
+        globalLoopRaf = requestAnimationFrame(globalLoop);
+    }
 }
 
 // ════════════════════════════════════════════
@@ -1200,6 +1251,5 @@ const savedTheme = localStorage.getItem('site-theme')
 setTheme(savedTheme);
 applyLang(currentLang);
 syncHud();
-const deferInit = window.requestIdleCallback || (fn => setTimeout(fn, 200));
-deferInit(() => turntable.start(), { timeout: 800 });
-requestAnimationFrame(globalLoop);
+turntable.start();
+ensureGlobalLoop();
