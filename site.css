@@ -5,8 +5,8 @@
 
 :root {
     --nav-h: 72px;
-    --font-display: 'Instrument Serif', 'Noto Serif SC', 'Songti SC', Georgia, serif;
-    --font-body: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    --font-display: 'Instrument Serif', 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', Georgia, serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -80,6 +80,7 @@ body::before {
     z-index: 999;
     pointer-events: none;
     opacity: 0.032;
+    transform: translateZ(0);
     background-size: 160px 160px;
     background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -381,6 +382,7 @@ html[lang="en"] .museum-sign h1 {
     background: var(--accent-2);
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-2) 16%, transparent);
     animation: pulse 2.4s infinite;
+    will-change: opacity, transform;
 }
 
 .loc {
